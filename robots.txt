@@ -1,0 +1,7 @@
+# Strona w przygotowaniu – nie indeksować.
+# Uwaga: wyszukiwarki czytają robots.txt tylko z głównego katalogu domeny
+# (np. https://magikprzezz.pl/robots.txt). Pod adresem github.io/Marcel-www/
+# ten plik jest ignorowany, dlatego każda strona ma też znacznik
+# <meta name="robots" content="noindex, nofollow">.
+User-agent: *
+Disallow: /
