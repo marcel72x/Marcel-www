@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050506">
+  <title>Mapa potrzeb ubezpieczeniowych | Magik przez Z</title>
+  <meta name="description" content="Sprawdź, które ryzyka warto omówić, i zachowaj własne podsumowanie w PDF bez podawania danych kontaktowych.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Mapa potrzeb ubezpieczeniowych | Magik przez Z">
+  <meta property="og:description" content="Bezpłatne podsumowanie w PDF. Odpowiedzi zostają na Twoim urządzeniu.">
+  <link rel="icon" href="../assets/img/logo.webp" type="image/webp">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/kalkulator.css">
+  <link rel="stylesheet" href="../assets/css/wspolne.css">
+  <script defer src="../assets/js/dane.js"></script>
+  <script defer src="../assets/js/needs-core.js"></script>
+  <script defer src="../assets/js/needs-pdf.js"></script>
+  <script defer src="../assets/js/needs-ui.js"></script>
+</head>
+<body class="magik-calculator">
+  <header class="nav topbar needs-no-print">
+    <div class="container navin topbar-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/logo.webp" width="72" height="72" alt="">
+        <div><strong>Magik przez Z</strong><span>Ubezpieczenia · Marcel Mazik</span></div>
+      </a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Tryb ciemny" aria-pressed="true" hidden>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 14.3A8.8 8.8 0 0 1 9.7 3.5a8.8 8.8 0 1 0 10.8 10.8Z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg>
+        <span aria-hidden="true">Ciemny</span>
+      </button>
+    </div>
+  </header>
+
+<main class="needs-page">
+<a class="needs-back needs-no-print" href="../index.html#mapa-potrzeb">Wróć na stronę główną</a>
+<section class="needs-intro">
+<p class="needs-eyebrow">MAGIK PRZEZ Z / MAPA POTRZEB</p>
+<h1>Mapa potrzeb<br>ubezpieczeniowych</h1>
+<p>Sprawdź, jakie ryzyka warto omówić i jakie dokumenty przygotować. Wynik i PDF dostaniesz bez zostawiania telefonu czy e-maila.</p>
+<p class="needs-privacy">Odpowiedzi są przeliczane na Twoim urządzeniu. Narzędzie nie zapisuje ich ani nie wysyła.</p>
+</section>
+<noscript><p class="needs-callout">Do obliczenia podsumowania potrzebny jest JavaScript. Bez niego narzędzie nie działa, ale też nic nie zostanie wysłane.</p></noscript>
+<section class="needs-survey" aria-labelledby="needs-start" id="kalkulator-potrzeb">
+<h2 id="needs-start">Twoja sytuacja</h2>
+<p>Zaznacz to, co Cię dotyczy. Możesz pominąć każde pytanie. Nie podawaj nazwisk, danych kontaktowych ani informacji o zdrowiu.</p>
+<div class="needs-groups">
+<fieldset id="ty-i-bliscy"><legend>Ty i bliscy</legend>
+<label><input type="checkbox" value="income"> Mój budżet zależy od dochodu z pracy</label>
+<label><input type="checkbox" value="dependants"> Ktoś jest na moim utrzymaniu</label>
+<label><input type="checkbox" value="loan"> Spłacam lub planuję kredyt</label>
+<label><input type="checkbox" value="health"> Chcę omówić dostęp do leczenia lub skutki wypadku</label>
+<label><input type="checkbox" value="savings"> Odkładam pieniądze na cel długoterminowy</label>
+</fieldset>
+<fieldset id="dom-transport"><legend>Dom, transport i podróże</legend>
+<label><input type="checkbox" value="property"> Mam lub wynajmuję mieszkanie albo dom</label>
+<label><input type="checkbox" value="liability"> Chcę sprawdzić szkody wyrządzone innym</label>
+<label><input type="checkbox" value="vehicle"> Korzystam z samochodu lub innego pojazdu</label>
+<label><input type="checkbox" value="travel"> Planuję wyjazd zagraniczny</label>
+<label><input type="checkbox" value="farm"> Prowadzę gospodarstwo rolne</label>
+</fieldset>
+<fieldset id="biznes"><legend>Biznes</legend>
+<label><input type="checkbox" value="business"> Prowadzę firmę lub pracuję na własny rachunek</label>
+<label><input type="checkbox" value="staff"> Zatrudniam zespół</label>
+<label><input type="checkbox" value="directors"> Jestem w zarządzie lub odpowiadam za decyzje spółki</label>
+<label><input type="checkbox" value="data"> Firma zależy od systemów lub danych klientów</label>
+<label><input type="checkbox" value="fleet"> Firma korzysta z floty lub przewozi towar</label>
+</fieldset>
+</div>
+<details class="needs-budget">
+<summary>Opcjonalnie: policz prosty scenariusz budżetowy</summary>
+<p>Wystarczą przedziały. Pokażemy różnicę między założonymi wydatkami a oszczędnościami na wybrany czas bez dochodu, a nie sugerowaną sumę ubezpieczenia.</p>
+<div class="needs-selects">
+<label>Niezbędne wydatki miesięczne
+<select id="needs-cost"><option value="">Nie podaję</option><option value="0-3000">Do 3 000 zł</option><option value="3000-6000">3 000–6 000 zł</option><option value="6000-10000">6 000–10 000 zł</option><option value="10000-20000">10 000–20 000 zł</option><option value="20000-open">20 000 zł i więcej</option></select></label>
+<label>Dostępne oszczędności
+<select id="needs-reserve"><option value="">Nie podaję</option><option value="0-0">0 zł</option><option value="0-5000">Do 5 000 zł</option><option value="5000-20000">5 000–20 000 zł</option><option value="20000-50000">20 000–50 000 zł</option><option value="50000-open">50 000 zł i więcej</option></select></label>
+<label>Okres scenariusza
+<select id="needs-months"><option value="3">3 miesiące</option><option value="6">6 miesięcy</option><option value="12">12 miesięcy</option></select></label>
+</div>
+</details>
+<div class="needs-actions"><button type="button" class="needs-primary" id="needs-compute">Pokaż podsumowanie</button><button type="button" id="needs-reset" class="needs-muted">Wyczyść odpowiedzi</button></div>
+</section>
+<section class="needs-result" id="needs-result" aria-labelledby="needs-result-heading" hidden>
+<p class="needs-eyebrow">MAGIK PRZEZ Z / PODSUMOWANIE EDUKACYJNE</p>
+<h2 tabindex="-1" id="needs-result-heading">Twoje podsumowanie</h2>
+<p id="needs-generated"></p>
+<div id="needs-scenario"></div>
+<div id="needs-themes"></div>
+<p class="needs-callout"><strong>Czego ten wynik nie robi:</strong> to nie jest oferta, kalkulacja składki, rekomendacja konkretnego produktu ani formalna analiza wymagań i potrzeb klienta. Sprawdź warunki i wyłączenia ochrony w aktualnych dokumentach produktu.</p>
+<div class="needs-actions needs-no-print"><button type="button" class="needs-primary" id="needs-pdf">Pobierz PDF</button><button type="button" id="needs-print" class="needs-muted">Drukuj / zapisz jako PDF</button></div>
+<p class="needs-no-print" id="needs-status" role="status"></p>
+</section>
+<section class="needs-inquiry needs-no-print" id="zapytanie" aria-labelledby="needs-next-title" hidden>
+<p class="needs-eyebrow">CO DALEJ</p>
+<h2 id="needs-next-title">Chcesz omówić podsumowanie?</h2>
+<p>Zadzwoń lub napisz i weź ze sobą PDF. Twoje odpowiedzi nie trafiają do mnie automatycznie – sam decydujesz, co pokażesz.</p>
+<div class="needs-actions" data-gdy-kontakt hidden>
+  <a class="needs-primary needs-contact-link" data-dane="telefon" data-bez-tekstu href="../index.html#kontakt" hidden>Zadzwoń</a>
+  <a class="needs-muted needs-contact-link" data-dane="email" data-bez-tekstu href="../index.html#kontakt" hidden>Napisz e-mail</a>
+</div>
+<p data-gdy-brak-kontaktu><a href="../index.html#kontakt">Przejdź do kontaktu na stronie głównej</a></p>
+</section>
+</main>
+</body>
+</html>
