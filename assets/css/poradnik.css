@@ -77,5 +77,9 @@
 :root[data-theme=light] .lp-page .primary{color:#fff}
 .lp-page .label{color:var(--muted)}
 .lp-page :is(.hero,.contact) .label{color:var(--accent)}
-:root[data-theme=light] .lp-page{--accent:#26333b;--accent-strong:#26333b}
+.lp-page{--accent:#6aabf1;--accent-strong:#4b95e6;--focus:#6aabf1}
+:root[data-theme=light] .lp-page{--accent:#1d64c2;--accent-strong:#1d64c2;--focus:#1d64c2}
+.lp-page .theme-toggle{color:#b8d6f7}
+.lp-page .theme-toggle:hover{border-color:#6aabf1;background:#16202c}
+.lp-page .theme-toggle:focus-visible{outline-color:#6aabf1}
 .lp-page .lp-mail-body .btn.primary{background:#26333b;border-color:#26333b;color:#fff}
