@@ -1,0 +1,77 @@
+/* Landing /poradnik. Korzysta ze strona.css i wspolne.css, tu tylko elementy nowe. */
+.test-bar{background:#3a2a05;color:#ffe9a8;border-bottom:1px solid #6b5212;font-size:.9rem}
+.test-bar-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;padding-block:.45rem}
+.test-bar p{margin:0;color:inherit}
+.test-switch{display:flex;gap:.4rem}
+.test-switch button{min-height:40px;padding:.3rem .75rem;border-radius:.5rem;border:1px solid #a7852c;background:transparent;color:inherit;font-weight:650;cursor:pointer}
+.test-switch button[aria-pressed=true]{background:#ffe9a8;color:#2a1f05}
+:root[data-theme=light] .test-bar{background:#fff3c4;color:#4a3606;border-color:#d8b64a}
+:root[data-theme=light] .test-switch button[aria-pressed=true]{background:#4a3606;color:#fff3c4}
+
+.lp-hero h1{max-width:15ch;font-size:clamp(2.6rem,5.6vw,5.4rem)}
+.lp-hero .intro{max-width:36rem}
+
+/* Przykład: zalana kuchnia */
+.kitchen{margin:0;min-width:0;padding:clamp(1.1rem,3vw,2rem);border-radius:var(--radius);border:1px solid #487369;background:radial-gradient(ellipse at 87% 14%,#37776a85 0%,transparent 66%),linear-gradient(145deg,#172425,#0a1012);box-shadow:inset 0 1px 0 #ffffff20}
+.kitchen-tag{display:inline-block;margin:0 0 .6rem;padding:.17rem .5rem;border:1px solid #6f978d;border-radius:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.kitchen h2{font-size:clamp(1.6rem,3.6vw,2.3rem)}
+.kitchen-story{color:var(--ink);margin:.6rem 0 1.1rem}
+.kitchen-rows{display:grid;gap:.95rem}
+.kitchen-row-head{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;font-size:.95rem;color:var(--muted)}
+.kitchen-row-head b{color:var(--ink);font-size:1.15rem;white-space:nowrap}
+.kitchen-bar{display:flex;height:1.6rem;margin-top:.35rem;border-radius:.45rem;overflow:hidden;background:#ffffff10}
+.kitchen-bar i{display:block;background:linear-gradient(115deg,#eef8f7,#9bdbcd)}
+.kitchen-bar em{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.78rem;font-weight:700;color:#ffd9d2;background:repeating-linear-gradient(135deg,#7a2e2655 0 6px,#7a2e2630 6px 12px);border-left:2px solid #e48b7e}
+.kitchen-gap{margin:1rem 0 .6rem;color:var(--ink);font-size:1.05rem}
+.kitchen-gap b{color:#f0a497}
+.kitchen figcaption{font-size:.86rem;color:var(--muted);border-top:1px solid var(--subtle-line);padding-top:.7rem}
+:root[data-theme=light] .kitchen{background:radial-gradient(ellipse at 90% 15%,#6aa89582,transparent 65%),#dceae6;border-color:#95b9af}
+:root[data-theme=light] .kitchen-tag{border-color:#5f8a80}
+:root[data-theme=light] .kitchen-bar{background:#ffffff90}
+:root[data-theme=light] .kitchen-bar i{background:linear-gradient(115deg,#2d7d6b,#176454)}
+:root[data-theme=light] .kitchen-bar em{color:#7a1f14;background:repeating-linear-gradient(135deg,#d9786a40 0 6px,#d9786a20 6px 12px);border-color:#b2483a}
+:root[data-theme=light] .kitchen-gap b{color:#a0342a}
+
+/* Co w środku */
+.lp-inside{padding-bottom:clamp(2.5rem,7vw,5rem)}
+.lp-card h3{font-size:clamp(1.3rem,3vw,1.8rem)}
+.lp-card{border-block-start:2px solid var(--accent)}
+.lp-list{margin:1rem 0 0;padding-left:1.6rem;display:grid;gap:.15rem;color:var(--ink)}
+.lp-list li{padding:.4rem 0;border-top:1px solid var(--subtle-line)}
+.lp-list li::marker{color:var(--accent);font-weight:750}
+.lp-extra{max-width:46rem;margin-top:1.2rem}
+
+/* Odbiór poradnika */
+.lp-get{padding-bottom:clamp(2.5rem,7vw,5rem);scroll-margin-top:1rem}
+.lp-get-card{display:block}
+.lp-variant{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,3.5rem);align-items:start}
+.lp-get-copy h2{font-size:clamp(2rem,5vw,3.3rem)}
+.lp-download{margin-top:.6rem;min-width:min(100%,16rem)}
+.lp-status{color:var(--ink)!important;font-size:.95rem}
+.lp-form{display:grid;gap:.85rem;padding:clamp(1rem,3vw,1.5rem);border-radius:1rem;border:1px solid var(--subtle-line);background:var(--surface)}
+.lp-form-title{margin:0;color:var(--ink)!important;font-weight:700;font-size:1.15rem}
+.lp-form-lead{margin:0;font-size:.95rem}
+.lp-field{display:grid;gap:.3rem;font-weight:650;color:var(--ink)}
+.lp-field input{min-height:48px;padding:.6rem .8rem;border-radius:.6rem;border:1px solid #6b7a82;background:var(--base);color:var(--ink);font:inherit;font-size:16px}
+.lp-field input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.lp-check{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:.6rem;align-items:start;font-size:.95rem;color:var(--ink);cursor:pointer}
+.lp-check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--accent-strong)}
+.lp-privacy{margin:0;padding:.6rem .75rem;border:1px dashed #c9a400;border-radius:.6rem;font-size:.88rem;color:var(--ink)!important;background:#c9a40018}
+.lp-error{margin:0;color:#ffb4a8!important;font-weight:650}
+:root[data-theme=light] .lp-error{color:#a0261a!important}
+.lp-form .btn{width:100%}
+.lp-done{display:grid;gap:.2rem;outline:none}
+.lp-done strong{font-size:1.3rem;color:var(--accent)}
+.lp-done p{margin:.35rem 0;color:var(--ink)}
+.lp-test-note,.lp-mail-label{font-size:.88rem;color:#e7c766!important}
+:root[data-theme=light] :is(.lp-test-note,.lp-mail-label){color:#7a5a00!important}
+.lp-mail{margin-top:.6rem}
+.lp-mail-body{padding:1rem;border-radius:.8rem;background:#fff;color:#17232a;border:1px solid #c1cbd0}
+.lp-mail-body p{color:#17232a;margin:.45rem 0}
+.lp-mail-subject{font-weight:700;border-bottom:1px solid #d5dde0;padding-bottom:.5rem}
+.lp-mail-body .btn{width:auto;margin:.3rem 0}
+.lp-faq{padding-top:0}
+@media(max-width:780px){
+  .lp-variant{grid-template-columns:1fr}
+  .lp-hero h1{font-size:clamp(2.3rem,9vw,3.6rem)}
+}
