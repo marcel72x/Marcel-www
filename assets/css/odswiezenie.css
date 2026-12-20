@@ -148,3 +148,18 @@ h3{font-weight:600;letter-spacing:-.03em}
 @media(max-width:780px){.about-photo:has(.about-logo){max-width:16rem;justify-self:center}.about-photo .about-logo{width:110%}}
 .footer-inner>nav:first-child{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(10rem,max-content));gap:.65rem 2rem}
 .footer,:root[data-theme=light] .footer{border-top:0}.footer small,:root[data-theme=light] .footer small{border-top:0}
+
+/* Jeden styl dla wszystkich boksów: ciemne szkło z poświatą w rogu (jak w sekcji Kontakt). */
+:is(.card,.map-card,.contact-card),:root[data-theme=light] :is(.card,.map-card,.contact-card),.v28-areas .card,:root[data-theme=light] .v28-areas .card{
+  border:1px solid var(--glass-line);border-radius:var(--radius);
+  background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--glow) 20%,transparent),transparent 60%),linear-gradient(160deg,#ffffff0d,#ffffff03 60%);
+  box-shadow:inset 0 1px 0 #ffffff14,0 20px 40px -30px #000}
+:root[data-theme=light] :is(.card,.map-card,.contact-card){background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--glow) 22%,transparent),transparent 60%),#fff;box-shadow:0 16px 36px -24px #0003}
+.card:hover{border-color:var(--glass-line)}
+
+/* Wszystko, co klikalne, wygląda jak biały klawisz: zaokrąglony, ze światłem pod spodem, wciska się przy kliknięciu. */
+.area-link{min-height:3rem;padding:.6rem 1.3rem;border-radius:999px;background:var(--ink);color:var(--base);text-decoration:none;font-weight:600;box-shadow:0 10px 30px -10px var(--glow),inset 0 -2px 0 #0000001f;transition:transform .15s,box-shadow .3s}
+.area-link:hover{transform:translateY(-1px);box-shadow:0 14px 36px -10px var(--glow),inset 0 -2px 0 #0000001f}
+.btn,.contact-link,.area-link{transition:transform .15s,box-shadow .3s}
+:is(.btn,.contact-link,.area-link):active{transform:translateY(1px) scale(.985);box-shadow:0 4px 14px -8px var(--glow),inset 0 2px 4px #0003}
+.primary,.contact-link.primary{box-shadow:0 10px 30px -10px var(--glow),inset 0 -2px 0 #0000001f}
