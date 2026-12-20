@@ -103,7 +103,7 @@ h3{font-weight:600;letter-spacing:-.03em}
 /* Stopka jak kurtyna: odsłania się spod treści, na dole wielki napis wjeżdża litera po literze. */
 .footer,:root[data-theme=light] .footer{background:var(--base);border-color:var(--line)}
 .footer small,:root[data-theme=light] .footer small{border-color:var(--line)}
-.wordmark{grid-column:1/-1;margin:1.5rem 0 0;font-size:clamp(3rem,14.5vw,15rem);font-weight:600;letter-spacing:-.065em;line-height:.9;color:var(--ink);white-space:nowrap;overflow:hidden;padding-bottom:.08em}
+.wordmark{grid-column:1/-1;margin:1.5rem 0 0;font-size:clamp(2.4rem,11.5vw,12rem);font-weight:600;letter-spacing:-.065em;line-height:.9;color:var(--ink);white-space:nowrap;overflow:hidden;padding-bottom:.2em}
 .wordmark .l{display:inline-block}
 .fx .wordmark .l{transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 45ms)}
 .fx .wordmark.on .l{transform:none}
