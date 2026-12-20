@@ -96,8 +96,9 @@ h3{font-weight:600;letter-spacing:-.03em}
 
 /* O mnie i kontakt: bez zielonych poświat. */
 .about-photo,:root[data-theme=light] .about-photo{background:radial-gradient(ellipse at 70% 10%,color-mix(in srgb,var(--glow) 22%,transparent),transparent 65%),var(--glass);border-color:var(--glass-line)}
-.about-photo:has(.about-logo),:root[data-theme=light] .about-photo:has(.about-logo){background:radial-gradient(ellipse at 50% 45%,#ffffff12,transparent 60%),#000;border-color:#ffffff24;display:grid;place-items:center}
-.about-photo .about-logo{width:72%;height:auto;object-fit:contain;mix-blend-mode:lighten}
+.about-photo:has(.about-logo),:root[data-theme=light] .about-photo:has(.about-logo){background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;aspect-ratio:1;max-width:30rem;display:grid;place-items:center}
+.about-photo .about-logo{width:118%;max-width:none;height:auto;object-fit:contain;mix-blend-mode:lighten}
+:root[data-theme=light] .about-photo .about-logo{mix-blend-mode:normal;border-radius:1.5rem;width:100%}
 .contact-card,:root[data-theme=light] .contact-card{border-color:var(--glass-line);background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--glow) 20%,transparent),transparent 60%),var(--glass)}
 
 /* Stopka jak kurtyna: odsłania się spod treści, na dole wielki napis wjeżdża litera po literze. */
@@ -144,3 +145,4 @@ h3{font-weight:600;letter-spacing:-.03em}
 .illustration.photo img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s;filter:brightness(.9)}
 .card:hover .illustration.photo img{transform:scale(1.07);filter:brightness(1.05)}
 @media(prefers-reduced-motion:reduce){.illustration.photo img{transition:none}}
+@media(max-width:780px){.about-photo:has(.about-logo){max-width:16rem;justify-self:center}.about-photo .about-logo{width:110%}}
