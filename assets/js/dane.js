@@ -9,8 +9,8 @@
  */
 window.MAGIK_DANE = {
   // Kontakt
-  telefon: '',            // np. '+48 600 100 200'
-  email: '',              // np. 'kontakt@twojadomena.pl'
+  telefon: '+48 664 604 320',
+  email: 'marcelmazik@gmail.com',
   godziny: '',            // np. 'pon.–pt. 9:00–17:00'
   obszar: '',             // np. 'Spotkania w Krakowie i online'
 
