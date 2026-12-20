@@ -24,7 +24,7 @@ h3{font-weight:600;letter-spacing:-.03em}
 
 /* Bez kolorowych gradientów w tekście: jednolity kolor, akcent tylko w etykietach i linkach. */
 .chrome,:root[data-theme=light] .chrome{background:none;-webkit-text-fill-color:currentColor;color:var(--muted)}
-.label,.hero .label,.section-title .label,.map-card .label,:is(.about,.contact) .label{color:var(--accent);letter-spacing:.08em;font-size:.8rem}
+.label,.hero .label,.section-title .label,.map-card .label,:is(.about,.contact) .label,.legal-page .label{color:var(--muted);text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:500}
 
 /* Nagłówek: przezroczysty, rozmyty, przyklejony u góry. */
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--base) 72%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line)}
