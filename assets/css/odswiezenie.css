@@ -163,3 +163,6 @@ h3{font-weight:600;letter-spacing:-.03em}
 .btn,.contact-link,.area-link{transition:transform .15s,box-shadow .3s}
 :is(.btn,.contact-link,.area-link):active{transform:translateY(1px) scale(.985);box-shadow:0 4px 14px -8px var(--glow),inset 0 2px 4px #0003}
 .primary,.contact-link.primary{box-shadow:0 10px 30px -10px var(--glow),inset 0 -2px 0 #0000001f}
+/* Wszystkie przyciski białe (drugorzędne też), jak klawisze. */
+.secondary,:root[data-theme=light] .secondary,.contact-link.secondary{background:var(--ink);color:var(--base);border-color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 30px -10px var(--glow),inset 0 -2px 0 #0000001f}
+.secondary:hover{border-color:var(--ink)}
