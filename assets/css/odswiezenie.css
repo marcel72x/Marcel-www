@@ -84,7 +84,7 @@ h3{font-weight:600;letter-spacing:-.03em}
 .area-link:hover::after{transform:translateX(4px)}
 
 /* Manifest: przypięte słowa w rogach, zdanie zapala się słowo po słowie przy przewijaniu. */
-.manifest{position:relative;border-block:1px solid var(--line);margin-block:clamp(1rem,4vw,3rem)}
+.manifest{position:relative;margin-block:clamp(1rem,4vw,3rem)}
 .manifest-pin{position:relative;min-height:80svh;display:grid;place-items:center;padding:clamp(3rem,8vw,6rem) clamp(1rem,4vw,3rem)}
 .manifest-text{max-width:18ch;text-align:center;font-size:clamp(2.2rem,6.5vw,5.4rem);line-height:1.02;letter-spacing:-.05em}
 .manifest-text .w{opacity:var(--o,1);transition:opacity .2s}
