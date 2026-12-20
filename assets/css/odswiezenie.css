@@ -96,7 +96,8 @@ h3{font-weight:600;letter-spacing:-.03em}
 
 /* O mnie i kontakt: bez zielonych poświat. */
 .about-photo,:root[data-theme=light] .about-photo{background:radial-gradient(ellipse at 70% 10%,color-mix(in srgb,var(--glow) 22%,transparent),transparent 65%),var(--glass);border-color:var(--glass-line)}
-.about-initials,:root[data-theme=light] .about-initials{color:var(--ink);font-family:var(--head)}
+.about-photo:has(.about-logo),:root[data-theme=light] .about-photo:has(.about-logo){background:radial-gradient(ellipse at 50% 45%,#ffffff12,transparent 60%),#000;border-color:#ffffff24;display:grid;place-items:center}
+.about-photo .about-logo{width:72%;height:auto;object-fit:contain;mix-blend-mode:lighten}
 .contact-card,:root[data-theme=light] .contact-card{border-color:var(--glass-line);background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--glow) 20%,transparent),transparent 60%),var(--glass)}
 
 /* Stopka jak kurtyna: odsłania się spod treści, na dole wielki napis wjeżdża litera po literze. */
