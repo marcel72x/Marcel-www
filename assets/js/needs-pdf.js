@@ -48,10 +48,10 @@
       canvases.push(canvas);ctx=canvas.getContext('2d',{alpha:false});
       ctx.fillStyle='#fff';ctx.fillRect(0,0,PW,PH);ctx.textBaseline='top';
       y=M;
-      write('MAGIK PRZEZ Z / NARZĘDZIE EDUKACYJNE',25,700,40,'#1b6455');
+      write('magikprzezz.pl / narzędzie edukacyjne',25,700,40,'#1d64c2');
       write('Mapa potrzeb ubezpieczeniowych',47,700,66,'#161b20');
       write('Opracowano lokalnie: '+result.date,27,400,41,'#4e5960');
-      ctx.fillStyle='#a5c6bf';ctx.fillRect(M,y,PW-2*M,3);y+=24;
+      ctx.fillStyle='#b7cde8';ctx.fillRect(M,y,PW-2*M,3);y+=24;
     }
     function block(title, paragraphs){
       const height=lines(title,32,700).length*40+paragraphs.reduce((sum,p)=>sum+lines(p,27,400).length*36+9,0)+18;
@@ -63,17 +63,24 @@
     page();
     block('Jak czytać podsumowanie',[disclaimer]);
     if(result.scenario)block('Scenariusz: '+result.scenario.months+' mies. bez dochodu',['Kwota do pokrycia z dodatkowych źródeł: '+result.scenario.format+'.',result.scenario.explanation]);
-    if(!result.themes.length)block('Nie wskazano żadnego obszaru',['To nie oznacza, że nie potrzebujesz ochrony. Na początek spisz zobowiązania i posiadane umowy.']);
-    for(const theme of result.themes)block(theme.title,[theme.what,'Przed rozmową sprawdź: '+theme.ask]);
+    if(!result.need.length&&!result.have.length)block('Nie wskazano żadnego tematu',['To nie oznacza, że nie potrzebujesz ochrony. Na początek spisz zobowiązania i posiadane umowy.']);
+    function group(heading,intro,items,prefix){
+      if(!items.length)return;
+      if(y+200>BOTTOM)page();
+      write(heading,38,700,50,'#1d64c2');write(intro,27,400,36,'#4e5960');y+=18;
+      for(const theme of items)block(theme.title,[theme.area,theme.what,prefix+theme.ask]);
+    }
+    group('Do omówienia ('+result.need.length+')','Tematy, które Cię dotyczą, a nie masz jeszcze na nie polisy.',result.need,'Przed rozmową przygotuj: ');
+    group('Do przeglądu ('+result.have.length+')','Tu masz już polisę. Warto sprawdzić, czy nadal pasuje.',result.have,'Przy przeglądzie sprawdź: ');
     const dane=globalThis.MAGIK_DANE||{}, kontakt=[];
     if(String(dane.telefon||'').trim())kontakt.push('Telefon: '+dane.telefon.trim());
     if(String(dane.email||'').trim())kontakt.push('E-mail: '+dane.email.trim());
-    if(kontakt.length)block('Chcesz omówić podsumowanie?',['Zabierz ten PDF na rozmowę. '+(dane.imieNazwisko||'Magik przez Z')+', '+kontakt.join(', ')+'.']);
+    if(kontakt.length)block('Chcesz omówić podsumowanie?',['Zabierz ten PDF na rozmowę. '+(dane.imieNazwisko||'magikprzezz.pl')+', '+kontakt.join(', ')+'.']);
     const imgs=[];
     for(const [i,canvas] of canvases.entries()){
-      ctx=canvas.getContext('2d');ctx.fillStyle='#a5c6bf';ctx.fillRect(M,PH-100,PW-2*M,2);
+      ctx=canvas.getContext('2d');ctx.fillStyle='#b7cde8';ctx.fillRect(M,PH-100,PW-2*M,2);
       ctx.fillStyle='#4e5960';ctx.font='400 25px Arial, sans-serif';ctx.textBaseline='top';
-      ctx.fillText('Magik przez Z / '+(i+1)+' z '+canvases.length,M,PH-79);
+      ctx.fillText('magikprzezz.pl / '+(i+1)+' z '+canvases.length,M,PH-79);
       const jpeg=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Brak podglądu')), 'image/jpeg',.8));
       imgs.push(new Uint8Array(await jpeg.arrayBuffer()));
     }

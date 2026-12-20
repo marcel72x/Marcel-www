@@ -48,29 +48,17 @@
 <noscript><p class="needs-callout">Do obliczenia podsumowania potrzebny jest JavaScript. Bez niego narzędzie nie działa, ale też nic nie zostanie wysłane.</p></noscript>
 <section class="needs-survey" aria-labelledby="needs-start" id="kalkulator-potrzeb">
 <h2 id="needs-start">Twoja sytuacja</h2>
-<p>Zaznacz to, co Cię dotyczy. Możesz pominąć każde pytanie. Nie podawaj nazwisk, danych kontaktowych ani informacji o zdrowiu.</p>
-<div class="needs-groups">
-<fieldset id="ty-i-bliscy"><legend>Ty i bliscy</legend>
-<label><input type="checkbox" value="income"> Mój budżet zależy od dochodu z pracy</label>
-<label><input type="checkbox" value="dependants"> Ktoś jest na moim utrzymaniu</label>
-<label><input type="checkbox" value="loan"> Spłacam lub planuję kredyt</label>
-<label><input type="checkbox" value="health"> Chcę omówić dostęp do leczenia lub skutki wypadku</label>
-<label><input type="checkbox" value="savings"> Odkładam pieniądze na cel długoterminowy</label>
-</fieldset>
-<fieldset id="dom-transport"><legend>Dom, transport i podróże</legend>
-<label><input type="checkbox" value="property"> Mam lub wynajmuję mieszkanie albo dom</label>
-<label><input type="checkbox" value="liability"> Chcę sprawdzić szkody wyrządzone innym</label>
-<label><input type="checkbox" value="vehicle"> Korzystam z samochodu lub innego pojazdu</label>
-<label><input type="checkbox" value="travel"> Planuję wyjazd zagraniczny</label>
-<label><input type="checkbox" value="farm"> Prowadzę gospodarstwo rolne</label>
-</fieldset>
-<fieldset id="biznes"><legend>Biznes</legend>
-<label><input type="checkbox" value="business"> Prowadzę firmę lub pracuję na własny rachunek</label>
-<label><input type="checkbox" value="staff"> Zatrudniam zespół</label>
-<label><input type="checkbox" value="directors"> Jestem w zarządzie lub odpowiadam za decyzje spółki</label>
-<label><input type="checkbox" value="data"> Firma zależy od systemów lub danych klientów</label>
-<label><input type="checkbox" value="fleet"> Firma korzysta z floty lub przewozi towar</label>
-</fieldset>
+<p>Najpierw wybierz obszary, które Cię dotyczą. Potem przy każdym pytaniu zaznacz „Dotyczy mnie”, „Mam już polisę” albo „Nie”. Każde pytanie możesz pominąć. Nie podawaj nazwisk, danych kontaktowych ani informacji o zdrowiu.</p>
+<div class="needs-step">
+<h3 id="needs-areas-title">1. Wybierz obszary</h3>
+<div class="needs-areas" id="needs-areas" role="group" aria-labelledby="needs-areas-title"></div>
+<div class="needs-actions needs-areas-actions"><button type="button" id="needs-all" class="needs-muted">Zaznacz wszystkie</button></div>
+</div>
+<div class="needs-step">
+<h3>2. Odpowiedz na pytania</h3>
+<p class="needs-hint" id="needs-empty">Wybierz przynajmniej jeden obszar, a tu pojawią się pytania.</p>
+<div id="needs-questions"></div>
+<p class="needs-progress" id="needs-progress" aria-live="polite"></p>
 </div>
 <details class="needs-budget">
 <summary>Opcjonalnie: policz prosty scenariusz budżetowy</summary>
@@ -84,7 +72,7 @@
 <select id="needs-months"><option value="3">3 miesiące</option><option value="6">6 miesięcy</option><option value="12">12 miesięcy</option></select></label>
 </div>
 </details>
-<div class="needs-actions"><button type="button" class="needs-primary" id="needs-compute">Pokaż podsumowanie</button><button type="button" id="needs-reset" class="needs-muted">Wyczyść odpowiedzi</button></div>
+<div class="needs-actions needs-compute-row"><button type="button" class="needs-primary" id="needs-compute">Pokaż podsumowanie</button><button type="button" id="needs-reset" class="needs-muted">Wyczyść odpowiedzi</button></div>
 </section>
 <section class="needs-result" id="needs-result" aria-labelledby="needs-result-heading" hidden>
 <p class="needs-eyebrow">MAGIK PRZEZ Z / PODSUMOWANIE EDUKACYJNE</p>

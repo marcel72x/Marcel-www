@@ -170,3 +170,39 @@ h3{font-weight:600;letter-spacing:-.03em}
 .magik-calculator .needs-back{display:inline-flex;align-items:center;min-height:3rem;padding:.6rem 1.4rem;border-radius:999px;background:var(--ink);color:var(--base);text-decoration:none;font-weight:600;box-shadow:0 10px 30px -10px var(--glow),inset 0 -2px 0 #0000001f;transition:transform .15s}
 .magik-calculator .needs-back:hover{transform:translateY(-1px)}
 .magik-calculator .needs-back:active{transform:translateY(1px) scale(.985)}
+/* Mapa potrzeb: wybór obszarów i pytania z trzema odpowiedziami. Wybrane = biały klawisz, reszta = szkło. */
+.magik-calculator .needs-step{margin:1.6rem 0}
+.magik-calculator .needs-step>h3{font-family:var(--head);font-size:1.25rem;margin:0 0 .8rem}
+.magik-calculator .needs-hint{color:var(--muted);margin:.2rem 0 .8rem}
+.needs-areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.65rem}
+.needs-area{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;text-align:left;min-height:4.2rem;padding:.75rem 1.1rem;border-radius:1.2rem;border:1px solid var(--glass-line);background:var(--glass);color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s,box-shadow .3s,background .2s}
+.needs-area strong{font-family:var(--head);font-weight:600;font-size:1.02rem}
+.needs-area span{font-size:.86rem;color:var(--muted)}
+.needs-area:hover{background:var(--glass-hi);transform:translateY(-1px)}
+.needs-area[aria-pressed=true]{background:var(--ink);color:var(--base);border-color:var(--ink);box-shadow:0 10px 30px -10px var(--glow),inset 0 -2px 0 #0000001f}
+.needs-area[aria-pressed=true] span{color:color-mix(in srgb,var(--base) 70%,transparent)}
+.needs-area:active{transform:translateY(1px) scale(.985)}
+.magik-calculator .needs-actions .needs-muted{background:var(--ink);color:var(--base);border-color:var(--ink);border-radius:999px;box-shadow:0 10px 30px -10px var(--glow),inset 0 -2px 0 #0000001f;transition:transform .15s}
+.magik-calculator .needs-actions button:active{transform:translateY(1px) scale(.985)}
+.needs-area-questions{margin:0 0 1.1rem;padding:.6rem 1.1rem 1rem;border:1px solid var(--glass-line);border-radius:1rem;background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--glow) 14%,transparent),transparent 60%),#ffffff05;scroll-margin-top:5rem}
+.needs-area-questions legend{font-family:var(--head);font-weight:600;font-size:1.1rem;padding:0 .4rem}
+.needs-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem 1.2rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.needs-q:last-child{border-bottom:0}
+.needs-q-text{margin:0}
+.needs-choices{display:flex;gap:.4rem;flex-wrap:wrap}
+.needs-choice{position:relative;display:inline-flex;cursor:pointer;padding:0;min-height:0}
+.needs-choice input{position:absolute;opacity:0;width:1px;height:1px}
+.needs-choice span{display:inline-flex;align-items:center;min-height:2.6rem;padding:.4rem .95rem;border-radius:999px;border:1px solid var(--glass-line);background:var(--glass);font-size:.93rem;font-weight:500;white-space:nowrap;transition:transform .15s,background .2s}
+.needs-choice:hover span{background:var(--glass-hi)}
+.needs-choice input:checked+span{background:var(--ink);color:var(--base);border-color:var(--ink);box-shadow:0 8px 24px -10px var(--glow),inset 0 -2px 0 #0000001f}
+.needs-choice input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.needs-choice:active span{transform:translateY(1px) scale(.97)}
+.needs-progress{color:var(--muted);margin:.4rem 0 0}
+.needs-theme-group{margin:1.4rem 0}
+.needs-theme-heading{font-family:var(--head);font-size:1.35rem;margin:0}
+.needs-theme-area{margin:1.1rem 0 0;color:var(--accent);font-weight:600;font-size:.92rem}
+.needs-theme h4{font-size:1.05rem;margin:0 0 .35rem}
+@media(max-width:44rem){.needs-q{grid-template-columns:1fr}}
+@media print{.needs-theme-area{color:#1d64c2}}
+.magik-calculator .needs-area-questions:target{outline:0;border-color:var(--glass-line)}
+@media(max-width:44rem){.needs-choices{display:grid;grid-template-columns:1fr 1.25fr .7fr}.needs-choice span{justify-content:center;padding:.4rem .5rem;font-size:.88rem;width:100%}}
