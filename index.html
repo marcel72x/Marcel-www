@@ -16,8 +16,13 @@
   <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/strona.css">
   <link rel="stylesheet" href="assets/css/wspolne.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/odswiezenie.css">
   <script defer src="assets/js/dane.js"></script>
   <script defer src="assets/js/menu.js"></script>
+  <script defer src="assets/js/efekty.js"></script>
 </head>
 <body>
   <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -40,6 +45,7 @@
   </header>
 
   <main id="tresc" tabindex="-1">
+    <div class="hero-band">
     <section class="wrap hero hero-v28" id="start" aria-labelledby="headline">
       <div class="hero-copy">
         <p class="label">Ubezpieczenia z Marcelem Mazikiem</p>
@@ -51,7 +57,29 @@
         </div>
         <p class="hero-note">Bezpłatny PDF. Bez rejestracji, telefonu i e-maila.</p>
       </div>
-      <figure class="hero-preview" aria-label="Przykład tego, co znajdziesz w Mapie potrzeb">
+      <div class="hero-scene">
+        <svg class="house" viewBox="0 0 640 440" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="var(--glow)" stop-opacity=".55"/><stop offset="1" stop-color="var(--glow)" stop-opacity="0"/></radialGradient>
+            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".14"/><stop offset=".55" stop-color="currentColor" stop-opacity=".03"/><stop offset="1" stop-color="currentColor" stop-opacity=".1"/></linearGradient>
+            <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <mask id="refl"><rect x="0" y="352" width="640" height="88" fill="url(#fade)"/></mask>
+          </defs>
+          <ellipse class="house-glow" cx="330" cy="270" rx="300" ry="170" fill="url(#glow)"/>
+          <g class="house-body" fill="none" stroke="currentColor" stroke-linecap="round">
+            <rect x="96" y="232" width="360" height="120" fill="url(#glass)" stroke-opacity=".7"/>
+            <rect x="196" y="140" width="380" height="92" fill="url(#glass)" stroke-opacity=".7"/>
+            <path d="M76 232h400M176 140h420M60 352h520" stroke-width="3" stroke-opacity=".9"/>
+            <path d="M146 232v120M196 232v120M246 232v120M296 232v120M346 232v120M396 232v120" stroke-opacity=".28"/>
+            <path d="M256 140v92M316 140v92M376 140v92M436 140v92M496 140v92" stroke-opacity=".28"/>
+            <rect class="house-light" x="246" y="252" width="100" height="100" fill="var(--glow)" fill-opacity=".22" stroke="none"/>
+            <rect class="house-light" x="436" y="156" width="60" height="76" fill="var(--glow)" fill-opacity=".16" stroke="none"/>
+            <path d="M420 352v-62h36" stroke-opacity=".5"/>
+            <path d="M540 352c0-38 14-66 24-74 10 8 24 36 24 74" stroke-opacity=".45"/><path d="M564 352v-50" stroke-opacity=".45"/>
+          </g>
+          <g mask="url(#refl)"><g transform="matrix(1 0 0 -1 0 704)" fill="none" stroke="currentColor" stroke-opacity=".5"><rect x="96" y="232" width="360" height="120"/><rect x="196" y="140" width="380" height="92"/></g></g>
+        </svg>
+        <figure class="hero-preview" aria-label="Przykład tego, co znajdziesz w Mapie potrzeb">
         <div class="preview-sheet">
           <div class="preview-top"><span>MAGIK PRZEZ Z</span><span class="preview-tag">PRZYKŁAD</span></div>
           <strong>Twoja Mapa potrzeb</strong>
@@ -59,27 +87,35 @@
           <span class="preview-pdf">PODSUMOWANIE PDF</span>
         </div>
       </figure>
+      </div>
+    </section>
+    </div>
+
+    <section class="wrap stats" aria-label="Mapa potrzeb w liczbach">
+      <div class="stat reveal"><strong data-licz="15">15</strong><p>pytań w Mapie potrzeb. Każde możesz pominąć.</p></div>
+      <div class="stat reveal"><strong data-licz="4">4</strong><p>obszary ochrony: życie, dom, auto i firma.</p></div>
+      <div class="stat reveal"><strong><span data-licz="100">100</span>%</strong><p>odpowiedzi zostaje w Twojej przeglądarce.</p></div>
     </section>
 
     <section id="ochrona" class="wrap services v28-areas" aria-labelledby="services-title">
-      <div class="section-title"><p class="label">Obszary ochrony</p><h2 id="services-title">Co chcesz <span class="chrome">zabezpieczyć?</span></h2></div>
+      <div class="section-title reveal"><p class="label">Obszary ochrony</p><h2 id="services-title">Co chcesz <span class="chrome">zabezpieczyć?</span></h2></div>
       <div class="card-grid">
-        <article class="card" id="zycie">
+        <article class="card reveal" id="zycie">
           <h3>Życie i zdrowie</h3><div class="illustration ill-life" aria-hidden="true"></div>
           <p>Jak poradzisz sobie z ratami i wydatkami, jeśli zabraknie dochodu? Co chcesz zabezpieczyć dla bliskich?</p>
           <a class="area-link" href="kalkulator/index.html#ty-i-bliscy">Pytania o życie i zdrowie</a>
         </article>
-        <article class="card" id="dom">
+        <article class="card reveal" id="dom">
           <h3>Dom i mieszkanie</h3><div class="illustration ill-home" aria-hidden="true"></div>
           <p>Sprawdź, co chcesz objąć ochroną: mury, wyposażenie lub szkody wyrządzone sąsiadom.</p>
           <a class="area-link" href="kalkulator/index.html#dom-transport">Pytania o dom</a>
         </article>
-        <article class="card" id="mobilnosc">
+        <article class="card reveal" id="mobilnosc">
           <h3>Samochód i podróże</h3><div class="illustration ill-road" aria-hidden="true"></div>
           <p>Oddziel obowiązkowe OC od pomocy po awarii i kosztów leczenia podczas podróży.</p>
           <a class="area-link" href="kalkulator/index.html#dom-transport">Pytania o auto i wyjazdy</a>
         </article>
-        <article class="card" id="firma">
+        <article class="card reveal" id="firma">
           <h3>Firma i zarząd</h3><div class="illustration ill-business" aria-hidden="true"></div>
           <p>Zobacz, czym różni się OC firmy od odpowiedzialności jej zarządu (D&amp;O).</p>
           <a class="area-link" href="kalkulator/index.html#biznes">Pytania o firmę</a>
@@ -87,8 +123,15 @@
       </div>
     </section>
 
+    <section class="manifest" aria-labelledby="manifest-title">
+      <div class="manifest-pin">
+        <span class="corner c1" aria-hidden="true">Życie</span><span class="corner c2" aria-hidden="true">Dom</span><span class="corner c3" aria-hidden="true">Auto</span><span class="corner c4" aria-hidden="true">Firma</span>
+        <h2 id="manifest-title" class="manifest-text">Najpierw zrozum, co obejmuje polisa. Dopiero potem ją podpisz.</h2>
+      </div>
+    </section>
+
     <section id="mapa-potrzeb" class="wrap" aria-labelledby="map-title">
-      <div class="map-card v28-guide">
+      <div class="map-card v28-guide reveal">
         <div><p class="label">Jak to działa</p><h2 id="map-title">Od pytań do <span class="chrome">własnego PDF-u.</span></h2>
           <div class="actions"><a class="btn primary" href="kalkulator/index.html">Otwórz Mapę potrzeb</a></div>
         </div>
@@ -102,12 +145,12 @@
     </section>
 
     <section id="o-mnie" class="wrap about" aria-labelledby="about-title">
-      <div class="about-photo">
+      <div class="about-photo reveal">
         <!-- Zdjęcie: wrzuć plik do assets/img/ (np. marcel.webp) i zamień ten <div> na:
              <img src="assets/img/marcel.webp" width="480" height="560" alt="Marcel Mazik"> -->
         <div class="about-initials" aria-hidden="true">MM</div>
       </div>
-      <div class="about-copy">
+      <div class="about-copy reveal">
         <p class="label">O mnie</p>
         <h2 id="about-title">Marcel Mazik.<br><span class="chrome">Polisy prostym językiem.</span></h2>
         <p>Pomagam zrozumieć, co obejmuje polisa, jakich kosztów nie pokryje i kiedy ubezpieczyciel może odmówić wypłaty. Chcę, żebyś wiedział, za co płacisz.</p>
@@ -120,8 +163,8 @@
     </section>
 
     <section class="wrap v28-faq" id="faq" aria-labelledby="faq-title">
-      <div class="section-title"><p class="label">Przed startem</p><h2 id="faq-title">Częste <span class="chrome">pytania.</span></h2></div>
-      <div class="v28-questions">
+      <div class="section-title reveal"><p class="label">Przed startem</p><h2 id="faq-title">Częste <span class="chrome">pytania.</span></h2></div>
+      <div class="v28-questions reveal">
         <details><summary>Czy wynik jest ofertą ubezpieczenia?</summary><p>Nie. Mapa podpowiada, co warto omówić. Nie wylicza składki i nie rekomenduje produktów.</p></details>
         <details><summary>Czy muszę podać dane, żeby pobrać PDF?</summary><p>Nie. Odpowiedzi są przeliczane na Twoim urządzeniu i nie są wysyłane. PDF zapisujesz u siebie.</p></details>
         <details><summary>Czy mogę przygotować mapę dla firmy?</summary><p>Tak. W sekcji „Biznes” zaznaczysz m.in. odpowiedzialność zarządu, zespół albo flotę.</p></details>
@@ -130,7 +173,7 @@
     </section>
 
     <section class="wrap contact" id="kontakt" aria-labelledby="contact-title">
-      <div class="contact-card">
+      <div class="contact-card reveal">
         <div>
           <p class="label">Kontakt</p>
           <h2 id="contact-title">Porozmawiajmy o Twojej <span class="chrome">ochronie.</span></h2>
@@ -159,6 +202,7 @@
       <p data-dane="towarzystwa"></p>
       <p><span data-dane="firma"></span><span data-dane="nip"><span>NIP: </span><span data-wartosc></span></span></p>
     </div>
+    <p class="wordmark" aria-hidden="true">Magik przez Z</p>
     <small>© <span data-rok>2026</span> Magik przez Z. Treści na stronie mają charakter informacyjny i nie są ofertą w rozumieniu Kodeksu cywilnego.</small>
   </div></footer>
 </body>
