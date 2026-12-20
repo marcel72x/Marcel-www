@@ -147,3 +147,4 @@ h3{font-weight:600;letter-spacing:-.03em}
 @media(prefers-reduced-motion:reduce){.illustration.photo img{transition:none}}
 @media(max-width:780px){.about-photo:has(.about-logo){max-width:16rem;justify-self:center}.about-photo .about-logo{width:110%}}
 .footer-inner>nav:first-child{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(10rem,max-content));gap:.65rem 2rem}
+.footer,:root[data-theme=light] .footer{border-top:0}.footer small,:root[data-theme=light] .footer small{border-top:0}
