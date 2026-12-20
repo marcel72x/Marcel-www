@@ -6,14 +6,17 @@
  *
  * Który wariant widzi gość:
  *   - adres z ?wariant=a lub ?wariant=b (albo #wariant-a / #wariant-b) wymusza wariant,
- *   - bez tego strona losuje 50/50 i zapamiętuje wynik w przeglądarce gościa.
+ *   - testAB: false (decyzja Marcela z 20.12.2026) → każdy widzi wariant B,
+ *   - testAB: true → strona losuje 50/50 i zapamiętuje wynik w przeglądarce gościa.
  *
  * TRYB TESTOWY: dopóki testowy jest true, formularze NICZEGO nie wysyłają.
  * Podłączenie MailerLite zrobimy dopiero po założeniu konta i uzupełnieniu
  * informacji o prywatności.
  */
 window.MAGIK_PORADNIK = {
-  testowy: true
+  testowy: true,
+  testAB: false,          // true = losowanie A/B; false = wszyscy widzą domyslnyWariant
+  domyslnyWariant: 'b'
 };
 
 (() => {
@@ -34,6 +37,7 @@ window.MAGIK_PORADNIK = {
   function wybierzWariant() {
     const z = wariantZAdresu();
     if (z) return z;
+    if (!cfg.testAB) return cfg.domyslnyWariant === 'a' ? 'a' : 'b';
     try {
       const saved = localStorage.getItem(KEY);
       if (saved === 'a' || saved === 'b') return saved;

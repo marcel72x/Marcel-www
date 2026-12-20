@@ -37,7 +37,8 @@ Wszystkie ścieżki są względne, więc strona działa po otwarciu `index.html`
 
 - **Wariant A**: poradnik pobiera się od razu, zapis na newsletter jest opcjonalny.
 - **Wariant B**: link do poradnika przychodzi e-mailem, zgoda na cotygodniowe maile jest osobna i opcjonalna.
-- Wymuszenie wariantu: `poradnik/?wariant=a` lub `poradnik/?wariant=b`. Bez parametru strona losuje 50/50 i zapamiętuje wynik w przeglądarce gościa.
+- Domyślnie wszyscy widzą **wariant B** (`testAB: false` w `assets/js/poradnik.js`). Po ustawieniu `testAB: true` strona losuje 50/50 i zapamiętuje wynik w przeglądarce gościa.
+- Wymuszenie wariantu: `poradnik/?wariant=a` lub `poradnik/?wariant=b`.
 - `testowy: true` w `assets/js/poradnik.js`: formularze niczego nie wysyłają, a u góry widać żółty pasek testowy.
 - Przed startem: prawdziwy PDF zamiast `assets/pdf/poradnik-TEST-wersja-robocza.pdf`, podłączenie listy mailingowej, informacja o przetwarzaniu danych (żółte pola) i aktualizacja polityki prywatności (dziś mówi, że strona nie zbiera e-maili).
 
