@@ -1,0 +1,110 @@
+/*
+ * FORMULARZ ZAPISU (landing1 i inne strony z formularzem .lead-form)
+ * -------------------------------------------------------------------
+ * USTAWIENIA.tryb:
+ *   'test'       – nic nie jest wysyłane, formularz tylko pokazuje podziękowanie (domyślnie).
+ *   'mailerlite' – kontakt trafia na listę w MailerLite. Wpisz numer konta i formularza
+ *                  z kodu „embedded form” (adres .../jsonp/KONTO/forms/FORMULARZ/subscribe).
+ *                  Pola w MailerLite: name, email (telefon i inne pola dodawane są tylko, jeśli formularz je ma).
+ *   'web3forms'  – zgłoszenie przychodzi mailem; wpisz klucz w USTAWIENIA.klucz.
+ *   'adres'      – wysyła JSON (POST) na adres z USTAWIENIA.adres.
+ */
+const USTAWIENIA = {
+  tryb: 'test',
+  mailerlite: {konto: '', formularz: ''},
+  klucz: '',
+  adres: ''
+};
+
+(() => {
+  'use strict';
+  const form = document.getElementById('lead-form');
+  if (!form) return;
+  const lang = (document.documentElement.lang || 'pl').slice(0, 2);
+  const T = {
+    pl: {imie: 'Wpisz imię.', telefon: 'Wpisz numer telefonu (min. 9 cyfr).', email: 'Wpisz poprawny adres e-mail.',
+         zgoda: 'Zaznacz wymaganą zgodę.', telZgoda: 'Wpisz numer telefonu, jeśli mam zadzwonić.', wysylam: 'Wysyłam…',
+         ok: 'Dziękuję! Mam Twój kontakt.', test: 'Tryb testowy: nic nie zostało wysłane.', blad: 'Nie udało się wysłać. Spróbuj jeszcze raz.'},
+    en: {imie: 'Please enter your first name.', telefon: 'Please enter a phone number (at least 9 digits).', email: 'Please enter a valid email address.',
+         zgoda: 'Please tick the required consent.', telZgoda: 'Please enter your phone number if you want a call.', wysylam: 'Sending…',
+         ok: 'Thank you! I have your details.', test: 'Test mode: nothing was sent.', blad: 'Sending failed. Please try again.'},
+    de: {imie: 'Bitte geben Sie Ihren Vornamen ein.', telefon: 'Bitte geben Sie eine Telefonnummer ein (mind. 9 Ziffern).', email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+         zgoda: 'Bitte bestätigen Sie die erforderliche Einwilligung.', telZgoda: 'Bitte geben Sie Ihre Telefonnummer ein, wenn ich anrufen soll.', wysylam: 'Wird gesendet…',
+         ok: 'Vielen Dank! Ich habe Ihre Daten.', test: 'Testmodus: Es wurde nichts gesendet.', blad: 'Senden fehlgeschlagen. Bitte erneut versuchen.'}
+  }[lang] || null;
+  if (!T) return;
+  const status = document.getElementById('lead-status');
+  const pole = n => form.elements[n];
+  const okTekst = form.dataset.ok || T.ok;
+
+  function sprawdz() {
+    const bledy = [];
+    const oznacz = (el, zle, tekst) => { el.setAttribute('aria-invalid', zle ? 'true' : 'false'); if (zle) bledy.push([el, tekst]); };
+    const imie = pole('imie'), mail = pole('email'), tel = pole('telefon'), telZgoda = pole('zgoda_telefon');
+    if (imie) oznacz(imie, imie.required && !imie.value.trim(), T.imie);
+    if (mail) oznacz(mail, !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim()), T.email);
+    if (tel) {
+      const cyfry = tel.value.replace(/[^\d]/g, '');
+      const potrzebny = tel.required || (telZgoda && telZgoda.checked);
+      oznacz(tel, (potrzebny || cyfry) && cyfry.length < 9, potrzebny && !cyfry ? T.telZgoda : T.telefon);
+    }
+    for (const box of form.querySelectorAll('input[type=checkbox][required]')) if (!box.checked) bledy.push([box, T.zgoda]);
+    return bledy;
+  }
+
+  async function wyslij(dane) {
+    const ml = USTAWIENIA.mailerlite;
+    if (USTAWIENIA.tryb === 'mailerlite' && ml.konto && ml.formularz) {
+      const fd = new FormData();
+      fd.append('fields[name]', dane.imie || ''); fd.append('fields[email]', dane.email);
+      if (dane.telefon) fd.append('fields[phone]', dane.telefon);
+      fd.append('ml-submit', '1'); fd.append('anticsrf', 'true');
+      const url = 'https://assets.mailerlite.com/jsonp/' + encodeURIComponent(ml.konto) + '/forms/' + encodeURIComponent(ml.formularz) + '/subscribe';
+      try {
+        const r = await fetch(url, {method: 'POST', body: fd});
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || j.success === false) throw new Error('mailerlite ' + r.status);
+      } catch (err) {
+        if (!(err instanceof TypeError)) throw err;
+        await fetch(url, {method: 'POST', body: fd, mode: 'no-cors'}); // gdy przeglądarka nie pokaże odpowiedzi
+      }
+      return 'ok';
+    }
+    if (USTAWIENIA.tryb === 'web3forms' && USTAWIENIA.klucz) {
+      const r = await fetch('https://api.web3forms.com/submit', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify({access_key: USTAWIENIA.klucz, subject: 'Nowy kontakt ze strony: ' + (dane.imie || dane.email), from_name: 'magikprzezz.pl', ...dane})});
+      if (!r.ok) throw new Error('web3forms ' + r.status);
+      return 'ok';
+    }
+    if (USTAWIENIA.tryb === 'adres' && USTAWIENIA.adres) {
+      const r = await fetch(USTAWIENIA.adres, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(dane)});
+      if (!r.ok) throw new Error('adres ' + r.status);
+      return 'ok';
+    }
+    await new Promise(r => setTimeout(r, 500));
+    return 'test';
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    status.className = 'lead-status';
+    if (pole('www') && pole('www').value) { status.textContent = okTekst; form.reset(); return; } // pułapka na boty
+    const bledy = sprawdz();
+    if (bledy.length) { status.textContent = bledy[0][1]; status.classList.add('lead-blad'); bledy[0][0].focus(); return; }
+    const dane = {jezyk: lang, strona: location.pathname, czas: new Date().toISOString()};
+    for (const el of form.elements) {
+      if (!el.name || el.name === 'www') continue;
+      dane[el.name] = el.type === 'checkbox' ? (el.checked ? 'tak' : 'nie') : el.value.trim();
+    }
+    const przycisk = form.querySelector('.lead-wyslij');
+    przycisk.disabled = true; status.textContent = T.wysylam;
+    try {
+      const wynik = await wyslij(dane);
+      form.reset();
+      status.textContent = okTekst + (wynik === 'test' ? ' (' + T.test + ')' : '');
+      status.classList.add('lead-ok');
+    } catch (err) {
+      status.textContent = T.blad; status.classList.add('lead-blad');
+    } finally { przycisk.disabled = false; }
+  });
+})();
