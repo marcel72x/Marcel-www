@@ -12,7 +12,7 @@
   font-family:Inter,"Segoe UI",system-ui,sans-serif;
 }
 :root[data-theme=light]{
-  --base:#f3f3f1;--ink:#111214;--muted:#4f535b;--line:#0000001f;--subtle-line:#0000001a;
+  --base:#fbfbfa;--ink:#111214;--muted:#4f535b;--line:#0000001f;--subtle-line:#0000001a;
   --accent:#1d64c2;--accent-strong:#1756a8;--focus:#1d64c2;--glow:#4f8fdc;
   --glass:#ffffffa6;--glass-hi:#ffffffd9;--glass-line:#0000001a;--surface:#ffffffb3;
 }
@@ -109,8 +109,8 @@ h3{font-weight:600;letter-spacing:-.03em}
 .fx .wordmark .l{transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 45ms)}
 .fx .wordmark.on .l{transform:none}
 @media(min-width:781px) and (min-height:700px){
-  body:has(.hero-band) main{position:relative;z-index:1;background:var(--base);box-shadow:0 30px 60px #0008}
-  :root[data-theme=light] body:has(.hero-band) main{box-shadow:0 30px 60px #0002}
+  body:has(.hero-band) main{position:relative;z-index:1;background:var(--base);box-shadow:none}
+  :root[data-theme=light] body:has(.hero-band) main{box-shadow:none}
   body:has(.hero-band) .footer{position:sticky;bottom:0;z-index:0}
 }
 

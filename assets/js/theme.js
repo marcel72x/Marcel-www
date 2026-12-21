@@ -19,7 +19,7 @@
     mine = mode;
     root.dataset.theme = mode;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = dark ? '#050506' : '#f2f4f5';
+    if (meta) meta.content = dark ? '#050506' : '#fbfbfa';
     const button = document.querySelector('[data-theme-toggle]');
     if (!button) return;
     button.setAttribute('aria-pressed', String(dark));
