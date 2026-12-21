@@ -459,4 +459,4 @@ select.lead-pole{appearance:auto}
 .lp-linki{margin:0}.lp-linki a{color:var(--ink)}
 @media(max-width:900px){.lp-hero{grid-template-columns:1fr}.lp .lead-form{position:static}.lp-awatar{display:none}.lp-kroki-lista{grid-template-columns:1fr}.lp-obszary-siatka{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.lead-dwa{grid-template-columns:1fr}.lp .theme-toggle span{display:none}}
-@media(max-width:520px){.lp .brand span{display:none}.lp .lp-top-cta{padding:.45rem .9rem}}
+
