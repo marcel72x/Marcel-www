@@ -87,6 +87,17 @@ T = {
    ('See how business liability insurance differs from directors’ and officers’ liability (D&amp;O).',
     'Sehen Sie, wie sich die Betriebshaftpflicht von der Managerhaftung (D&amp;O) unterscheidet.'),
  '>Pytania o firmę<': ('>Questions about your business<', '>Fragen zum Unternehmen<'),
+ '<h3>Samochód</h3>': ('<h3>Car</h3>', '<h3>Auto</h3>'),
+ 'Oddziel obowiązkowe OC od autocasco, pomocy po awarii i ochrony kierowcy.': ('Tell compulsory motor liability (OC) apart from comprehensive cover (AC), breakdown assistance and driver protection.', 'Unterscheiden Sie die Pflicht-Kfz-Haftpflicht (OC) von Vollkasko (AC), Pannenhilfe und Fahrerschutz.'),
+ '>Pytania o auto<': ('>Questions about your car<', '>Fragen zum Auto<'),
+ '<h3>Podróże</h3>': ('<h3>Travel</h3>', '<h3>Reisen</h3>'),
+ 'alt="Marcel z walizką i paszportem gotowy do podróży"': ('alt="Marcel with a suitcase and passport, ready to travel"', 'alt="Marcel mit Koffer und Reisepass, bereit für die Reise"'),
+ 'Koszty leczenia za granicą, bagaż, odwołany lot. Sprawdź, czego potrzebujesz na wyjazd.': ('Medical costs abroad, luggage, a cancelled flight. Find out what you need for your trip.', 'Behandlungskosten im Ausland, Gepäck, ein gestrichener Flug. Prüfen Sie, was Sie für die Reise brauchen.'),
+ '>Pytania o podróże<': ('>Questions about travel<', '>Fragen zu Reisen<'),
+ '<h3>OC zawodowe</h3>': ('<h3>Professional liability</h3>', '<h3>Berufshaftpflicht</h3>'),
+ 'alt="Marcel podaje polisę lekarce, obok stoi inżynier"': ('alt="Marcel hands a policy to a doctor, with an engineer beside them"', 'alt="Marcel überreicht einer Ärztin eine Police, daneben ein Ingenieur"'),
+ 'Lekarz, księgowa, architekt, prawnik: błąd w pracy może kosztować. Zobacz, jak się przed tym chronić.': ('Doctor, accountant, architect, lawyer: a mistake at work can be costly. See how to protect yourself.', 'Ärztin, Steuerberater, Architektin, Anwalt: Ein Fehler im Beruf kann teuer werden. Sehen Sie, wie Sie sich schützen.'),
+ '>Pytania o OC zawodowe<': ('>Questions about professional liability<', '>Fragen zur Berufshaftpflicht<'),
  # manifest
  'Najpierw zrozum, co obejmuje polisa. Dopiero potem ją podpisz.': ('First understand what the policy covers. Only then sign it.', 'Verstehen Sie zuerst, was die Police abdeckt. Erst dann unterschreiben Sie.'),
  # jak to działa
