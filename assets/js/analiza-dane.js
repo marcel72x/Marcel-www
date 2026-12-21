@@ -61,6 +61,71 @@
         ]}
       ]
     },
+    firma: {
+      tytul:'Firma', naglowek:'Analiza potrzeb: firma',
+      wstep:'Te same pytania zadaję firmom przed doborem ubezpieczenia działalności. Zaznacz odpowiedzi, a na końcu wyślij je do mnie albo pobierz dla siebie.',
+      sekcje:[
+        {tytul:'O firmie (opcjonalnie)', pytania:[
+          na('firma-branza','Czym zajmuje się firma?','tekst',{placeholder:'np. usługi remontowe'}),
+          na('firma-osoby','Ile osób pracuje w firmie?','jeden',{opcje:['Tylko ja','2–9','10–49','50 i więcej']}),
+          na('firma-koniec','Kiedy kończy się obecna polisa?','data')
+        ]},
+        {tytul:'Zakres ochrony', pytania:[
+          tn('firma-oc','Czy zależy Ci na pokryciu kosztów szkód wyrządzonych innym w ramach prowadzonej działalności?'),
+          tn('firma-budynki','Czy zależy Ci na odszkodowaniu w razie zniszczenia budynków firmowych i maszyn?'),
+          tn('firma-wyposazenie','Czy zależy Ci na odszkodowaniu w razie zniszczenia lub kradzieży wyposażenia (sprzęt komputerowy, meble)?'),
+          tn('firma-pojazdy','Czy zależy Ci na odszkodowaniu w razie zniszczenia lub kradzieży pojazdów?'),
+          tn('firma-cyber','Czy zależy Ci na odszkodowaniu w razie ataku hakerskiego na systemy informatyczne firmy?'),
+          zakresMniejszy
+        ]}
+      ]
+    },
+    podroze: {
+      tytul:'Podróże', naglowek:'Analiza potrzeb: podróż',
+      wstep:'Pytania, które zadaję przed doborem ubezpieczenia na wyjazd. Zaznacz odpowiedzi, a na końcu wyślij je do mnie albo pobierz dla siebie.',
+      sekcje:[
+        {tytul:'O wyjeździe (opcjonalnie)', pytania:[
+          na('podroz-kierunek','Dokąd jedziesz?','jeden',{opcje:['Polska','Europa','Poza Europą','USA lub Kanada']}),
+          na('podroz-osoby','Ile osób jedzie?','jeden',{opcje:['1','2','3–4','5 i więcej']}),
+          na('podroz-termin','Kiedy wyjazd i na ile dni?','tekst',{placeholder:'np. luty, 7 dni'})
+        ]},
+        {tytul:'Zakres ochrony', pytania:[
+          tn('podroz-leczenie','Czy zależy Ci na pokryciu kosztów leczenia i transportu do kraju?'),
+          tn('podroz-sport','Czy planujesz narty, nurkowanie lub inne sporty ryzykowne?'),
+          tn('podroz-przewlekle','Czy polisa ma obejmować zaostrzenie chorób przewlekłych?'),
+          tn('podroz-rezygnacja','Czy zależy Ci na zwrocie kosztów, gdy musisz odwołać lub przerwać wyjazd?'),
+          tn('podroz-bagaz','Czy zależy Ci na ubezpieczeniu bagażu i sprzętu?'),
+          tn('podroz-oc','Czy zależy Ci na pokryciu szkód, które wyrządzisz komuś za granicą?'),
+          tn('podroz-auto','Czy jedziesz autem i zależy Ci na pomocy drogowej za granicą?'),
+          tn('podroz-praca','Czy jedziesz do pracy, także fizycznej?'),
+          tn('podroz-roczna','Czy wyjeżdżasz kilka razy w roku (polisa roczna)?'),
+          zakresMniejszy
+        ]}
+      ]
+    },
+    'oc-zawodowe': {
+      tytul:'OC zawodowe', naglowek:'Analiza potrzeb: OC zawodowe',
+      wstep:'Pytania, które zadaję przed doborem OC zawodowego lub OC pracownika. Zaznacz odpowiedzi, a na końcu wyślij je do mnie albo pobierz dla siebie.',
+      sekcje:[
+        {tytul:'O Twojej pracy (opcjonalnie)', pytania:[
+          na('ocz-zawod','Jaki zawód wykonujesz?','tekst',{placeholder:'np. księgowa, lekarz, kierownik budowy'}),
+          na('ocz-forma','Jak pracujesz?','jeden',{opcje:['Na etacie','Własna działalność','Spółka']}),
+          na('ocz-koniec','Kiedy kończy się obecna polisa?','data')
+        ]},
+        {tytul:'Zakres ochrony', pytania:[
+          tn('ocz-obowiazkowe','Czy wykonujesz zawód z obowiązkowym OC (np. lekarz, adwokat, księgowy, architekt, pośrednik)?'),
+          tn('ocz-nadwyzka','Czy chcesz podnieść sumę ochrony ponad minimum ustawowe?'),
+          tn('ocz-pracownik','Czy pracujesz na etacie i chcesz ochrony za szkody wyrządzone pracodawcy?'),
+          tn('ocz-mienie','Czy masz powierzone mienie, np. auto służbowe, sprzęt lub kasę?'),
+          tn('ocz-blad','Czy klient może stracić pieniądze przez Twój błąd lub przeoczenie?'),
+          tn('ocz-dane','Czy pracujesz z danymi osobowymi lub poufnymi informacjami klientów?'),
+          tn('ocz-zagranica','Czy pracujesz także za granicą lub dla zagranicznych klientów?'),
+          tn('ocz-wstecz','Czy chcesz ochrony za błędy popełnione przed zawarciem polisy?'),
+          tn('ocz-prawna','Czy zależy Ci na pomocy prawnika w sporach zawodowych?'),
+          zakresMniejszy
+        ]}
+      ]
+    },
     dom: {
       tytul:'Dom i mieszkanie', naglowek:'Analiza potrzeb: dom i mieszkanie',
       wstep:'Te same pytania zadaję klientom przed doborem polisy na dom lub mieszkanie. Zaznacz odpowiedzi, a na końcu wyślij je do mnie albo pobierz dla siebie.',
@@ -86,13 +151,6 @@
       ]
     }
   };
-
-  // Firma: tymczasowo pytania z Mapy potrzeb (needs-core.js), dopóki nie przyjdą pytania z APK towarzystwa.
-  const core = globalThis.MgzNeeds;
-  const zMapy = (ids) => core ? core.areas.filter(a=>ids.includes(a.id)).map(a=>({tytul:a.title, pytania:a.questions.map(q=>tn(q.id,q.text))})) : [];
-  analizy.firma = {tytul:'Firma', naglowek:'Analiza potrzeb: firma',
-    wstep:'Pytania o majątek, odpowiedzialność i ludzi w Twojej firmie. Przy każdym zaznacz Tak lub Nie, a na końcu wyślij odpowiedzi do mnie albo pobierz dla siebie.',
-    sekcje:zMapy(['firma','odpowiedzialnosc','pracownicy','transport'])};
 
   globalThis.MgzAnalizy = analizy;
 })();
