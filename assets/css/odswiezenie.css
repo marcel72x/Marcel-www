@@ -370,3 +370,28 @@ textarea.analiza-pole{display:block;margin-top:.5rem;resize:vertical}
 /* druga część nagłówków w kolorze akcentu */
 .chrome,:root[data-theme=light] .chrome{color:var(--accent)}
 :root[data-theme=light]{--frame-glow:radial-gradient(ellipse 58% 62% at 50% 62%,color-mix(in srgb,var(--glow) 30%,transparent),transparent 72%)}
+/* Okienko kontaktu (Zadzwoń / Napisz) */
+.kontakt-okno{width:min(92vw,30rem);padding:2rem 1.8rem 1.6rem;border-radius:1.4rem;background:var(--frame-bg);color:var(--ink);border:1px solid var(--frame-line);box-shadow:var(--frame-shadow),0 0 70px -10px color-mix(in srgb,var(--glow) 55%,transparent)}
+:root:not([data-theme=light]) .kontakt-okno{background:linear-gradient(180deg,#19191b 0%,#121214 100%)}
+.kontakt-okno::backdrop{background:#000000a6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.kontakt-okno h2{font-family:var(--head);font-size:2rem;margin:0 0 .4rem}
+.kontakt-okno-info{margin:0;color:var(--muted)}
+.kontakt-okno-wartosc{margin:.5rem 0 1.4rem;font-family:var(--head);font-weight:600;font-size:clamp(1.35rem,5.5vw,1.9rem);letter-spacing:-.02em;color:var(--accent);word-break:break-all;user-select:all}
+.kontakt-okno-przyciski{display:flex;flex-wrap:wrap;gap:.7rem}
+.kontakt-okno-przyciski .btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:.55rem 1.2rem;border-radius:999px;font:600 1rem/1.2 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.kontakt-okno-x{position:absolute;top:.8rem;right:.9rem;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--frame-line);background:transparent;color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
+.kontakt-okno-x:hover{border-color:var(--accent)}
+.kontakt-okno-status{min-height:1.2em;margin:.8rem 0 0;color:var(--muted);font-size:.95rem}
+/* Menu z „Mapą potrzeb”: w jednej linii; poniżej 1100 px chowa się pod przycisk menu */
+.top .wide-nav a{white-space:nowrap}
+@media(min-width:1101px) and (max-width:1279px){.top .wide-nav{gap:.95rem;font-size:.92rem}}
+@media(min-width:681px) and (max-width:1100px){
+  .wide-nav{display:none}
+  .mobile-nav{display:block;position:static}
+  .mobile-nav summary{width:2.9rem;height:2.9rem;display:grid;place-items:center;list-style:none;border-radius:.7rem;cursor:pointer}
+  .mobile-nav summary::-webkit-details-marker{display:none}
+  .mobile-nav:not([open]) .menu-cross,.mobile-nav[open] .menu-lines{display:none}
+  .mobile-nav nav{position:absolute;top:100%;left:0;right:0;padding:.5rem 2rem 1rem;display:grid;border-bottom:1px solid var(--line)}
+  .mobile-nav nav a{min-height:3rem;display:flex;align-items:center;border-bottom:1px solid var(--line);text-decoration:none}
+  .mobile-nav nav .lang-switch-m{display:none}
+}
