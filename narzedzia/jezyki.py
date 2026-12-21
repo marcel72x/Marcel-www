@@ -105,7 +105,7 @@ T = {
  'Najpierw zrozum, co obejmuje polisa. Dopiero potem ją podpisz.': ('First understand what the policy covers. Only then sign it.', 'Verstehen Sie zuerst, was die Police abdeckt. Erst dann unterschreiben Sie.'),
  # jak to działa
  '>Jak to działa<': ('>How it works<', '>So funktioniert es<'),
- 'Od pytań do <span class="chrome">własnego PDF-u.</span>': ('From questions to <span class="chrome">your own PDF.</span>', 'Von Fragen zu <span class="chrome">Ihrem eigenen PDF.</span>'),
+ 'Odpowiedz na kilka prostych pytań <span class="chrome">i dowiedz się, czego potrzebujesz.</span>': ('Answer a few simple questions <span class="chrome">and find out what you need.</span>', 'Beantworten Sie ein paar einfache Fragen <span class="chrome">und erfahren Sie, was Sie brauchen.</span>'),
  '<strong>Zaznacz, co Cię dotyczy</strong><p>Możesz pominąć każde pytanie.</p>': ('<strong>Tick what applies to you</strong><p>You can skip any question.</p>', '<strong>Kreuzen Sie an, was zutrifft</strong><p>Jede Frage können Sie überspringen.</p>'),
  '<strong>Sprawdź podsumowanie</strong><p>Zobacz tematy do rozmowy i dokumenty, które warto przygotować.</p>': ('<strong>Check the summary</strong><p>See the topics to discuss and the documents worth preparing.</p>', '<strong>Zusammenfassung ansehen</strong><p>Sehen Sie die Gesprächsthemen und die Unterlagen, die Sie vorbereiten sollten.</p>'),
  '<strong>Zapisz PDF dla siebie</strong><p>Twoje odpowiedzi nie opuszczają przeglądarki.</p>': ('<strong>Save the PDF for yourself</strong><p>Your answers never leave your browser.</p>', '<strong>PDF für sich speichern</strong><p>Ihre Antworten verlassen Ihren Browser nicht.</p>'),

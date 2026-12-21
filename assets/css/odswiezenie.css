@@ -397,3 +397,4 @@ textarea.analiza-pole{display:block;margin-top:.5rem;resize:vertical}
 }
 .analiza-page .needs-areas{grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}
 .analiza-obszar-tytul{font-family:var(--head);font-size:1.4rem;margin:1.4rem 0 .6rem}
+#map-title{font-size:clamp(2rem,3.4vw,3rem);line-height:1.05}
