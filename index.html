@@ -16,9 +16,7 @@
   <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/strona.css">
   <link rel="stylesheet" href="assets/css/wspolne.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/fonts/fonty.css">
   <link rel="stylesheet" href="assets/css/odswiezenie.css">
   <script defer src="assets/js/dane.js"></script>
   <script defer src="assets/js/menu.js"></script>
@@ -31,6 +29,7 @@
       <a class="brand" href="#start"><img src="assets/img/logo-znak.webp" width="48" height="48" alt=""><span>magikprzezz.pl</span></a>
       <nav class="wide-nav" aria-label="Nawigacja główna"><a href="#ochrona">Obszary ochrony</a><a href="#o-mnie">O mnie</a><a href="#faq">Pytania</a><a href="#kontakt">Kontakt</a><a href="polityka-prywatnosci.html">Polityka prywatności</a></nav>
       <div class="top-tools">
+        <!--jezyki--><nav class="lang-switch" aria-label="Język strony"><a href="index.html" lang="pl" hreflang="pl" aria-current="true">PL</a><a href="en/index.html" lang="en" hreflang="en">EN</a><a href="de/index.html" lang="de" hreflang="de">DE</a></nav><!--/jezyki-->
         <button type="button" class="theme-toggle" data-theme-toggle aria-label="Tryb ciemny" aria-pressed="true" hidden>
           <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 14.3A8.8 8.8 0 0 1 9.7 3.5a8.8 8.8 0 1 0 10.8 10.8Z"/></svg>
           <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg>
@@ -38,7 +37,7 @@
         </button>
         <details class="mobile-nav">
           <summary aria-label="Menu" aria-controls="mobile-links"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="menu-lines" d="M3 6h18M3 12h18M3 18h18"/><path class="menu-cross" d="m5 5 14 14m0-14L5 19"/></svg></summary>
-          <nav id="mobile-links" aria-label="Nawigacja mobilna"><a href="#ochrona">Obszary ochrony</a><a href="#mapa-potrzeb">Mapa potrzeb</a><a href="#o-mnie">O mnie</a><a href="#faq">Pytania</a><a href="#kontakt">Kontakt</a><a href="polityka-prywatnosci.html">Polityka prywatności</a></nav>
+          <nav id="mobile-links" aria-label="Nawigacja mobilna"><a href="#ochrona">Obszary ochrony</a><a href="#mapa-potrzeb">Mapa potrzeb</a><a href="#o-mnie">O mnie</a><a href="#faq">Pytania</a><a href="#kontakt">Kontakt</a><a href="polityka-prywatnosci.html">Polityka prywatności</a><!--jezyki-m--><div class="lang-switch lang-switch-m" role="group" aria-label="Język strony"><a href="index.html" lang="pl" hreflang="pl" aria-current="true">PL</a><a href="en/index.html" lang="en" hreflang="en">EN</a><a href="de/index.html" lang="de" hreflang="de">DE</a></div><!--/jezyki-m--></nav>
         </details>
       </div>
     </div>
@@ -71,17 +70,17 @@
       <div class="section-title reveal"><h2 id="services-title">Co chcesz <span class="chrome">zabezpieczyć?</span></h2></div>
       <div class="card-grid">
         <article class="card reveal" id="zycie">
-          <h3>Życie i zdrowie</h3><div class="illustration photo"><img src="assets/img/obszary/zycie.webp" width="1200" height="675" loading="lazy" alt="Marcel z parasolem chroni uśmiechniętą rodzinę"></div>
+          <h3>Życie i zdrowie</h3><div class="illustration photo"><img src="assets/img/obszary/zycie.webp" width="1200" height="675" loading="lazy" alt="Marcel trzyma czarny parasol nad uśmiechniętą rodziną"></div>
           <p>Jak poradzisz sobie z ratami i wydatkami, jeśli zabraknie dochodu? Co chcesz zabezpieczyć dla bliskich?</p>
           <a class="area-link" href="kalkulator/index.html#ty-i-bliscy">Pytania o życie i zdrowie</a>
         </article>
         <article class="card reveal" id="dom">
-          <h3>Dom i mieszkanie</h3><div class="illustration photo"><img src="assets/img/obszary/dom.webp" width="1200" height="675" loading="lazy" alt="Marcel pokazuje kciuk w górę obok małego domu"></div>
+          <h3>Dom i mieszkanie</h3><div class="illustration photo"><img src="assets/img/obszary/dom.webp" width="1200" height="675" loading="lazy" alt="Marcel z otwartymi ramionami stoi przed swoim domem"></div>
           <p>Sprawdź, co chcesz objąć ochroną: mury, wyposażenie lub szkody wyrządzone sąsiadom.</p>
           <a class="area-link" href="kalkulator/index.html#dom-transport">Pytania o dom</a>
         </article>
         <article class="card reveal" id="mobilnosc">
-          <h3>Samochód i podróże</h3><div class="illustration photo"><img src="assets/img/obszary/auto.webp" width="1200" height="675" loading="lazy" alt="Marcel z kluczykami opiera się o granatowe auto"></div>
+          <h3>Samochód i podróże</h3><div class="illustration photo"><img src="assets/img/obszary/auto.webp" width="1200" height="675" loading="lazy" alt="Marcel z kluczykami opiera się o czerwone auto"></div>
           <p>Oddziel obowiązkowe OC od pomocy po awarii i kosztów leczenia podczas podróży.</p>
           <a class="area-link" href="kalkulator/index.html#dom-transport">Pytania o auto i wyjazdy</a>
         </article>
@@ -177,6 +176,7 @@
     </nav>
     <p class="wordmark" aria-hidden="true">magikprzezz.pl</p>
     <small>© <span data-rok>2026</span> magikprzezz.pl. Treści na stronie mają charakter informacyjny i nie są ofertą w rozumieniu kodeksu cywilnego.</small>
+    <p class="to-top-row"><a class="btn secondary to-top" href="#gora">↑ Wróć na górę</a></p>
   </div></footer>
 </body>
 </html>
