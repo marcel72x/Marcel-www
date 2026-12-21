@@ -69,7 +69,7 @@ T = {
     'Wie würden Sie Kreditraten und Ausgaben stemmen, wenn Ihr Einkommen wegfällt? Was möchten Sie für Ihre Liebsten absichern?'),
  '>Pytania o życie i zdrowie<': ('>Questions about life and health<', '>Fragen zu Leben und Gesundheit<'),
  '<h3>Dom i mieszkanie</h3>': ('<h3>Home and flat</h3>', '<h3>Haus und Wohnung</h3>'),
- 'alt="Marcel z otwartymi ramionami stoi przed swoim domem"': ('alt="Marcel with open arms standing in front of a house"', 'alt="Marcel steht mit offenen Armen vor einem Haus"'),
+ 'alt="Marcel wychodzi z domu z otwartymi ramionami"': ('alt="Marcel walking out of his house with open arms"', 'alt="Marcel kommt mit offenen Armen aus seinem Haus"'),
  'Sprawdź, co chcesz objąć ochroną: mury, wyposażenie lub szkody wyrządzone sąsiadom.':
    ('Decide what you want covered: the building, its contents or damage you cause to your neighbours.',
     'Legen Sie fest, was geschützt sein soll: das Gebäude, der Hausrat oder Schäden, die Sie Nachbarn zufügen.'),
