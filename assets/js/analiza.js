@@ -1,5 +1,5 @@
-/* Silnik analizy potrzeb: rysuje pytania z analiza-dane.js, zbiera odpowiedzi,
-   przygotowuje e-mail do Marcela (mailto) albo PDF dla klienta. Nic nie wysyła sam. */
+/* Silnik analizy potrzeb: rysuje pytania z analiza-dane.js, zbiera odpowiedzi
+   i robi z nich PDF dla klienta. Nic nie zapisuje ani nie wysyła: odpowiedzi zostają u klienta. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -90,43 +90,6 @@
     return {pozycje,uwagi:$('analiza-uwagi').value.trim(),data:dateFmt.format(new Date())};
   }
 
-  // Dwie drogi na końcu: wysyłka do Marcela albo PDF dla siebie.
-  const tryby={wyslij:$('analiza-panel-wyslij'),pobierz:$('analiza-panel-pobierz')};
-  for(const b of document.querySelectorAll('[data-tryb]'))b.addEventListener('click',()=>{
-    for(const [k,panel] of Object.entries(tryby)){
-      const on=k===b.dataset.tryb;panel.hidden=!on;
-      document.querySelector('[data-tryb="'+k+'"]').setAttribute('aria-expanded',String(on));
-    }
-    tryby[b.dataset.tryb].querySelector('input,button').focus();
-  });
-
-  function tekstWiadomosci(){
-    const z=zbierz(), imie=$('analiza-imie').value.trim(), kontakt=$('analiza-kontakt').value.trim();
-    const linie=[analiza.naglowek,'Data: '+z.data,''];
-    if(imie)linie.push('Imię: '+imie);
-    if(kontakt)linie.push('Kontakt: '+kontakt);
-    if(imie||kontakt)linie.push('');
-    let ostatnia='';
-    for(const p of z.pozycje){
-      if(p.sekcja!==ostatnia){linie.push('— '+p.sekcja+' —');ostatnia=p.sekcja;}
-      linie.push(p.pytanie,'  → '+p.odp);
-    }
-    if(z.uwagi)linie.push('','Uwagi: '+z.uwagi);
-    return linie.join('\n');
-  }
-  const status=$('analiza-status');
-  $('analiza-mail').addEventListener('click',()=>{
-    const zgoda=$('analiza-zgoda');
-    if(!zgoda.checked){status.textContent='Zaznacz zgodę na kontakt, żebym mógł odpowiedzieć na Twoją wiadomość.';zgoda.focus();return;}
-    const adres=String((globalThis.MAGIK_DANE||{}).email||'').trim();
-    const temat=analiza.naglowek+' ze strony magikprzezz.pl';
-    location.href='mailto:'+adres+'?subject='+encodeURIComponent(temat)+'&body='+encodeURIComponent(tekstWiadomosci());
-    status.textContent='Otworzył się Twój program pocztowy z gotową wiadomością. Wystarczy kliknąć Wyślij. Jeśli nic się nie otworzyło, skopiuj odpowiedzi i wyślij je na '+adres+'.';
-  });
-  $('analiza-kopiuj').addEventListener('click',async ()=>{
-    try{await navigator.clipboard.writeText(tekstWiadomosci());status.textContent='Skopiowano. Wklej odpowiedzi do wiadomości lub SMS-a.';}
-    catch{status.textContent='Nie udało się skopiować. Pobierz PDF i wyślij go jako załącznik.';}
-  });
   $('analiza-pdf').addEventListener('click',async ()=>{
     const button=$('analiza-pdf'), info=$('analiza-pdf-status');button.disabled=true;
     try{
@@ -149,6 +112,6 @@
   $('analiza-drukuj').addEventListener('click',()=>window.print());
   $('analiza-wyczysc').addEventListener('click',()=>{
     for(const i of root.querySelectorAll('input')) if(i.type==='radio'||i.type==='checkbox')i.checked=false;else i.value='';
-    $('analiza-uwagi').value='';postep();status.textContent='';
+    $('analiza-uwagi').value='';postep();$('analiza-pdf-status').textContent='';
   });
 })();
