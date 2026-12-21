@@ -370,3 +370,5 @@ textarea.analiza-pole{display:block;margin-top:.5rem;resize:vertical}
 /* druga część nagłówków w kolorze akcentu */
 .chrome,:root[data-theme=light] .chrome{color:var(--accent)}
 :root[data-theme=light]{--frame-glow:radial-gradient(ellipse 58% 62% at 50% 62%,color-mix(in srgb,var(--glow) 30%,transparent),transparent 72%)}
+.analiza-page .needs-areas{grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}
+.analiza-obszar-tytul{font-family:var(--head);font-size:1.4rem;margin:1.4rem 0 .6rem}

@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#050506">
-  <title>Mapa potrzeb ubezpieczeniowych | Magik przez Z</title>
-  <meta name="description" content="Sprawdź, które ryzyka warto omówić, i zachowaj własne podsumowanie w PDF bez podawania danych kontaktowych.">
+  <title>Mapa potrzeb ubezpieczeniowych | magikprzezz.pl</title>
+  <meta name="description" content="Krótka analiza potrzeb ubezpieczeniowych. Odpowiedzi zostają u Ciebie, a podsumowanie pobierasz w PDF.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
-  <meta property="og:title" content="Mapa potrzeb ubezpieczeniowych | Magik przez Z">
-  <meta property="og:description" content="Bezpłatne podsumowanie w PDF. Odpowiedzi zostają na Twoim urządzeniu.">
+  <meta property="og:title" content="Mapa potrzeb ubezpieczeniowych | magikprzezz.pl">
+  <meta property="og:description" content="Odpowiedz na pytania i pobierz podsumowanie w PDF. Odpowiedzi zostają u Ciebie.">
   <link rel="icon" href="../assets/img/logo.webp" type="image/webp">
   <script src="../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../assets/css/kalkulator.css">
@@ -18,11 +18,11 @@
   <link rel="stylesheet" href="../assets/fonts/fonty.css">
   <link rel="stylesheet" href="../assets/css/odswiezenie.css">
   <script defer src="../assets/js/dane.js"></script>
-  <script defer src="../assets/js/needs-core.js"></script>
   <script defer src="../assets/js/needs-pdf.js"></script>
-  <script defer src="../assets/js/needs-ui.js"></script>
+  <script defer src="../assets/js/analiza-dane.js"></script>
+  <script defer src="../assets/js/analiza.js"></script>
 </head>
-<body class="magik-calculator">
+<body class="magik-calculator analiza-page" data-analiza="mapa">
   <header class="nav topbar needs-no-print">
     <div class="container navin topbar-inner">
       <a class="brand" href="../index.html">
@@ -37,63 +37,49 @@
     </div>
   </header>
 
-<main class="needs-page">
+<main class="needs-page" id="gora">
 <a class="needs-back needs-no-print" href="../index.html#mapa-potrzeb">← Wróć na stronę główną</a>
 <section class="needs-intro">
-<p class="needs-eyebrow">MAGIK PRZEZ Z / MAPA POTRZEB</p>
 <h1>Mapa potrzeb<br>ubezpieczeniowych</h1>
-<p>Sprawdź, jakie ryzyka warto omówić i jakie dokumenty przygotować. Wynik i PDF dostaniesz bez zostawiania telefonu czy e-maila.</p>
-<p class="needs-privacy">Odpowiedzi są przeliczane na Twoim urządzeniu. Narzędzie nie zapisuje ich ani nie wysyła.</p>
+<p>Te same pytania zadaję klientom przed doborem ubezpieczenia. Wybierz obszary, które Cię dotyczą, odpowiedz na pytania i pobierz podsumowanie w PDF.</p>
+<p class="needs-privacy">Odpowiedzi zostają tylko u Ciebie. Strona niczego nie zapisuje ani nie wysyła.</p>
 </section>
-<noscript><p class="needs-callout">Do obliczenia podsumowania potrzebny jest JavaScript. Bez niego narzędzie nie działa, ale też nic nie zostanie wysłane.</p></noscript>
-<section class="needs-survey" aria-labelledby="needs-start" id="kalkulator-potrzeb">
-<h2 id="needs-start">Twoja sytuacja</h2>
-<p>Najpierw wybierz obszary, które Cię dotyczą. Potem przy każdym pytaniu zaznacz „Dotyczy mnie”, „Mam już polisę” albo „Nie”. Każde pytanie możesz pominąć. Nie podawaj nazwisk, danych kontaktowych ani informacji o zdrowiu.</p>
+<noscript><p class="needs-callout">Mapa potrzeb potrzebuje włączonego JavaScriptu.</p></noscript>
+<section class="needs-survey" aria-labelledby="analiza-pytania">
+<h2 id="analiza-pytania">Twoja sytuacja</h2>
+<p>Każde pytanie możesz pominąć. Nie podawaj tu informacji o zdrowiu.</p>
 <div class="needs-step">
-<h3 id="needs-areas-title">1. Wybierz obszary</h3>
-<div class="needs-areas" id="needs-areas" role="group" aria-labelledby="needs-areas-title"></div>
-<div class="needs-actions needs-areas-actions"><button type="button" id="needs-all" class="needs-muted">Zaznacz wszystkie</button></div>
+<h3 id="analiza-obszary-tytul">1. Wybierz obszary</h3>
+<div class="needs-areas" id="analiza-obszary" role="group" aria-labelledby="analiza-obszary-tytul"></div>
+<div class="needs-actions"><button type="button" id="analiza-wszystkie" class="needs-muted">Zaznacz wszystkie</button></div>
 </div>
 <div class="needs-step">
 <h3>2. Odpowiedz na pytania</h3>
-<p class="needs-hint" id="needs-empty">Wybierz przynajmniej jeden obszar, a tu pojawią się pytania.</p>
-<div id="needs-questions"></div>
-<p class="needs-progress" id="needs-progress" aria-live="polite"></p>
+<p class="needs-hint" id="analiza-pusto">Wybierz przynajmniej jeden obszar, a tu pojawią się pytania.</p>
+<div id="analiza"></div>
+<p class="needs-progress" id="analiza-postep" aria-live="polite"></p>
 </div>
-<details class="needs-budget">
-<summary>Opcjonalnie: policz prosty scenariusz budżetowy</summary>
-<p>Wystarczą przedziały. Pokażemy różnicę między założonymi wydatkami a oszczędnościami na wybrany czas bez dochodu, a nie sugerowaną sumę ubezpieczenia.</p>
-<div class="needs-selects">
-<label>Niezbędne wydatki miesięczne
-<select id="needs-cost"><option value="">Nie podaję</option><option value="0-3000">Do 3 000 zł</option><option value="3000-6000">3 000–6 000 zł</option><option value="6000-10000">6 000–10 000 zł</option><option value="10000-20000">10 000–20 000 zł</option><option value="20000-open">20 000 zł i więcej</option></select></label>
-<label>Dostępne oszczędności
-<select id="needs-reserve"><option value="">Nie podaję</option><option value="0-0">0 zł</option><option value="0-5000">Do 5 000 zł</option><option value="5000-20000">5 000–20 000 zł</option><option value="20000-50000">20 000–50 000 zł</option><option value="50000-open">50 000 zł i więcej</option></select></label>
-<label>Okres scenariusza
-<select id="needs-months"><option value="3">3 miesiące</option><option value="6">6 miesięcy</option><option value="12">12 miesięcy</option></select></label>
-</div>
-</details>
-<div class="needs-actions needs-compute-row"><button type="button" class="needs-primary" id="needs-compute">Pokaż podsumowanie</button><button type="button" id="needs-reset" class="needs-muted">Wyczyść odpowiedzi</button></div>
 </section>
-<section class="needs-result" id="needs-result" aria-labelledby="needs-result-heading" hidden>
-<p class="needs-eyebrow">MAGIK PRZEZ Z / PODSUMOWANIE EDUKACYJNE</p>
-<h2 tabindex="-1" id="needs-result-heading">Twoje podsumowanie</h2>
-<p id="needs-generated"></p>
-<div id="needs-scenario"></div>
-<div id="needs-themes"></div>
-<p class="needs-callout"><strong>Czego ten wynik nie robi:</strong> to nie jest oferta, kalkulacja składki, rekomendacja konkretnego produktu ani formalna analiza wymagań i potrzeb klienta. Sprawdź warunki i wyłączenia ochrony w aktualnych dokumentach produktu.</p>
-<div class="needs-actions needs-no-print"><button type="button" class="needs-primary" id="needs-pdf">Pobierz PDF</button><button type="button" id="needs-print" class="needs-muted">Drukuj / zapisz jako PDF</button></div>
-<p class="needs-no-print" id="needs-status" role="status"></p>
-</section>
-<section class="needs-inquiry needs-no-print" id="zapytanie" aria-labelledby="needs-next-title" hidden>
-<p class="needs-eyebrow">CO DALEJ</p>
-<h2 id="needs-next-title">Chcesz omówić podsumowanie?</h2>
-<p>Zadzwoń lub napisz i weź ze sobą PDF. Twoje odpowiedzi nie trafiają do mnie automatycznie – sam decydujesz, co pokażesz.</p>
+<section class="needs-result analiza-dalej" aria-labelledby="analiza-dalej">
+<h2 id="analiza-dalej">Twoje podsumowanie</h2>
+<p>Pobierz odpowiedzi w PDF. Zostają tylko u Ciebie: nic nie trafia do mnie automatycznie.</p>
+<div class="needs-actions needs-no-print"><button type="button" class="needs-primary" id="analiza-pdf">Pobierz PDF</button><button type="button" class="needs-muted" id="analiza-drukuj">Drukuj / zapisz jako PDF</button></div>
+<p class="needs-no-print" id="analiza-pdf-status" role="status"></p>
+<div class="analiza-kontakt-info needs-no-print">
+<h3>Chcesz, żebym przygotował propozycję?</h3>
+<p>Wyślij mi ten PDF e-mailem albo zadzwoń. Ty decydujesz, czy i kiedy go pokażesz.</p>
 <div class="needs-actions" data-gdy-kontakt hidden>
-  <a class="needs-primary needs-contact-link" data-dane="telefon" data-bez-tekstu href="../index.html#kontakt" hidden>Zadzwoń</a>
-  <a class="needs-muted needs-contact-link" data-dane="email" data-bez-tekstu href="../index.html#kontakt" hidden>Napisz e-mail</a>
+<a class="needs-muted needs-contact-link" data-dane="telefon" data-bez-tekstu href="../index.html#kontakt" hidden>Zadzwoń</a>
+<a class="needs-muted needs-contact-link" data-dane="email" data-bez-tekstu href="../index.html#kontakt" hidden>Napisz e-mail</a>
 </div>
-<p data-gdy-brak-kontaktu><a href="../index.html#kontakt">Przejdź do kontaktu na stronie głównej</a></p>
+</div>
+<p class="needs-callout"><strong>Ważne:</strong> to nie jest oferta ani rekomendacja konkretnego produktu. Na podstawie odpowiedzi przygotuję propozycję i omówię ją z Tobą.</p>
 </section>
+<nav class="needs-actions analiza-nawigacja needs-no-print" aria-label="Nawigacja">
+<a class="needs-muted" href="#gora">↑ Wróć na górę</a>
+<a class="needs-muted" href="../index.html">Wróć na stronę główną</a>
+<button type="button" class="needs-muted" id="analiza-wyczysc">Wyczyść odpowiedzi</button>
+</nav>
 </main>
 </body>
 </html>

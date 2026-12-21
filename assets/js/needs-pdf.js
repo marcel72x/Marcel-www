@@ -81,20 +81,5 @@
     }
     return pdfFromImages(imgs);
   }
-  function create(result, disclaimer){
-    return render({heading:'Mapa potrzeb ubezpieczeniowych',date:result.date,build:({block,section})=>{
-      block('Jak czytać podsumowanie',[disclaimer]);
-      if(result.scenario)block('Scenariusz: '+result.scenario.months+' mies. bez dochodu',['Kwota do pokrycia z dodatkowych źródeł: '+result.scenario.format+'.',result.scenario.explanation]);
-      if(!result.need.length&&!result.have.length)block('Nie wskazano żadnego tematu',['To nie oznacza, że nie potrzebujesz ochrony. Na początek spisz zobowiązania i posiadane umowy.']);
-      function group(heading,intro,items,prefix){
-        if(!items.length)return;
-        section(heading,intro);
-        for(const theme of items)block(theme.title,[theme.area,theme.what,prefix+theme.ask]);
-      }
-      group('Do omówienia ('+result.need.length+')','Tematy, które Cię dotyczą, a nie masz jeszcze na nie polisy.',result.need,'Przed rozmową przygotuj: ');
-      group('Do przeglądu ('+result.have.length+')','Tu masz już polisę. Warto sprawdzić, czy nadal pasuje.',result.have,'Przy przeglądzie sprawdź: ');
-    }});
-  }
-  globalThis.MgzNeedsPdf=create;
   globalThis.MgzPdf=render;
 })();
