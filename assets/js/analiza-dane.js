@@ -102,7 +102,7 @@
     },
     'oc-zawodowe': {
       tytul:'OC zawodowe', naglowek:'Analiza potrzeb: OC zawodowe',
-      wstep:'Pytania, które zadaję przed doborem OC zawodowego lub OC pracownika. Zaznacz odpowiedzi, a na końcu wyślij je do mnie albo pobierz dla siebie.',
+      wstep:'Te same pytania zadaję klientom przed doborem OC zawodowego lub OC pracownika. Zaznacz odpowiedzi, a na końcu wyślij je do mnie albo pobierz dla siebie.',
       sekcje:[
         {tytul:'O Twojej pracy (opcjonalnie)', pytania:[
           na('ocz-zawod','Jaki zawód wykonujesz?','tekst',{placeholder:'np. księgowa, lekarz, kierownik budowy'}),
@@ -110,16 +110,15 @@
           na('ocz-koniec','Kiedy kończy się obecna polisa?','data')
         ]},
         {tytul:'Zakres ochrony', pytania:[
-          tn('ocz-obowiazkowe','Czy wykonujesz zawód z obowiązkowym OC (np. lekarz, adwokat, księgowy, architekt, pośrednik)?'),
-          tn('ocz-nadwyzka','Czy chcesz podnieść sumę ochrony ponad minimum ustawowe?'),
-          tn('ocz-pracownik','Czy pracujesz na etacie i chcesz ochrony za szkody wyrządzone pracodawcy?'),
-          tn('ocz-mienie','Czy masz powierzone mienie, np. auto służbowe, sprzęt lub kasę?'),
-          tn('ocz-blad','Czy klient może stracić pieniądze przez Twój błąd lub przeoczenie?'),
-          tn('ocz-dane','Czy pracujesz z danymi osobowymi lub poufnymi informacjami klientów?'),
-          tn('ocz-zagranica','Czy pracujesz także za granicą lub dla zagranicznych klientów?'),
-          tn('ocz-wstecz','Czy chcesz ochrony za błędy popełnione przed zawarciem polisy?'),
-          tn('ocz-prawna','Czy zależy Ci na pomocy prawnika w sporach zawodowych?'),
-          zakresMniejszy
+          tn('ocz-blad','Czy zależy Ci na ochronie w przypadku błędu lub zaniedbania podczas wykonywania zawodu?'),
+          tn('ocz-straty','Czy oczekujesz ochrony także przy roszczeniach o czyste straty finansowe (np. klient stracił wyłącznie pieniądze)?'),
+          tn('ocz-wstecz','Czy polisa ma obejmować czynności wykonane w przeszłości (retroaktywność) lub dawać czas na zgłoszenie roszczeń po zakończeniu umowy?')
+        ]},
+        {tytul:'Dodatkowo (opcjonalnie)', pytania:[
+          na('ocz-obowiazkowe','Czy Twój zawód ma obowiązkowe OC (np. lekarz, adwokat, księgowy, architekt)?','taknie'),
+          na('ocz-pracownik','Czy pracujesz na etacie i chcesz ochrony za szkody wyrządzone pracodawcy?','taknie'),
+          na('ocz-mienie','Czy masz powierzone mienie, np. auto służbowe, sprzęt lub kasę?','taknie'),
+          na('ocz-zagranica','Czy pracujesz także za granicą lub dla zagranicznych klientów?','taknie')
         ]}
       ]
     },
