@@ -61,6 +61,25 @@
         ]}
       ]
     },
+    firma: {
+      tytul:'Firma', naglowek:'Analiza potrzeb: firma',
+      wstep:'Te same pytania zadaję firmom przed doborem ubezpieczenia działalności. Zaznacz odpowiedzi, a na końcu wyślij je do mnie albo pobierz dla siebie.',
+      sekcje:[
+        {tytul:'O firmie (opcjonalnie)', pytania:[
+          na('firma-branza','Czym zajmuje się firma?','tekst',{placeholder:'np. usługi remontowe'}),
+          na('firma-osoby','Ile osób pracuje w firmie?','jeden',{opcje:['Tylko ja','2–9','10–49','50 i więcej']}),
+          na('firma-koniec','Kiedy kończy się obecna polisa?','data')
+        ]},
+        {tytul:'Zakres ochrony', pytania:[
+          tn('firma-oc','Czy zależy Ci na pokryciu kosztów szkód wyrządzonych innym w ramach prowadzonej działalności?'),
+          tn('firma-budynki','Czy zależy Ci na odszkodowaniu w razie zniszczenia budynków firmowych i maszyn?'),
+          tn('firma-wyposazenie','Czy zależy Ci na odszkodowaniu w razie zniszczenia lub kradzieży wyposażenia (sprzęt komputerowy, meble)?'),
+          tn('firma-pojazdy','Czy zależy Ci na odszkodowaniu w razie zniszczenia lub kradzieży pojazdów?'),
+          tn('firma-cyber','Czy zależy Ci na odszkodowaniu w razie ataku hakerskiego na systemy informatyczne firmy?'),
+          zakresMniejszy
+        ]}
+      ]
+    },
     dom: {
       tytul:'Dom i mieszkanie', naglowek:'Analiza potrzeb: dom i mieszkanie',
       wstep:'Te same pytania zadaję klientom przed doborem polisy na dom lub mieszkanie. Zaznacz odpowiedzi, a na końcu wyślij je do mnie albo pobierz dla siebie.',
@@ -86,13 +105,6 @@
       ]
     }
   };
-
-  // Firma: tymczasowo pytania z Mapy potrzeb (needs-core.js), dopóki nie przyjdą pytania z APK towarzystwa.
-  const core = globalThis.MgzNeeds;
-  const zMapy = (ids) => core ? core.areas.filter(a=>ids.includes(a.id)).map(a=>({tytul:a.title, pytania:a.questions.map(q=>tn(q.id,q.text))})) : [];
-  analizy.firma = {tytul:'Firma', naglowek:'Analiza potrzeb: firma',
-    wstep:'Pytania o majątek, odpowiedzialność i ludzi w Twojej firmie. Przy każdym zaznacz Tak lub Nie, a na końcu wyślij odpowiedzi do mnie albo pobierz dla siebie.',
-    sekcje:zMapy(['firma','odpowiedzialnosc','pracownicy','transport'])};
 
   globalThis.MgzAnalizy = analizy;
 })();
