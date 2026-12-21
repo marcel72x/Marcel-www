@@ -98,6 +98,8 @@ T = {
  'alt="Marcel podaje polisę lekarce, obok stoi inżynier"': ('alt="Marcel hands a policy to a doctor, with an engineer beside them"', 'alt="Marcel überreicht einer Ärztin eine Police, daneben ein Ingenieur"'),
  'Lekarz, księgowa, architekt, prawnik: błąd w pracy może kosztować. Zobacz, jak się przed tym chronić.': ('Doctor, accountant, architect, lawyer: a mistake at work can be costly. See how to protect yourself.', 'Ärztin, Steuerberater, Architektin, Anwalt: Ein Fehler im Beruf kann teuer werden. Sehen Sie, wie Sie sich schützen.'),
  '>Pytania o OC zawodowe<': ('>Questions about professional liability<', '>Fragen zur Berufshaftpflicht<'),
+ 'Wybierz swoje obszary, odpowiedz na pytania i pobierz bezpłatną Mapę potrzeb w PDF. Bez rejestracji i podawania danych.': ('Choose your areas, answer the questions and download a free Needs Map as a PDF. No sign-up, no personal data.', 'Wählen Sie Ihre Bereiche, beantworten Sie die Fragen und laden Sie Ihre kostenlose Bedarfskarte als PDF herunter. Ohne Anmeldung, ohne persönliche Daten.'),
+ 'Wybierz swoje obszary, odpowiedz na pytania i pobierz listę tematów, które warto omówić przed wyborem polisy.': ('Choose your areas, answer the questions and download a list of topics worth discussing before you choose a policy.', 'Wählen Sie Ihre Bereiche, beantworten Sie die Fragen und laden Sie eine Liste der Themen herunter, die Sie vor der Wahl einer Police besprechen sollten.'),
  # manifest
  'Najpierw zrozum, co obejmuje polisa. Dopiero potem ją podpisz.': ('First understand what the policy covers. Only then sign it.', 'Verstehen Sie zuerst, was die Police abdeckt. Erst dann unterschreiben Sie.'),
  # jak to działa
@@ -198,7 +200,7 @@ def translate(html, page, lang):
     html = html.replace('<html lang="pl">', f'<html lang="{lang}">')
     html = html.replace('content="pl_PL"', f'content="{LOCALE[lang]}"')
     # ścieżki: strona leży w podfolderze
-    html = re.sub(r'(href|src)="(assets/|kalkulator/)', r'\1="../\2', html)
+    html = re.sub(r'(href|src)="(assets/|kalkulator/|analiza/)', r'\1="../\2', html)
     html = html.replace('href="polityka-prywatnosci.html"', f'href="{PAGES["polityka-prywatnosci.html"][lang]}"')
     if page == 'index.html':
         html = html.replace('</div>\n      </div>\n      <div class="hero-scene">', '</div>\n        ' + NOTE_HERO[lang] + '\n      </div>\n      <div class="hero-scene">', 1)
