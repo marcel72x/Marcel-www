@@ -59,6 +59,7 @@ T = {
  'aria-label="Mapa potrzeb w liczbach"': ('aria-label="The Needs Map in numbers"', 'aria-label="Die Bedarfskarte in Zahlen"'),
  'pytania w Mapie potrzeb. Każde możesz pominąć.': ('questions in the Needs Map. You can skip any of them.', 'Fragen in der Bedarfskarte. Jede können Sie überspringen.'),
  'obszarów ochrony: od życia i zdrowia po firmę, transport i gospodarstwo.': ('areas of cover, from life and health to business, transport and farming.', 'Schutzbereiche, von Leben und Gesundheit bis zu Unternehmen, Transport und Landwirtschaft.'),
+ 'obszarów ochrony: życie, dom, auto, podróże, firma i OC zawodowe.': ('areas of cover: life, home, car, travel, business and professional liability.', 'Schutzbereiche: Leben, Zuhause, Auto, Reisen, Unternehmen und Berufshaftpflicht.'),
  'odpowiedzi zostaje tylko dla Ciebie.': ('of your answers stay with you.', 'Ihrer Antworten bleiben bei Ihnen.'),
  # obszary
  'Co chcesz <span class="chrome">zabezpieczyć?</span>': ('What do you want <span class="chrome">to protect?</span>', 'Was möchten Sie <span class="chrome">absichern?</span>'),

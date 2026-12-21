@@ -395,3 +395,5 @@ textarea.analiza-pole{display:block;margin-top:.5rem;resize:vertical}
   .mobile-nav nav a{min-height:3rem;display:flex;align-items:center;border-bottom:1px solid var(--line);text-decoration:none}
   .mobile-nav nav .lang-switch-m{display:none}
 }
+.analiza-page .needs-areas{grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}
+.analiza-obszar-tytul{font-family:var(--head);font-size:1.4rem;margin:1.4rem 0 .6rem}

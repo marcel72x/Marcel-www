@@ -16,7 +16,7 @@
 
   const analizy = {
     auto: {
-      tytul:'Samochód', naglowek:'Analiza potrzeb: samochód',
+      tytul:'Samochód', opis:'OC, AC, assistance, dodatki', naglowek:'Analiza potrzeb: samochód',
       wstep:'Te same pytania zadaję klientom przed doborem OC i AC. Zaznacz odpowiedzi, a na końcu pobierz podsumowanie w PDF.',
       sekcje:[
         {tytul:'O samochodzie (opcjonalnie)', pytania:[
@@ -39,7 +39,7 @@
       ]
     },
     zycie: {
-      tytul:'Życie i zdrowie', naglowek:'Analiza potrzeb: życie i zdrowie',
+      tytul:'Życie i zdrowie', opis:'kredyt, rodzina, choroby, oszczędzanie', naglowek:'Analiza potrzeb: życie i zdrowie',
       wstep:'Te same pytania zadaję klientom przed doborem ubezpieczenia na życie. Zaznacz odpowiedzi, a na końcu pobierz podsumowanie w PDF.',
       sekcje:[
         {tytul:'O Tobie (opcjonalnie)', pytania:[
@@ -62,7 +62,7 @@
       ]
     },
     firma: {
-      tytul:'Firma', naglowek:'Analiza potrzeb: firma',
+      tytul:'Firma', opis:'OC firmy, majątek, pojazdy, cyber', naglowek:'Analiza potrzeb: firma',
       wstep:'Te same pytania zadaję firmom przed doborem ubezpieczenia działalności. Zaznacz odpowiedzi, a na końcu pobierz podsumowanie w PDF.',
       sekcje:[
         {tytul:'O firmie (opcjonalnie)', pytania:[
@@ -81,7 +81,7 @@
       ]
     },
     podroze: {
-      tytul:'Podróże', naglowek:'Analiza potrzeb: podróż',
+      tytul:'Podróże', opis:'leczenie, sport, rezygnacja', naglowek:'Analiza potrzeb: podróż',
       wstep:'Te same pytania zadaję klientom przed doborem ubezpieczenia na wyjazd. Zaznacz odpowiedzi, a na końcu pobierz podsumowanie w PDF.',
       sekcje:[
         {tytul:'O wyjeździe (opcjonalnie)', pytania:[
@@ -101,7 +101,7 @@
       ]
     },
     'oc-zawodowe': {
-      tytul:'OC zawodowe', naglowek:'Analiza potrzeb: OC zawodowe',
+      tytul:'OC zawodowe', opis:'błędy w pracy, straty finansowe', naglowek:'Analiza potrzeb: OC zawodowe',
       wstep:'Te same pytania zadaję klientom przed doborem OC zawodowego lub OC pracownika. Zaznacz odpowiedzi, a na końcu pobierz podsumowanie w PDF.',
       sekcje:[
         {tytul:'O Twojej pracy (opcjonalnie)', pytania:[
@@ -123,7 +123,7 @@
       ]
     },
     dom: {
-      tytul:'Dom i mieszkanie', naglowek:'Analiza potrzeb: dom i mieszkanie',
+      tytul:'Dom i mieszkanie', opis:'wyposażenie, kradzież, OC, assistance', naglowek:'Analiza potrzeb: dom i mieszkanie',
       wstep:'Te same pytania zadaję klientom przed doborem polisy na dom lub mieszkanie. Zaznacz odpowiedzi, a na końcu pobierz podsumowanie w PDF.',
       sekcje:[
         {tytul:'O nieruchomości (opcjonalnie)', pytania:[
