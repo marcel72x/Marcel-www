@@ -82,7 +82,7 @@
     },
     podroze: {
       tytul:'Podróże', naglowek:'Analiza potrzeb: podróż',
-      wstep:'Pytania, które zadaję przed doborem ubezpieczenia na wyjazd. Zaznacz odpowiedzi, a na końcu wyślij je do mnie albo pobierz dla siebie.',
+      wstep:'Te same pytania zadaję klientom przed doborem ubezpieczenia na wyjazd. Zaznacz odpowiedzi, a na końcu wyślij je do mnie albo pobierz dla siebie.',
       sekcje:[
         {tytul:'O wyjeździe (opcjonalnie)', pytania:[
           na('podroz-kierunek','Dokąd jedziesz?','jeden',{opcje:['Polska','Europa','Poza Europą','USA lub Kanada']}),
@@ -90,15 +90,12 @@
           na('podroz-termin','Kiedy wyjazd i na ile dni?','tekst',{placeholder:'np. luty, 7 dni'})
         ]},
         {tytul:'Zakres ochrony', pytania:[
-          tn('podroz-leczenie','Czy zależy Ci na pokryciu kosztów leczenia i transportu do kraju?'),
-          tn('podroz-sport','Czy planujesz narty, nurkowanie lub inne sporty ryzykowne?'),
-          tn('podroz-przewlekle','Czy polisa ma obejmować zaostrzenie chorób przewlekłych?'),
-          tn('podroz-rezygnacja','Czy zależy Ci na zwrocie kosztów, gdy musisz odwołać lub przerwać wyjazd?'),
-          tn('podroz-bagaz','Czy zależy Ci na ubezpieczeniu bagażu i sprzętu?'),
-          tn('podroz-oc','Czy zależy Ci na pokryciu szkód, które wyrządzisz komuś za granicą?'),
-          tn('podroz-auto','Czy jedziesz autem i zależy Ci na pomocy drogowej za granicą?'),
-          tn('podroz-praca','Czy jedziesz do pracy, także fizycznej?'),
-          tn('podroz-roczna','Czy wyjeżdżasz kilka razy w roku (polisa roczna)?'),
+          tn('podroz-nnw','Czy zależy Ci na odszkodowaniu za utratę zdrowia w razie wypadku w czasie podróży (tzw. uszczerbek na zdrowiu)?'),
+          tn('podroz-medyczna','Czy zależy Ci na pomocy służb medycznych w razie wypadku?'),
+          tn('podroz-szczegolne','Czy wśród podróżujących są osoby z chorobami przewlekłymi, kobiety w ciąży lub seniorzy?'),
+          tn('podroz-sport','Czy w czasie podróży będziecie uprawiać sporty niebezpieczne (np. narciarstwo, lotniarstwo, nurkowanie)?'),
+          tn('podroz-oc','Czy zależy Ci na odszkodowaniu, gdy w podróży uszkodzisz czyjeś mienie lub zdrowie?'),
+          tn('podroz-rezygnacja','Czy zależy Ci na zwrocie kosztów w razie rezygnacji z podróży?'),
           zakresMniejszy
         ]}
       ]
