@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050506">
+  <title>Analiza potrzeb | magikprzezz.pl</title>
+  <meta name="description" content="Krótka analiza potrzeb ubezpieczeniowych. Wyślij odpowiedzi do agenta albo pobierz je w PDF.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Analiza potrzeb | magikprzezz.pl">
+  <meta property="og:description" content="Odpowiedz na pytania i wyślij je do agenta albo pobierz dla siebie.">
+  <link rel="icon" href="../../assets/img/logo.webp" type="image/webp">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/css/kalkulator.css">
+  <link rel="stylesheet" href="../../assets/css/wspolne.css">
+  <link rel="stylesheet" href="../../assets/fonts/fonty.css">
+  <link rel="stylesheet" href="../../assets/css/odswiezenie.css">
+  <script defer src="../../assets/js/dane.js"></script>
+  <script defer src="../../assets/js/needs-core.js"></script>
+  <script defer src="../../assets/js/needs-pdf.js"></script>
+  <script defer src="../../assets/js/analiza-dane.js"></script>
+  <script defer src="../../assets/js/analiza.js"></script>
+</head>
+<body class="magik-calculator analiza-page" data-analiza="auto">
+  <header class="nav topbar needs-no-print">
+    <div class="container navin topbar-inner">
+      <a class="brand" href="../../index.html">
+        <img src="../../assets/img/logo-znak.webp" width="72" height="72" alt="">
+        <div><strong>magikprzezz.pl</strong><span>Ubezpieczenia · Marcel Mazik</span></div>
+      </a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Tryb ciemny" aria-pressed="true" hidden>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 14.3A8.8 8.8 0 0 1 9.7 3.5a8.8 8.8 0 1 0 10.8 10.8Z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg>
+        <span aria-hidden="true">Ciemny</span>
+      </button>
+    </div>
+  </header>
+
+<main class="needs-page" id="gora">
+<a class="needs-back needs-no-print" href="../../index.html#ochrona">← Wróć na stronę główną</a>
+<section class="needs-intro">
+<h1 id="analiza-tytul">Analiza potrzeb</h1>
+<p id="analiza-wstep"></p>
+<p class="needs-privacy">Odpowiedzi zostają na Twoim urządzeniu, dopóki sam nie zdecydujesz, żeby mi je wysłać.</p>
+</section>
+<noscript><p class="needs-callout">Ta analiza potrzebuje włączonego JavaScriptu.</p></noscript>
+<section class="needs-survey" aria-labelledby="analiza-pytania">
+<h2 id="analiza-pytania">Pytania</h2>
+<p>Każde pytanie możesz pominąć. Nie podawaj tu informacji o zdrowiu.</p>
+<div id="analiza"></div>
+<p class="needs-progress" id="analiza-postep" aria-live="polite"></p>
+</section>
+<section class="needs-result analiza-dalej" aria-labelledby="analiza-dalej">
+<h2 id="analiza-dalej">Co dalej?</h2>
+<p>Wybierz, co chcesz zrobić z odpowiedziami.</p>
+<div class="analiza-tryby needs-no-print">
+<button type="button" class="needs-primary" data-tryb="wyslij" aria-expanded="false" aria-controls="analiza-panel-wyslij">Wyślij do mnie</button>
+<button type="button" class="needs-muted" data-tryb="pobierz" aria-expanded="false" aria-controls="analiza-panel-pobierz">Pobierz dla siebie</button>
+</div>
+<div id="analiza-panel-wyslij" class="analiza-panel needs-no-print" hidden>
+<p>Przygotuję gotową wiadomość z Twoimi odpowiedziami. Otworzy się w Twoim programie pocztowym, a Ty tylko klikasz Wyślij.</p>
+<div class="needs-selects analiza-kontakt">
+<label>Imię (opcjonalnie)<input id="analiza-imie" class="analiza-pole" type="text" autocomplete="given-name"></label>
+<label>Telefon lub e-mail do kontaktu<input id="analiza-kontakt" class="analiza-pole" type="text" autocomplete="tel"></label>
+</div>
+<label class="analiza-zgoda"><input type="checkbox" id="analiza-zgoda"> <span>Zgadzam się, żeby Marcel Mazik użył tych danych, aby odpowiedzieć mi w sprawie ubezpieczenia. Szczegóły w <a href="../../polityka-prywatnosci.html">polityce prywatności</a>.</span></label>
+<div class="needs-actions"><button type="button" class="needs-primary" id="analiza-mail">Otwórz gotowy e-mail</button><button type="button" class="needs-muted" id="analiza-kopiuj">Skopiuj odpowiedzi</button></div>
+<p id="analiza-status" role="status"></p>
+</div>
+<div id="analiza-panel-pobierz" class="analiza-panel needs-no-print" hidden>
+<p>Zapisz odpowiedzi w PDF. Możesz je pokazać mi później albo porównać z obecną polisą.</p>
+<div class="needs-actions"><button type="button" class="needs-primary" id="analiza-pdf">Pobierz PDF</button><button type="button" class="needs-muted" id="analiza-drukuj">Drukuj / zapisz jako PDF</button></div>
+<p id="analiza-pdf-status" role="status"></p>
+</div>
+<p class="needs-callout"><strong>Ważne:</strong> to nie jest oferta ani rekomendacja konkretnego produktu. Na podstawie odpowiedzi przygotuję propozycję i omówię ją z Tobą.</p>
+</section>
+<nav class="needs-actions analiza-nawigacja needs-no-print" aria-label="Nawigacja">
+<a class="needs-muted" href="#gora">↑ Wróć na górę</a>
+<a class="needs-muted" href="../../index.html">Wróć na stronę główną</a>
+<button type="button" class="needs-muted" id="analiza-wyczysc">Wyczyść odpowiedzi</button>
+</nav>
+</main>
+</body>
+</html>

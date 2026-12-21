@@ -306,3 +306,27 @@ body:not(:has(.mobile-nav)) .top-tools>.lang-switch{display:inline-flex}
 :root .needs-area[aria-pressed=true],:root .needs-choice input:checked+span{background:var(--key-bg);color:var(--key-ink);border:1px solid var(--accent);box-shadow:var(--key-shadow),0 0 0 1px var(--accent)}
 :root .needs-area[aria-pressed=true] span{color:color-mix(in srgb,var(--key-ink) 70%,transparent)}
 :root .needs-area-questions{background:var(--frame-bg);border-color:var(--frame-line)}
+/* Analizy potrzeb (analiza/auto, dom, zycie, firma) */
+.analiza-page .needs-intro h1{font-size:clamp(2.1rem,5.6vw,3.8rem)}
+.analiza-q.analiza-wiele,.analiza-q.analiza-jeden{grid-template-columns:1fr}
+.analiza-q .needs-choices{justify-content:flex-start}
+.analiza-q.analiza-taknie .needs-choices{display:flex}
+.analiza-q.analiza-taknie .needs-choice span{min-width:4.5rem;justify-content:center}
+.analiza-pole{width:100%;min-height:2.9rem;padding:.55rem .8rem;border-radius:.7rem;border:1px solid var(--frame-line);background:var(--base);color:var(--ink);font:inherit;font-size:1rem}
+.analiza-q .analiza-pole{max-width:20rem}
+textarea.analiza-pole{display:block;margin-top:.5rem;resize:vertical}
+.analiza-pole:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.analiza-dalej{scroll-margin-top:5rem}
+.analiza-tryby{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.analiza-tryby button{min-height:3.4rem;font:600 1.05rem/1.2 var(--head);cursor:pointer;padding:.6rem 1rem}
+.magik-calculator .analiza-tryby button[aria-expanded=true]{box-shadow:var(--key-shadow),0 0 0 2px var(--accent)!important}
+.analiza-panel{padding:.4rem 0 .2rem}
+.analiza-kontakt label{font-weight:600}.analiza-kontakt .analiza-pole{margin-top:.3rem}
+.analiza-kontakt{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.analiza-zgoda{display:flex;gap:.6rem;align-items:flex-start;margin:.9rem 0 0;cursor:pointer;font-size:.95rem}
+.analiza-zgoda input{width:1.2rem;height:1.2rem;margin-top:.15rem;flex:none;accent-color:var(--accent)}
+.analiza-zgoda a,.analiza-panel a{color:var(--accent)}
+.analiza-nawigacja{justify-content:center;margin:1.6rem 0 3rem}
+.analiza-nawigacja a{display:inline-flex;align-items:center;min-height:2.78rem;padding:.56rem 1.1rem}
+@media(max-width:38rem){.analiza-tryby,.analiza-kontakt{grid-template-columns:1fr!important}}
+@media(max-width:44rem){.analiza-q .needs-choices{display:flex!important;flex-wrap:wrap}.analiza-q .needs-choice span{width:auto;padding:.4rem .85rem}.analiza-q.analiza-taknie .needs-choice span{min-width:5rem}}
