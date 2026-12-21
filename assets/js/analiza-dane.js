@@ -80,7 +80,7 @@
         ]}
       ]
     },
-    podroz: {
+    podroze: {
       tytul:'Podróże', naglowek:'Analiza potrzeb: podróż',
       wstep:'Pytania, które zadaję przed doborem ubezpieczenia na wyjazd. Zaznacz odpowiedzi, a na końcu wyślij je do mnie albo pobierz dla siebie.',
       sekcje:[
