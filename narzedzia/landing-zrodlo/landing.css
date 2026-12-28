@@ -1,0 +1,11 @@
+/* Tylko dla landingu: sekcja „Umów wizytę” na końcu strony i strona z podziękowaniem. */
+.lp-wizyta .lead-form{background:var(--frame-bg);border:1px solid var(--frame-line);box-shadow:var(--frame-shadow)}
+.lp-wizyta-kroki{margin:1.2rem 0 1.4rem;padding-left:1.3rem;display:grid;gap:.45rem;color:var(--muted)}
+.lp-wizyta-kroki li::marker{color:var(--accent);font-weight:700}
+.lp-wizyta-lub{margin:0 0 .6rem;font-weight:600}
+.lp-wizyta .contact-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.lp-wizyta textarea.lead-pole{min-height:6rem;resize:vertical;font:inherit}
+.lp-dziekuje{min-height:70svh;display:grid;align-content:center;justify-items:start;gap:1rem;padding-block:4rem}
+.lp-dziekuje h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:0}
+.lp-dziekuje p{max-width:36rem;font-size:1.1rem;color:var(--muted);margin:0}
+.lp-dziekuje .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.6rem}

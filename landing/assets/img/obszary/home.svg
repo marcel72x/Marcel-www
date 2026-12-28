@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<defs>
+ <radialGradient id="halo" cx=".49" cy=".35" r=".65"><stop stop-color="#293646"/><stop offset=".65" stop-color="#10151d"/><stop offset="1" stop-color="#090b10"/></radialGradient>
+ <radialGradient id="floor"><stop stop-color="#8496ac" stop-opacity=".3"/><stop offset="1" stop-color="#10141a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="rim" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f2f7ff"/><stop offset=".25" stop-color="#778395"/><stop offset=".47" stop-color="#2a313d"/><stop offset=".67" stop-color="#e0e9f4"/><stop offset=".86" stop-color="#62718a"/><stop offset="1" stop-color="#323d50"/></linearGradient>
+ <linearGradient id="body" x1=".1" x2=".82" y1="0" y2="1"><stop stop-color="#394657"/><stop offset=".46" stop-color="#161e2a"/><stop offset=".65" stop-color="#0e131d"/><stop offset="1" stop-color="#2e3846"/></linearGradient>
+ <linearGradient id="badge" x1=".24" x2=".82" y1="0" y2="1"><stop stop-color="#dce8f7"/><stop offset=".49" stop-color="#91a2bc"/><stop offset="1" stop-color="#4f5c73"/></linearGradient>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#adbfda" stroke-opacity=".07"/></pattern>
+</defs>
+<path fill="url(#halo)" d="M0 0h640v360H0z"/><path fill="url(#grid)" d="M0 0h640v360H0z"/>
+<ellipse cx="320" cy="304" rx="211" ry="33" fill="url(#floor)"/>
+<g fill="none" stroke="#b1c3de"><circle cx="320" cy="180" r="152" opacity=".13"/><circle cx="320" cy="180" r="137" opacity=".10" stroke-dasharray="3 7"/><path d="M115 180h49m312 0h49m-205 123v25m0-296v25" opacity=".28"/></g>
+<g transform="translate(0,-39)">
+ <path d="M320 99c34 22 66 27 94 32v59c0 52-28 91-94 121-66-30-94-69-94-121v-59c31-5 60-10 94-32Z" fill="#06090d" transform="translate(0,8)"/>
+ <path d="M320 99c34 22 66 27 94 32v59c0 52-28 91-94 121-66-30-94-69-94-121v-59c31-5 60-10 94-32Z" fill="url(#body)" stroke="url(#rim)" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M320 115c27 16 53 22 80 27v48c0 44-25 79-80 106-55-27-80-62-80-106v-48c27-5 53-11 80-27Z" fill="none" stroke="#b7c8e0" stroke-opacity=".28" stroke-width="1.5"/>
+ <g fill="url(#badge)" stroke="#d7e4f7" stroke-width="1.4" stroke-linejoin="round"><path d="m267 217 53-47 53 47h-14v47h-78v-47Z"/></g>
+ <path d="M310 263v-31h20v31m16-73v-19h12v29" fill="none" stroke="#172233" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g></svg>

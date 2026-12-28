@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050506">
+  <title>Analiza potrzeb | magikprzezz.pl</title>
+  <meta name="description" content="Krótka analiza potrzeb ubezpieczeniowych. Odpowiedzi zostają u Ciebie, a podsumowanie pobierasz w PDF.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Analiza potrzeb | magikprzezz.pl">
+  <meta property="og:description" content="Odpowiedz na pytania i pobierz podsumowanie w PDF. Odpowiedzi zostają u Ciebie.">
+  <link rel="icon" href="../../assets/img/logo.webp" type="image/webp">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/css/kalkulator.css">
+  <link rel="stylesheet" href="../../assets/css/wspolne.css">
+  <link rel="stylesheet" href="../../assets/fonts/fonty.css">
+  <link rel="stylesheet" href="../../assets/css/odswiezenie.css">
+  <script defer src="../../assets/js/dane.js"></script>
+  <script defer src="../../assets/js/needs-pdf.js"></script>
+  <script defer src="../../assets/js/analiza-dane.js"></script>
+  <script defer src="../../assets/js/analiza.js"></script>
+</head>
+<body class="magik-calculator analiza-page" data-analiza="oc-zawodowe">
+  <header class="nav topbar needs-no-print">
+    <div class="container navin topbar-inner">
+      <a class="brand" href="../../index.html">
+        <img src="../../assets/img/logo-znak.webp" width="72" height="72" alt="">
+        <div><strong>magikprzezz.pl</strong><span>Ubezpieczenia · Marcel Mazik</span></div>
+      </a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Tryb ciemny" aria-pressed="true" hidden>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 14.3A8.8 8.8 0 0 1 9.7 3.5a8.8 8.8 0 1 0 10.8 10.8Z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg>
+        <span aria-hidden="true">Ciemny</span>
+      </button>
+    </div>
+  </header>
+
+<main class="needs-page" id="gora">
+<a class="needs-back needs-no-print" href="../../index.html#ochrona">← Wróć na stronę główną</a>
+<section class="needs-intro">
+<h1 id="analiza-tytul">Analiza potrzeb</h1>
+<p id="analiza-wstep"></p>
+<p class="needs-privacy">Odpowiedzi zostają tylko u Ciebie. Strona niczego nie zapisuje ani nie wysyła.</p>
+</section>
+<noscript><p class="needs-callout">Ta analiza potrzebuje włączonego JavaScriptu.</p></noscript>
+<section class="needs-survey" aria-labelledby="analiza-pytania">
+<h2 id="analiza-pytania">Pytania</h2>
+<p>Każde pytanie możesz pominąć. Nie podawaj tu informacji o zdrowiu.</p>
+<div id="analiza"></div>
+<p class="needs-progress" id="analiza-postep" aria-live="polite"></p>
+</section>
+<section class="needs-result analiza-dalej" aria-labelledby="analiza-dalej">
+<h2 id="analiza-dalej">Twoje podsumowanie</h2>
+<p>Pobierz odpowiedzi w PDF. Zostają tylko u Ciebie: nic nie trafia do mnie automatycznie.</p>
+<div class="needs-actions needs-no-print"><button type="button" class="needs-primary" id="analiza-pdf">Pobierz PDF</button><button type="button" class="needs-muted" id="analiza-drukuj">Drukuj / zapisz jako PDF</button></div>
+<p class="needs-no-print" id="analiza-pdf-status" role="status"></p>
+<div class="analiza-kontakt-info needs-no-print">
+<h3>Chcesz, żebym przygotował propozycję?</h3>
+<p>Umów wizytę albo zadzwoń. PDF możesz pokazać mi na rozmowie, jeśli zechcesz.</p>
+<div class="needs-actions" data-gdy-kontakt hidden>
+<a class="needs-muted needs-contact-link" data-dane="telefon" data-bez-tekstu href="../../index.html#kontakt" hidden>Zadzwoń</a>
+<a class="needs-muted needs-contact-link" data-dane="email" data-bez-tekstu href="../../index.html#kontakt" hidden>Napisz e-mail</a>
+</div>
+</div>
+<p class="needs-callout"><strong>Ważne:</strong> to nie jest oferta ani rekomendacja konkretnego produktu. Na podstawie odpowiedzi przygotuję propozycję i omówię ją z Tobą.</p>
+</section>
+<nav class="needs-actions analiza-nawigacja needs-no-print" aria-label="Nawigacja">
+<a class="needs-muted" href="#gora">↑ Wróć na górę</a>
+<a class="needs-muted" href="../../index.html#umow-wizyte">Umów wizytę</a>
+<a class="needs-muted" href="../../index.html">Wróć na stronę główną</a>
+<button type="button" class="needs-muted" id="analiza-wyczysc">Wyczyść odpowiedzi</button>
+</nav>
+</main>
+</body>
+</html>
