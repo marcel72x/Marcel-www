@@ -22,10 +22,12 @@
     if (meta) meta.content = dark ? '#050506' : '#fbfbfa';
     const button = document.querySelector('[data-theme-toggle]');
     if (!button) return;
-    button.setAttribute('aria-pressed', String(dark));
     const lang = (root.lang || 'pl').slice(0, 2);
-    const names = { pl: ['Ciemny', 'Jasny'], en: ['Dark', 'Light'], de: ['Dunkel', 'Hell'] }[lang] || ['Ciemny', 'Jasny'];
-    button.querySelector('span').textContent = dark ? names[0] : names[1];
+    // Przycisk pokazuje tryb, na który się przełączysz (na ciemnej stronie: „Jasny”).
+    const names = { pl: ['Ciemny', 'Jasny', 'Włącz tryb '], en: ['Dark', 'Light', 'Switch to mode: '], de: ['Dunkel', 'Hell', 'Modus wechseln: '] }[lang] || ['Ciemny', 'Jasny', 'Włącz tryb '];
+    const next = dark ? names[1] : names[0];
+    button.querySelector('span').textContent = next;
+    button.setAttribute('aria-label', names[2] + next.toLowerCase());
   };
   apply();
   // Ktoś z zewnątrz (np. okno podglądu) zmienił motyw strony: przywróć wybór gościa albo przyjmij nowy motyw.

@@ -11,7 +11,7 @@ html:not([data-theme=light]){--base:#090a0d}
 .theme-toggle:hover{border-color:#a4e2d5;background:#1a2928}
 .theme-toggle:focus-visible{outline:2px solid #a4e2d5;outline-offset:3px}
 .theme-toggle svg{width:1.15rem;height:1.15rem;flex:none}
-:root:not([data-theme=light]) .theme-sun,:root[data-theme=light] .theme-moon{display:none}
+:root:not([data-theme=light]) .theme-moon,:root[data-theme=light] .theme-sun{display:none}
 @media(min-width:681px){.top .wide-nav{gap:clamp(.65rem,1.4vw,1.5rem)}}
 @media(max-width:390px){.top .top-inner{gap:.4rem}.top .brand{gap:.4rem;font-size:1.05rem}.top .brand img{width:2.55rem;height:2.55rem}.theme-toggle span{display:none}}
 :focus-visible{outline-color:var(--focus)}
