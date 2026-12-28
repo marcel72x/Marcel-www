@@ -96,8 +96,12 @@ def zbuduj_index():
          '<a href="#ochrona">Obszary ochrony</a><a href="#jak-to-dziala">Jak to działa</a><a href="#o-mnie">O mnie</a><a href="#faq">Pytania</a><a href="#umow-wizyte">Umów wizytę</a></nav>\n      <div class="top-tools">'),
         ('<p class="intro">Wybierz swoje obszary, odpowiedz na pytania i pobierz listę tematów, które warto omówić przed wyborem polisy.</p>',
          '<p class="intro">Pomagam dobrać ubezpieczenie do tego, co naprawdę chcesz chronić. Sprawdź swoje obszary i umów bezpłatną rozmowę.</p>'),
-        ('<a class="btn primary" href="kalkulator/index.html">Otwórz Mapę potrzeb</a>\n          <a class="btn secondary" href="#kontakt">Porozmawiajmy</a>',
-         '<a class="btn primary" href="#umow-wizyte">Umów wizytę</a>\n          <a class="btn secondary" href="#ochrona">Zobacz obszary</a>'),
+        # Pierwszy ekran bez przycisków (Marcel 2026-12-28).
+        ('''        <div class="actions hero-actions">
+          <a class="btn primary" href="kalkulator/index.html">Otwórz Mapę potrzeb</a>
+          <a class="btn secondary" href="#kontakt">Porozmawiajmy</a>
+        </div>
+''', ''),
         ('aria-label="Mapa potrzeb w liczbach"', 'aria-label="W liczbach"'),
         ('''    <section id="mapa-potrzeb" class="wrap" aria-labelledby="map-title">''', '''    <section id="jak-to-dziala" class="wrap" aria-labelledby="map-title">'''),
         ('''<h2 id="map-title">Odpowiedz na kilka prostych pytań <span class="chrome">i dowiedz się, czego potrzebujesz.</span></h2>
