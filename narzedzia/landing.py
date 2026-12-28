@@ -126,9 +126,12 @@ def zbuduj_index():
     s, m = re.subn(r'<!--jezyki-m-->.*?<!--/jezyki-m-->', '', s, flags=re.S)
     if not n or not m:
         sys.exit('index.html: nie znalazłem przełącznika języków')
-    s = re.sub(r'(<nav id="mobile-links"[^>]*>).*?(</nav>)',
-               r'\1<a href="#ochrona">Obszary ochrony</a><a href="#jak-to-dziala">Jak to działa</a><a href="#o-mnie">O mnie</a><a href="#faq">Pytania</a><a href="#umow-wizyte">Umów wizytę</a><a href="polityka-prywatnosci.html">Polityka prywatności</a>\2',
-               s, count=1, flags=re.S)
+    # Bez rozwijanego menu (Marcel 2026-12-28); w prawym górnym rogu zostaje tylko przełącznik motywu.
+    s, n = re.subn(r'\s*<details class="mobile-nav">.*?</details>', '', s, count=1, flags=re.S)
+    if not n:
+        sys.exit('index.html: nie znalazłem rozwijanego menu')
+    # Polityka prywatności jako zwykły podkreślony link na dole, nad wierszem z rokiem.
+    s = podmien(s, '    <small>© <span data-rok>', '    <p class="lp-polityka"><a href="polityka-prywatnosci.html">Polityka prywatności</a></p>\n    <small>© <span data-rok>', p)
     s = re.sub(r'<link rel="alternate" hreflang[^>]*>\s*', '', s)
     # Pytania i odpowiedzi pod landing.
     s = re.sub(r'(<div class="v28-questions reveal">).*?(</div>\s*</section>)', r'''\1

@@ -9,3 +9,7 @@
 .lp-dziekuje h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:0}
 .lp-dziekuje p{max-width:36rem;font-size:1.1rem;color:var(--muted);margin:0}
 .lp-dziekuje .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.6rem}
+/* Polityka prywatności na dole: zwykły, podkreślony tekst w kolorze strony (bez wyróżniania). */
+.footer .footer-inner>.lp-polityka{grid-column:1/-1;margin:1rem 0 .4rem}
+.lp-polityka a,:root[data-theme=light] .lp-polityka a{color:var(--ink);text-decoration:underline;text-underline-offset:.2em;font:400 1rem/1.4 Inter,system-ui,sans-serif;background:none;box-shadow:none}
+.lp-polityka a:hover{color:var(--ink);text-decoration-thickness:2px}
