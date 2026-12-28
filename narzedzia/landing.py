@@ -126,6 +126,10 @@ def zbuduj_index():
     s, m = re.subn(r'<!--jezyki-m-->.*?<!--/jezyki-m-->', '', s, flags=re.S)
     if not n or not m:
         sys.exit('index.html: nie znalazłem przełącznika języków')
+    # Kafelki bez linków „Pytania o…” (Marcel 2026-12-28).
+    s, n = re.subn(r'\n\s*<a class="area-link" href="analiza/[^"]+">Pytania o[^<]*</a>', '', s)
+    if n != 6:
+        sys.exit(f'index.html: oczekiwałem 6 linków „Pytania o…”, jest {n}')
     # Bez rozwijanego menu (Marcel 2026-12-28); w prawym górnym rogu zostaje tylko przełącznik motywu.
     s, n = re.subn(r'\s*<details class="mobile-nav">.*?</details>', '', s, count=1, flags=re.S)
     if not n:
