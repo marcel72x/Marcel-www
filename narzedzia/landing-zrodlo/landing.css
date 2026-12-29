@@ -86,3 +86,5 @@ body:has(.hero-band) main{z-index:auto}
 .lp-zakres li{position:relative;padding-left:1.5rem}
 .lp-zakres li::before{content:"";position:absolute;left:.2rem;top:.55em;width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
 .v28-areas .section-title{margin-bottom:clamp(3.5rem,10vw,8rem)!important}
+/* Więcej miejsca między kafelkami (Marcel 2026-12-29). */
+.v28-areas .card-grid{gap:clamp(2rem,5vw,3.5rem)!important}

@@ -27,7 +27,7 @@ Skrypt bierze `index.html` z katalogu głównego i pliki z `narzedzia/landing-zr
 
 1. Górny pasek: logo, napis „Jasny/Ciemny” i „PL | EN”. Oba to zwykłe podkreślone napisy, nie przyciski. Poza tym nic do klikania.
 2. Pierwszy ekran: „Sprawdź, co warto ubezpieczyć.” i postać Marcela. Bez przycisków. Na komputerze tekst jest trochę przesunięty w prawo.
-3. Liczby: 43, 6, 100%. Do decyzji, bo dotyczą pytań przy kafelkach, których na landingu nie ma.
+3. Liczby: 43 tematy (tyle punktów jest razem w kafelkach, liczone automatycznie), 6 obszarów, 0 zł za pierwszą rozmowę.
 4. „Co chcesz zabezpieczyć?”: 6 kafelków jeden pod drugim (także na komputerze), bez linków „Pytania o…”.
 5. (między liczbami a kafelkami) „Najpierw zrozum, co obejmuje polisa. Dopiero potem ją podpisz.”: zdanie stoi w miejscu i od razu jest w pełni widoczne. Obok po lewej nieruchoma różdżka (logo), bez animacji.
 6. „O mnie” jest osobną stroną `o-mnie.html` (EN `about.html`), link w stopce jako pierwszy.
@@ -45,7 +45,7 @@ Usunięte na prośbę Marcela: przyciski na pierwszym ekranie, menu u góry i me
 
 ### Do potwierdzenia przez Marcela
 
-- Co zrobić z liczbami 43 / 6 / 100% na landingu.
+- Listy tematów w kafelkach (43 punkty z APK).
 - Odpowiedzi w FAQ (napisał je Claude), np. czy spotkania są też osobiście i online.
 - Polityka prywatności: VH.pl i Google jako podmioty przetwarzające, przechowywanie maksymalnie 12 miesięcy.
 

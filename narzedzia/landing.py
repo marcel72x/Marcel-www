@@ -65,34 +65,59 @@ FORMULARZ = '''    <section class="wrap contact lp-wizyta" id="umow-wizyte" aria
     </section>'''
 
 # Co obejmuje każdy obszar: krótka lista pod opisem kafelka (Marcel 2026-12-29: strona zrobiła się pusta).
-ZAKRES = {
-    'zycie': ['Pieniądze dla bliskich, gdy Ciebie zabraknie, na spłatę kredytu i codzienne wydatki.',
-              'Poważne zachorowanie, pobyt w szpitalu i operacje.',
-              'Trwały uszczerbek po wypadku i niezdolność do pracy.',
-              'Prywatna opieka medyczna dla Ciebie i rodziny.'],
-    'dom': ['Mury, dach, okna i stałe elementy, np. po pożarze, zalaniu albo wichurze.',
-            'Wyposażenie i sprzęt, także od kradzieży z włamaniem.',
-            'OC w życiu prywatnym, gdy np. zalejesz sąsiada.',
-            'Pomoc w nagłej sytuacji: hydraulik, elektryk, ślusarz.'],
-    'mobilnosc': ['Obowiązkowe OC, czyli szkody wyrządzone innym.',
-                  'Autocasco: Twoje auto po stłuczce, kradzieży albo zniszczeniu.',
-                  'Assistance: holowanie, auto zastępcze, pomoc na drodze.',
-                  'NNW kierowcy i pasażerów oraz ochrona szyb.'],
-    'podroze': ['Koszty leczenia i transportu medycznego za granicą.',
-                'Bagaż: zgubiony, skradziony albo opóźniony.',
-                'Rezygnacja z wyjazdu i odwołany lot.',
-                'Sporty, także zimowe, i OC w podróży.'],
-    'firma': ['Majątek firmy: budynki, maszyny, towar i sprzęt.',
-              'OC działalności za szkody wyrządzone klientom i innym.',
-              'Flota pojazdów firmowych.',
-              'D&amp;O, czyli ochrona prywatnego majątku członków zarządu.'],
-    'oc-zawodowe': ['Błąd w pracy, przez który klient lub pacjent traci pieniądze.',
-                    'Koszty obrony i roszczeń, także po latach.',
-                    'Ubezpieczenia obowiązkowe dla wielu zawodów i dobrowolne rozszerzenia.',
-                    'Zakres dopasowany do tego, czym naprawdę się zajmujesz.'],
+ZAKRES = {  # 43 tematy razem, na podstawie pytań z APK Marcela: 9 + 10 + 8 + 7 + 6 + 3
+    'zycie': ['Zabezpieczenie kredytu hipotecznego.',
+              'Pieniądze dla dzieci i rodziny, gdy Ciebie zabraknie.',
+              'Ochrona dla osób aktywnych sportowo.',
+              'Poważne zachorowanie: nowotwór, udar, zawał.',
+              'Inwalidztwo i trwała niezdolność do pracy.',
+              'Pobyt w szpitalu.',
+              'Świadczenia rodzinne, np. po śmierci rodzica, małżonka lub dziecka.',
+              'Odkładanie pieniędzy na emeryturę i marzenia.',
+              'Zwrot części składek po zakończeniu polisy.'],
+    'dom': ['Mury, dach, okna i stałe elementy.',
+            'Wyposażenie: meble, sprzęt, ubrania.',
+            'Kradzież z włamaniem i dewastacja.',
+            'Powódź i zalanie.',
+            'Mieszkanie lub dom na wynajem.',
+            'Zabudowa szeregowa i bliźniak.',
+            'Nieruchomość z kredytem hipotecznym.',
+            'Dom, który często stoi pusty.',
+            'OC w życiu prywatnym: zalanie sąsiada, szkoda zrobiona przez dziecko lub psa.',
+            'Assistance: hydraulik, elektryk, ślusarz, a także lekarz.'],
+    'mobilnosc': ['Obowiązkowe OC za szkody wyrządzone innym.',
+                  'Autocasco: grad, spadające drzewo, stłuczka z Twojej winy.',
+                  'Kradzież auta.',
+                  'Auto parkowane na ulicy.',
+                  'Częste i dalekie trasy.',
+                  'Assistance: awaria, holowanie, brak paliwa.',
+                  'NNW kierowcy i pasażerów.',
+                  'Dodatki: szyby, opony, kluczyki, auto zastępcze, GAP, zielona karta.'],
+    'podroze': ['Koszty leczenia za granicą.',
+                'Pomoc medyczna i transport po wypadku.',
+                'Uszczerbek na zdrowiu w podróży.',
+                'Choroby przewlekłe, ciąża i seniorzy.',
+                'Sporty, także niebezpieczne: narty, nurkowanie.',
+                'OC w podróży, gdy uszkodzisz czyjeś mienie lub zdrowie.',
+                'Rezygnacja z wyjazdu i zwrot kosztów.'],
+    'firma': ['OC działalności za szkody wyrządzone innym.',
+              'Budynki firmowe i maszyny.',
+              'Wyposażenie: komputery, meble, sprzęt.',
+              'Pojazdy firmowe.',
+              'Atak hakerski na systemy firmy.',
+              'D&amp;O, czyli ochrona członków zarządu.'],
+    'oc-zawodowe': ['Błąd lub zaniedbanie w pracy.',
+                    'Czyste straty finansowe klienta.',
+                    'Czynności sprzed zawarcia polisy i zgłoszenia po jej końcu.'],
 }
 
 def dopisz_zakres(s, p):
+    # Zamiast „100% odpowiedzi zostaje tylko dla Ciebie” (na landingu nie ma ankiety, Marcel 2026-12-29).
+    s, n = re.subn(r'<div class="stat reveal"><strong><span data-licz="100">100</span>%</strong><p>[^<]*</p></div>', '<div class="stat reveal"><strong>0 zł</strong><p>kosztuje pierwsza rozmowa. Bez zobowiązań.</p></div>', s, count=1)
+    if not n:
+        sys.exit(f'{p}: nie znalazłem liczby 100%')
+    razem = sum(len(v) for v in ZAKRES.values())
+    s = podmien(s, '<strong data-licz="43">43</strong>', f'<strong data-licz="{razem}">{razem}</strong>', p)
     for id_, punkty in ZAKRES.items():
         lista = '\n          <ul class="lp-zakres">' + ''.join(f'<li>{t}</li>' for t in punkty) + '</ul>'
         s, n = re.subn(rf'(<article class="card reveal" id="{id_}">.*?</p>)', lambda m: m.group(1) + lista, s, count=1, flags=re.S)
