@@ -38,9 +38,6 @@ if ($pole('www', 200) !== '') odpowiedz(200, true);
 $imie      = $pole('imie', 60);
 $telefon   = $pole('telefon', 20);
 $email     = $pole('email', 120);
-$temat     = $pole('temat', 60);
-$pora      = $pole('pora', 40);
-$wiadomosc = $pole('wiadomosc', 1000);
 $zgoda     = $pole('zgoda', 5);
 
 if ($imie === '') odpowiedz(422, false, 'Brak imienia.');
@@ -62,12 +59,7 @@ $linie = [
     '',
     'Imię: ' . $imie,
     'Telefon: ' . $telefon,
-    'E-mail: ' . ($email !== '' ? $email : '(nie podano)'),
-    'Temat: ' . ($temat !== '' ? $temat : '(nie wybrano)'),
-    'Kiedy dzwonić: ' . ($pora !== '' ? $pora : 'obojętnie'),
-    '',
-    'Wiadomość:',
-    $wiadomosc !== '' ? $wiadomosc : '(brak)',
+    'E-mail: ' . $email,
     '',
     'Zgoda na kontakt: tak',
     'Wysłano: ' . date('Y-m-d H:i'),

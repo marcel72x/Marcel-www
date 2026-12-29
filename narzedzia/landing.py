@@ -152,7 +152,7 @@ def zbuduj_polityke():
     s = re.sub(r'<p class="intro">.*?</p>', '<p class="intro">Krótko: strona zbiera Twoje dane tylko wtedy, gdy wyślesz formularz „Umów wizytę” i zaznaczysz zgodę. Nie ma kont ani narzędzi śledzących. Odpowiedzi z pytań przy obszarach ochrony zostają na Twoim urządzeniu.</p>', s, count=1, flags=re.S)
     s = re.sub(r'<h2>Mapa potrzeb</h2>\s*<p>.*?</p>', '<h2>Pytania przy obszarach ochrony</h2>\n    <p>Odpowiedzi zaznaczone w pytaniach o życie, dom, samochód, podróże, firmę i OC zawodowe zostają wyłącznie w Twojej przeglądarce. Nie są wysyłane na serwer ani zapisywane. Plik PDF powstaje na Twoim urządzeniu i to Ty decydujesz, czy komuś go pokażesz.</p>', s, count=1, flags=re.S)
     wizyta = '''<h2 id="wizyta">Formularz „Umów wizytę”</h2>
-    <p>Jeśli wyślesz formularz, przetwarzam Twoje imię, numer telefonu, a jeśli je podasz, także adres e-mail, temat i porę rozmowy, treść wiadomości oraz informację o udzielonej zgodzie.</p>
+    <p>Jeśli wyślesz formularz, przetwarzam Twoje imię, adres e-mail, numer telefonu oraz informację o udzielonej zgodzie.</p>
     <ul>
       <li><strong>Cel:</strong> kontakt z Tobą i umówienie rozmowy o ubezpieczeniu.</li>
       <li><strong>Podstawa:</strong> Twoja zgoda (art. 6 ust. 1 lit. a RODO) oraz działania na Twoje żądanie przed ewentualnym zawarciem umowy (art. 6 ust. 1 lit. b RODO).</li>
@@ -215,7 +215,6 @@ def zbuduj_pytania():
     s = s[:a] + '\n'.join(tresc) + s[b:]
     s = re.sub(r'<title>.*?</title>', '<title>Częste pytania | magikprzezz.pl</title>', s, count=1)
     s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Odpowiedzi na częste pytania przed rozmową o ubezpieczeniu: koszt, przebieg rozmowy, co przygotować i co dzieje się z danymi.">', s, count=1)
-    s = s.replace('<meta name="robots" content="noindex, nofollow">', '<meta name="robots" content="index, follow">')
     (OUT / 'pytania.html').write_text(s, encoding='utf-8')
 
 if __name__ == '__main__':
