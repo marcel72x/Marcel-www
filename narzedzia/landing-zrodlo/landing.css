@@ -19,3 +19,7 @@
 .manifest-text,.manifest-text .w{--o:1!important;opacity:1!important;color:var(--ink)}
 /* Telefon: nic nie wystaje poza ekran w bok. */
 html,body{overflow-x:clip}
+/* Stopka nieruchoma: nie wysuwa się spod treści, napis nie wjeżdża (Marcel 2026-12-29). */
+body:has(.hero-band) .footer,.footer{position:relative!important;bottom:auto}
+body:has(.hero-band) main{z-index:auto}
+.fx .wordmark .l,.wordmark .l{transform:none!important;transition:none!important}
