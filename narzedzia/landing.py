@@ -113,6 +113,10 @@ def zbuduj_index():
     s, n = re.subn(r'\n\s*<a class="area-link" href="analiza/[^"]+">Pytania o[^<]*</a>', '', s)
     if n != 6:
         sys.exit(f'index.html: oczekiwałem 6 linków „Pytania o…”, jest {n}')
+    # Bez skrótów w górnym pasku, nic do klikania poza przełącznikiem motywu (Marcel 2026-12-29).
+    s, n = re.subn(r'<nav class="wide-nav"[^>]*>.*?</nav>', '', s, count=1, flags=re.S)
+    if not n:
+        sys.exit('index.html: nie znalazłem górnego menu')
     # Bez rozwijanego menu (Marcel 2026-12-28); w prawym górnym rogu zostaje tylko przełącznik motywu.
     s, n = re.subn(r'\s*<details class="mobile-nav">.*?</details>', '', s, count=1, flags=re.S)
     if not n:
