@@ -96,6 +96,10 @@ body:has(.hero-band) main{z-index:auto}
   .v28-areas .card>.illustration{grid-column:1;grid-row:1/span 3;align-self:center;margin:0!important}
   .v28-areas .card>h3,.v28-areas .card>p,.v28-areas .card>.lp-zakres{grid-column:2}
   .v28-areas .card>h3{margin-top:0}
+  /* Co drugi kafelek odwrotnie: tekst z lewej, obrazek z prawej. */
+  .v28-areas .card:nth-child(even){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .v28-areas .card:nth-child(even)>.illustration{grid-column:2}
+  .v28-areas .card:nth-child(even)>h3,.v28-areas .card:nth-child(even)>p,.v28-areas .card:nth-child(even)>.lp-zakres{grid-column:1}
 }
 /* Odstęp między kafelkami a formularzem mniejszy. */
 .lp-wizyta{margin-top:clamp(2rem,5vw,3.5rem)!important}
