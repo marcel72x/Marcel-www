@@ -48,8 +48,7 @@ FORMULARZ = '''    <section class="wrap contact lp-wizyta" id="umow-wizyte" aria
           <ol class="lp-wizyta-kroki"><li>Wysyłasz formularz.</li><li>Oddzwaniam i ustalamy termin.</li><li>Rozmawiamy o tym, co chcesz chronić.</li></ol>
         </div>
         <!-- Uproszczony formularz (Marcel 2026-12-29): imię, e-mail, telefon i zgoda RODO, bez numeru i maila Marcela obok. -->
-        <form class="lead-form" id="lead-form" novalidate aria-labelledby="formularz" action="kontakt.php" method="post" data-tryb="adres" data-adres="kontakt.php" data-dziekuje="dziekuje.html" data-ok="Dziękuję! Oddzwonię, żeby ustalić termin.">
-          <h3 id="formularz">Umów wizytę</h3>
+        <form class="lead-form" id="lead-form" novalidate aria-labelledby="contact-title" action="kontakt.php" method="post" data-tryb="adres" data-adres="kontakt.php" data-dziekuje="dziekuje.html" data-ok="Dziękuję! Oddzwonię, żeby ustalić termin.">
           <label for="lead-imie">Imię</label>
           <input class="lead-pole" id="lead-imie" name="imie" type="text" autocomplete="given-name" required maxlength="60">
           <label for="lead-email">E-mail</label>

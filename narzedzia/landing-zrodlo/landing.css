@@ -111,12 +111,12 @@ body:has(.hero-band) main{z-index:auto}
 @media(min-width:861px){
   .lp-wizyta .lead-form{max-width:none!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.4rem;row-gap:.5rem;align-items:end;padding:clamp(2rem,3.5vw,3rem)!important}
   .lp-wizyta .lead-form>*{grid-column:1/-1}
-  .lp-wizyta .lead-form>label[for=lead-imie]{grid-column:1;grid-row:2}
-  .lp-wizyta .lead-form>label[for=lead-email]{grid-column:2;grid-row:2}
-  .lp-wizyta .lead-form>label[for=lead-telefon]{grid-column:3;grid-row:2}
-  .lp-wizyta .lead-form>#lead-imie{grid-column:1;grid-row:3}
-  .lp-wizyta .lead-form>#lead-email{grid-column:2;grid-row:3}
-  .lp-wizyta .lead-form>#lead-telefon{grid-column:3;grid-row:3}
+  .lp-wizyta .lead-form>label[for=lead-imie]{grid-column:1;grid-row:1}
+  .lp-wizyta .lead-form>label[for=lead-email]{grid-column:2;grid-row:1}
+  .lp-wizyta .lead-form>label[for=lead-telefon]{grid-column:3;grid-row:1}
+  .lp-wizyta .lead-form>#lead-imie{grid-column:1;grid-row:2}
+  .lp-wizyta .lead-form>#lead-email{grid-column:2;grid-row:2}
+  .lp-wizyta .lead-form>#lead-telefon{grid-column:3;grid-row:2}
   .lp-wizyta .lead-form>.lead-zgoda{justify-self:center;margin-top:1rem}
 }
 .lp-wizyta .lead-form .lead-wyslij{min-height:4.6rem!important;font-size:clamp(1.35rem,2.4vw,1.7rem)!important;font-weight:800!important;letter-spacing:.01em;border-radius:999px}

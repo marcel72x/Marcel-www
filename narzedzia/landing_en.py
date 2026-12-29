@@ -46,7 +46,6 @@ EN = {
    '<li>You send the form.</li><li>I call you back and we set a date.</li><li>We talk about what you want to protect.</li>',
  'Porozmawiajmy o Twojej <span class="chrome">ochronie.</span>': 'Let’s talk about <span class="chrome">your cover.</span>',
  'Najpierw zrozum, co obejmuje polisa. Dopiero potem ją podpisz.': 'First understand what the policy covers. Only then sign it.',
- '<h3 id="formularz">Umów wizytę</h3>': '<h3 id="formularz">Book a visit</h3>',
  '>Imię</label>': '>First name</label>',
  '>Numer telefonu</label>': '>Phone number</label>',
  'Zgadzam się na przetwarzanie moich <a href="polityka-prywatnosci.html#wizyta">danych osobowych</a>.':
