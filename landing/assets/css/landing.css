@@ -106,3 +106,5 @@ body:has(.hero-band) main{z-index:auto}
 /* Postać na pierwszym ekranie lekko się podświetla po najechaniu (Marcel 2026-12-29). */
 .hero-awatar{transition:filter .35s ease,transform .35s ease}
 .hero-scene:hover .hero-awatar{filter:brightness(1.06) drop-shadow(0 0 28px color-mix(in srgb,var(--glow) 60%,transparent));transform:translateY(-4px)}
+/* Jasny tryb: mocniejsza, wyraźna poświata wokół postaci po najechaniu. */
+:root[data-theme=light] .hero-scene:hover .hero-awatar{filter:drop-shadow(0 0 22px #6366f1cc) drop-shadow(0 0 48px #6366f180)}
