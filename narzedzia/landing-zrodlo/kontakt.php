@@ -10,6 +10,7 @@
 $ODBIORCA = 'marcelmazik@gmail.com';
 $NADAWCA  = 'formularz@' . preg_replace('/^www\./', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
 $LIMIT_NA_GODZINE = 5; // ile zgłoszeń z jednego adresu IP na godzinę
+date_default_timezone_set('Europe/Warsaw'); // godzina w mailu po polsku, nie UTC
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
