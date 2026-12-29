@@ -55,3 +55,16 @@ body:has(.hero-band) main{z-index:auto}
 .about{grid-template-columns:1fr!important;justify-items:center;text-align:center}
 .about-copy{max-width:44rem}
 .about-copy h2{margin-inline:auto}
+/* Rysowanie różdżki: maska odsłania ją kątowo od ogonka (kąt 130°) zgodnie z ruchem wskazówek zegara. */
+.lp-rozdzka{--k:0deg;transform:none!important;-webkit-mask-image:conic-gradient(from 130deg at 47.5% 52.5%,#000 var(--k),transparent calc(var(--k) + 10deg));mask-image:conic-gradient(from 130deg at 47.5% 52.5%,#000 var(--k),transparent calc(var(--k) + 10deg))}
+
+/* Górny pasek: „Jasny/Ciemny” i „PL | EN” jako zwykłe podkreślone napisy, jak linki na dole (Marcel 2026-12-29). */
+.top-tools{display:flex;align-items:center;gap:1.6rem}
+:root .top .theme-toggle,:root[data-theme=light] .top .theme-toggle,:root .top .theme-toggle:hover,:root[data-theme=light] .top .theme-toggle:hover{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;width:auto!important;height:auto!important;color:var(--ink)!important;font:400 1rem/1.4 Inter,system-ui,sans-serif!important;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;border-radius:0!important}
+.theme-toggle:hover{text-decoration-thickness:2px;transform:none!important}
+.theme-toggle svg{display:none!important}
+.theme-toggle span{display:inline!important;position:static!important;width:auto!important;height:auto!important;clip:auto!important;margin:0!important}
+.lp-jezyk{display:flex;align-items:center;gap:.55rem;font:400 1rem/1.4 Inter,system-ui,sans-serif}
+.lp-jezyk a{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
+.lp-jezyk a[aria-current]{text-decoration-thickness:2px;font-weight:600}
+.lp-jezyk span{color:var(--muted)}

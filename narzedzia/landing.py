@@ -159,8 +159,9 @@ def zbuduj_polityke():
     s = re.sub(r'<link rel="alternate" hreflang[^>]*>\s*', '', s)
     s = re.sub(r'<meta name="description"[^>]*>', '<meta name="description" content="Jak strona magikprzezz.pl traktuje Twoje dane: formularz „Umów wizytę” tylko za Twoją zgodą, bez śledzenia i plików cookie.">', s, count=1)
     s = s.replace('<title>Polityka prywatności | Magik przez Z</title>', '<title>Polityka prywatności | magikprzezz.pl</title>')
-    s = re.sub(r'<p class="intro">.*?</p>', '<p class="intro">Krótko: strona zbiera Twoje dane tylko wtedy, gdy wyślesz formularz „Umów wizytę” i zaznaczysz zgodę. Nie ma kont ani narzędzi śledzących. Odpowiedzi z pytań przy obszarach ochrony zostają na Twoim urządzeniu.</p>', s, count=1, flags=re.S)
-    s = re.sub(r'<h2>Mapa potrzeb</h2>\s*<p>.*?</p>', '<h2>Pytania przy obszarach ochrony</h2>\n    <p>Odpowiedzi zaznaczone w pytaniach o życie, dom, samochód, podróże, firmę i OC zawodowe zostają wyłącznie w Twojej przeglądarce. Nie są wysyłane na serwer ani zapisywane. Plik PDF powstaje na Twoim urządzeniu i to Ty decydujesz, czy komuś go pokażesz.</p>', s, count=1, flags=re.S)
+    s = re.sub(r'<p class="intro">.*?</p>', '<p class="intro">Krótko: strona zbiera Twoje dane tylko wtedy, gdy wyślesz formularz „Umów wizytę” i zaznaczysz zgodę. Nie ma kont ani narzędzi śledzących.</p>', s, count=1, flags=re.S)
+    # Pytania przy obszarach nie są już linkowane z landingu, więc bez tej sekcji.
+    s = re.sub(r'\s*<h2>Mapa potrzeb</h2>\s*<p>.*?</p>', '', s, count=1, flags=re.S)
     wizyta = '''<h2 id="wizyta">Formularz „Umów wizytę”</h2>
     <p>Jeśli wyślesz formularz, przetwarzam Twoje imię, adres e-mail, numer telefonu oraz informację o udzielonej zgodzie.</p>
     <ul>
@@ -170,7 +171,7 @@ def zbuduj_polityke():
       <li><strong>Kto jeszcze ma dostęp:</strong> formularz jest wysyłany przez serwer firmy hostingowej (VH.pl) na moją skrzynkę e-mail, prowadzoną przez Google. Te firmy przetwarzają dane w moim imieniu.</li>
       <li><strong>Twoje prawa:</strong> możesz w każdej chwili wycofać zgodę (bez wpływu na to, co działo się wcześniej), poprosić o dostęp do danych, ich poprawienie, usunięcie lub ograniczenie przetwarzania, przeniesienie danych oraz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.</li>
     </ul>
-    <p>Podanie danych jest dobrowolne, ale bez imienia, numeru telefonu i zgody nie mogę oddzwonić.</p>
+    <p>Podanie danych jest dobrowolne, ale bez imienia, adresu e-mail, numeru telefonu i zgody nie mogę się z Tobą skontaktować.</p>
 
     '''
     s, n = re.subn(r'<h2 id="formularz">.*?(?=<h2)', wizyta, s, count=1, flags=re.S)
@@ -233,4 +234,6 @@ if __name__ == '__main__':
     zbuduj_polityke()
     zbuduj_pytania()
     popraw_analizy()
+    import landing_en
+    landing_en.zbuduj_en()
     print('Gotowe: landing/')
