@@ -34,7 +34,6 @@ def kopiuj():
     # Pliki tylko dla landingu nadpisują kopie ze wspólnych assets.
     shutil.copy(SRC / 'formularz.js', OUT / 'assets/js/formularz.js')
     shutil.copy(SRC / 'landing.css', OUT / 'assets/css/landing.css')
-    shutil.copy(SRC / 'rozdzka.js', OUT / 'assets/js/rozdzka.js')
     shutil.copy(SRC / 'kontakt.php', OUT / 'kontakt.php')
     shutil.copy(SRC / 'dziekuje.html', OUT / 'dziekuje.html')
     # Pliki, których landing nie używa.
@@ -75,7 +74,7 @@ def zbuduj_index():
         ('content="Wybierz swoje obszary, odpowiedz na pytania i pobierz bezpłatną Mapę potrzeb w PDF. Bez rejestracji i podawania danych."',
          'content="Życie, dom, samochód, podróże, firma i OC zawodowe. Umów bezpłatną rozmowę o swojej ochronie."'),
         ('  <script defer src="assets/js/efekty.js"></script>\n',
-         '  <script defer src="assets/js/efekty.js"></script>\n  <script defer src="assets/js/formularz.js"></script>\n  <script defer src="assets/js/rozdzka.js"></script>\n  <link rel="stylesheet" href="assets/css/landing.css">\n'),
+         '  <script defer src="assets/js/efekty.js"></script>\n  <script defer src="assets/js/formularz.js"></script>\n  <link rel="stylesheet" href="assets/css/landing.css">\n'),
         ('<a href="#mapa-potrzeb">Mapa potrzeb</a><a href="#ochrona">Obszary ochrony</a><a href="#o-mnie">O mnie</a><a href="#faq">Pytania</a><a href="#kontakt">Kontakt</a><a href="polityka-prywatnosci.html">Polityka prywatności</a></nav>\n      <div class="top-tools">',
          '<a href="#ochrona">Obszary ochrony</a><a href="#o-mnie">O mnie</a><a href="#umow-wizyte">Umów wizytę</a></nav>\n      <div class="top-tools">'),
         ('<p class="intro">Wybierz swoje obszary, odpowiedz na pytania i pobierz listę tematów, które warto omówić przed wyborem polisy.</p>',

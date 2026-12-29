@@ -49,14 +49,13 @@ body:has(.hero-band) main{z-index:auto}
 /* Różdżka po lewej od zdania „Najpierw zrozum…”, „O mnie” wyśrodkowane bez różdżki (Marcel 2026-12-29). */
 .manifest-pin{display:flex!important;align-items:center;justify-content:center;gap:clamp(1.5rem,5vw,4.5rem)}
 .manifest-pin .manifest-text{margin:0;text-align:left}
-.lp-rozdzka{width:clamp(7rem,20vw,16rem);height:auto;flex:none;will-change:transform}
+.lp-rozdzka{width:clamp(7rem,20vw,16rem);height:auto;flex:none}
 :root[data-theme=light] .lp-rozdzka{filter:brightness(0)}
 @media(max-width:700px){.manifest-pin{flex-direction:column}.manifest-pin .manifest-text{text-align:center}}
 .about{grid-template-columns:1fr!important;justify-items:center;text-align:center}
 .about-copy{max-width:44rem}
 .about-copy h2{margin-inline:auto}
-/* Rysowanie różdżki: maska odsłania ją kątowo od ogonka (kąt 130°) zgodnie z ruchem wskazówek zegara. */
-.lp-rozdzka{--k:0deg;transform:none!important;-webkit-mask-image:conic-gradient(from 130deg at 47.5% 52.5%,#000 var(--k),transparent calc(var(--k) + 10deg));mask-image:conic-gradient(from 130deg at 47.5% 52.5%,#000 var(--k),transparent calc(var(--k) + 10deg))}
+/* Różdżka: zwykły, nieruchomy obrazek (Marcel 2026-12-29). */
 
 /* Górny pasek: „Jasny/Ciemny” i „PL | EN” jako zwykłe podkreślone napisy, jak linki na dole (Marcel 2026-12-29). */
 .top-tools{display:flex;align-items:center;gap:1.6rem}
