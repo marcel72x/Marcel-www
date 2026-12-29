@@ -118,3 +118,6 @@ body:has(.hero-band) main{z-index:auto}
 :root .v28-areas .card:hover,:root[data-theme=light] .v28-areas .card:hover{box-shadow:var(--frame-shadow)!important;border-color:var(--frame-line)!important}
 .v28-areas .card:hover .illustration.photo img{transform:none!important}
 @media(min-width:861px){.lp-wizyta .lead-form .lead-wyslij{min-height:3.6rem!important;font-size:1.25rem!important;font-weight:700!important}}
+/* Liczby i ich opisy wyśrodkowane (Marcel 2026-12-29). */
+.stats .stat{text-align:center!important;display:flex!important;flex-direction:column;align-items:center}
+.stats .stat p{margin-inline:auto;max-width:22rem}
