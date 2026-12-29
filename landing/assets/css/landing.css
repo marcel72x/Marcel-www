@@ -163,3 +163,7 @@ body:has(.hero-band) main{z-index:auto}
 .lp-kontakt a{color:#fff;text-decoration:underline;text-underline-offset:.22em}
 :root[data-theme=light] .lp-kontakt a{color:#000}
 @media(min-width:861px){.lp-wizyta{padding-bottom:2rem!important}.footer .footer-inner{padding-top:1.4rem!important}}
+/* Wyraźnie mniejsza przerwa między formularzem a ikonami social mediów, telefon i komputer (Marcel 2026-12-29). */
+.lp-wizyta{padding-bottom:2.2rem!important;margin-bottom:0!important}
+.footer .footer-inner{padding-top:.4rem!important}
+.footer .footer-inner>.social{margin-top:0!important}
