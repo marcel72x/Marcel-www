@@ -18,6 +18,7 @@ STRONY = {  # plik polski -> plik angielski
     'pytania.html': 'faq.html',
     'polityka-prywatnosci.html': 'privacy.html',
     'dziekuje.html': 'thanks.html',
+    'o-mnie.html': 'about.html',
 }
 
 EN = {
@@ -109,6 +110,19 @@ EN = {
    'The server that runs the website may automatically log technical details of the connection (e.g. IP address and time of visit) to keep the service secure and working. I use them only as aggregated visit statistics (e.g. the number of visits per week), without profiling and without cookies.',
  '<strong>Twoje prawa:</strong> możesz w każdej chwili wycofać zgodę (bez wpływu na to, co działo się wcześniej), poprosić o dostęp do danych, ich poprawienie, usunięcie lub ograniczenie przetwarzania, przeniesienie danych oraz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.':
    '<strong>Your rights:</strong> you can withdraw your consent at any time (this does not affect anything done before), ask for access to your data, its correction, deletion or restriction of processing, data portability, and lodge a complaint with the Polish data protection authority (UODO).',
+ # O mnie
+ 'O mnie | magikprzezz.pl': 'About me | magikprzezz.pl',
+ 'Marcel Mazik: ubezpieczenia wyjaśnione prostym językiem. Najpierw potrzeby, potem produkt, bez presji.': 'Marcel Mazik: insurance explained in plain language. Needs first, product second, no pressure.',
+ '<h1>O mnie</h1>': '<h1>About me</h1>',
+ 'Marcel Mazik. <span class="chrome">Polisy prostym językiem.</span>': 'Marcel Mazik. <span class="chrome">Policies in plain language.</span>',
+ 'Pomagam zrozumieć, co obejmuje polisa, jakich kosztów nie pokryje i kiedy ubezpieczyciel może odmówić wypłaty. Chcę, żebyś wiedział, za co płacisz.': 'I help you understand what a policy covers, which costs it will not pay and when the insurer may refuse to pay out. I want you to know what you are paying for.',
+ 'Zajmuję się ubezpieczeniami życia i zdrowia, domu i mieszkania, samochodu, podróży, firmy i zarządu oraz OC zawodowym. Dla każdego z tych obszarów zaczynamy od tego samego: od Twojej sytuacji, a nie od gotowego produktu.': 'I work with life and health, home, car, travel, business and management insurance, and professional liability. In each of these areas we start the same way: with your situation, not with a ready-made product.',
+ '<h2>Jak pracuję</h2>': '<h2>How I work</h2>',
+ '<strong>Najpierw potrzeby, potem produkt.</strong> Zaczynamy od tego, co naprawdę chcesz chronić. Dopiero wtedy szukamy ubezpieczenia, które do tego pasuje.': '<strong>Needs first, product second.</strong> We start with what you really want to protect. Only then do we look for insurance that fits.',
+ '<strong>Zakres, limity i wyłączenia.</strong> Omawiamy je wprost, zanim cokolwiek podpiszesz. Wiesz, w jakiej sytuacji polisa wypłaci pieniądze, a w jakiej nie.': '<strong>Scope, limits and exclusions.</strong> We talk about them openly before you sign anything. You know when the policy will pay out and when it will not.',
+ '<strong>Bez presji.</strong> Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje. Decyzję podejmujesz Ty, wtedy gdy wszystko jest dla Ciebie jasne.': '<strong>No pressure.</strong> The first conversation is free and without obligation. You make the decision, when everything is clear to you.',
+ '<a href="index.html#umow-wizyte">Umów wizytę</a> albo zajrzyj do <a href="pytania.html">FAQ</a>.': '<a href="index.html#umow-wizyte">Book a visit</a> or have a look at the <a href="faq.html">FAQ</a>.',
+ '>O mnie</a>': '>About me</a>',
  # podziękowanie
  '<p class="label">Formularz wysłany</p>': '<p class="label">Form sent</p>',
  '<h1>Dziękuję!</h1>': '<h1>Thank you!</h1>',

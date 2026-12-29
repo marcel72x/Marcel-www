@@ -30,9 +30,9 @@ Skrypt bierze `index.html` z katalogu głównego i pliki z `narzedzia/landing-zr
 3. Liczby: 43, 6, 100%. Do decyzji, bo dotyczą pytań przy kafelkach, których na landingu nie ma.
 4. „Co chcesz zabezpieczyć?”: 6 kafelków jeden pod drugim (także na komputerze), bez linków „Pytania o…”.
 5. „Najpierw zrozum, co obejmuje polisa. Dopiero potem ją podpisz.”: zdanie stoi w miejscu i od razu jest w pełni widoczne. Obok po lewej nieruchoma różdżka (logo), bez animacji.
-6. „O mnie”: na środku, bez różdżki.
+6. „O mnie” jest osobną stroną `o-mnie.html` (EN `about.html`), link w stopce jako pierwszy.
 7. „Porozmawiajmy o Twojej ochronie.” z trzema krokami, a pod spodem na środku formularz „Umów wizytę”.
-8. Stopka: ikony social media, duży napis magikprzezz.pl i jedna linia z napisami „FAQ”, „Polityka prywatności” i „Wróć na górę”. Stopka jest nieruchoma.
+8. Stopka: ikony social media, duży napis magikprzezz.pl i jedna linia z napisami „O mnie”, „FAQ”, „Polityka prywatności” i „Wróć na górę”. Stopka jest nieruchoma.
 
 Usunięte na prośbę Marcela: przyciski na pierwszym ekranie, menu u góry i menu rozwijane, sekcja „Jak to działa”, FAQ na stronie głównej (jest teraz osobna strona `pytania.html`), numer i mail Marcela obok formularza, przycisk „Wróć na górę”.
 

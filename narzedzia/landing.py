@@ -126,7 +126,7 @@ def zbuduj_index():
     if not n:
         sys.exit('index.html: nie znalazłem przycisku Wróć na górę')
     # Polityka prywatności jako zwykły podkreślony link na dole, nad wierszem z rokiem.
-    s = podmien(s, '    <small>© <span data-rok>', '    <p class="lp-polityka"><a href="pytania.html">FAQ</a><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="#gora">Wróć na górę</a></p>\n    <small>© <span data-rok>', p)
+    s = podmien(s, '    <small>© <span data-rok>', '    <p class="lp-polityka"><a href="o-mnie.html">O mnie</a><a href="pytania.html">FAQ</a><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="#gora">Wróć na górę</a></p>\n    <small>© <span data-rok>', p)
     s = re.sub(r'<link rel="alternate" hreflang[^>]*>\s*', '', s)
     # Bez sekcji „Jak to działa” (Marcel 2026-12-29).
     s, n = re.subn(r'\s*<section id="jak-to-dziala".*?</section>', '', s, count=1, flags=re.S)
@@ -137,6 +137,10 @@ def zbuduj_index():
     if not n:
         sys.exit('index.html: nie znalazłem różdżki w O mnie')
     s = podmien(s, '<div class="manifest-pin">', '<div class="manifest-pin">\n        <img class="lp-rozdzka" src="assets/img/logo-duze.webp" width="1024" height="1024" alt="" aria-hidden="true">', p)
+    # „O mnie” na osobnej stronie o-mnie.html, link w stopce przed FAQ (Marcel 2026-12-29).
+    s, n = re.subn(r'\s*<section id="o-mnie" class="wrap about".*?</section>', '', s, count=1, flags=re.S)
+    if not n:
+        sys.exit('index.html: nie znalazłem sekcji O mnie')
     # Częste pytania na osobnej stronie pytania.html, link na dole (Marcel 2026-12-29).
     s, n = re.subn(r'\s*<section class="wrap v28-faq" id="faq".*?</section>', '', s, count=1, flags=re.S)
     if not n:
@@ -156,6 +160,7 @@ def zbuduj_polityke():
     s = re.sub(r'<!--jezyki-->.*?<!--/jezyki-->', '', s, flags=re.S)
     s = re.sub(r'<!--jezyki-m-->.*?<!--/jezyki-m-->', '', s, flags=re.S)
     s = re.sub(r'<link rel="alternate" hreflang[^>]*>\s*', '', s)
+    s = podmien(s, '<link rel="stylesheet" href="assets/css/odswiezenie.css">', '<link rel="stylesheet" href="assets/css/odswiezenie.css">\n  <link rel="stylesheet" href="assets/css/landing.css">', p)
     s = re.sub(r'<meta name="description"[^>]*>', '<meta name="description" content="Jak strona magikprzezz.pl traktuje Twoje dane: formularz „Umów wizytę” tylko za Twoją zgodą, bez śledzenia i plików cookie.">', s, count=1)
     s = s.replace('<title>Polityka prywatności | Magik przez Z</title>', '<title>Polityka prywatności | magikprzezz.pl</title>')
     s = re.sub(r'<p class="intro">.*?</p>', '<p class="intro">Krótko: strona zbiera Twoje dane tylko wtedy, gdy wyślesz formularz „Umów wizytę” i zaznaczysz zgodę. Nie ma kont ani narzędzi śledzących.</p>', s, count=1, flags=re.S)
@@ -227,11 +232,39 @@ def zbuduj_pytania():
     s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Odpowiedzi na częste pytania przed rozmową o ubezpieczeniu: koszt, przebieg rozmowy, co przygotować i co dzieje się z danymi.">', s, count=1)
     (OUT / 'pytania.html').write_text(s, encoding='utf-8')
 
+O_MNIE = [
+    'Pomagam zrozumieć, co obejmuje polisa, jakich kosztów nie pokryje i kiedy ubezpieczyciel może odmówić wypłaty. Chcę, żebyś wiedział, za co płacisz.',
+    'Zajmuję się ubezpieczeniami życia i zdrowia, domu i mieszkania, samochodu, podróży, firmy i zarządu oraz OC zawodowym. Dla każdego z tych obszarów zaczynamy od tego samego: od Twojej sytuacji, a nie od gotowego produktu.',
+]
+O_MNIE_ZASADY = [
+    ('Najpierw potrzeby, potem produkt.', 'Zaczynamy od tego, co naprawdę chcesz chronić. Dopiero wtedy szukamy ubezpieczenia, które do tego pasuje.'),
+    ('Zakres, limity i wyłączenia.', 'Omawiamy je wprost, zanim cokolwiek podpiszesz. Wiesz, w jakiej sytuacji polisa wypłaci pieniądze, a w jakiej nie.'),
+    ('Bez presji.', 'Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje. Decyzję podejmujesz Ty, wtedy gdy wszystko jest dla Ciebie jasne.'),
+]
+
+def zbuduj_o_mnie():
+    s = (OUT / 'polityka-prywatnosci.html').read_text(encoding='utf-8')
+    a, b = s.index('  <main id="tresc"'), s.index('  </main>') + len('  </main>')
+    tresc = ['  <main id="tresc" tabindex="-1" class="wrap legal-page lp-o-mnie">',
+             '    <a class="btn primary back-btn" href="index.html">← Wróć na stronę główną</a>',
+             '    <h1>O mnie</h1>',
+             '    <h2>Marcel Mazik. <span class="chrome">Polisy prostym językiem.</span></h2>']
+    tresc += [f'    <p>{t}</p>' for t in O_MNIE]
+    tresc.append('    <h2>Jak pracuję</h2>')
+    tresc += [f'    <p><strong>{z}</strong> {t}</p>' for z, t in O_MNIE_ZASADY]
+    tresc.append('    <p><a href="index.html#umow-wizyte">Umów wizytę</a> albo zajrzyj do <a href="pytania.html">FAQ</a>.</p>')
+    tresc.append('  </main>')
+    s = s[:a] + '\n'.join(tresc) + s[b:]
+    s = re.sub(r'<title>.*?</title>', '<title>O mnie | magikprzezz.pl</title>', s, count=1)
+    s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Marcel Mazik: ubezpieczenia wyjaśnione prostym językiem. Najpierw potrzeby, potem produkt, bez presji.">', s, count=1)
+    (OUT / 'o-mnie.html').write_text(s, encoding='utf-8')
+
 if __name__ == '__main__':
     kopiuj()
     zbuduj_index()
     zbuduj_polityke()
     zbuduj_pytania()
+    zbuduj_o_mnie()
     popraw_analizy()
     import landing_en
     landing_en.zbuduj_en()
