@@ -121,8 +121,12 @@ def zbuduj_index():
     s, n = re.subn(r'\s*<details class="mobile-nav">.*?</details>', '', s, count=1, flags=re.S)
     if not n:
         sys.exit('index.html: nie znalazłem rozwijanego menu')
+    # „Wróć na górę” jako zwykły link w linii z FAQ i polityką, bez przycisku (Marcel 2026-12-29).
+    s, n = re.subn(r'\s*<p class="to-top-row[^"]*"><a class="btn secondary to-top" href="#gora">[^<]*</a></p>', '', s, count=1)
+    if not n:
+        sys.exit('index.html: nie znalazłem przycisku Wróć na górę')
     # Polityka prywatności jako zwykły podkreślony link na dole, nad wierszem z rokiem.
-    s = podmien(s, '    <small>© <span data-rok>', '    <p class="lp-polityka"><a href="pytania.html">Częste pytania</a><a href="polityka-prywatnosci.html">Polityka prywatności</a></p>\n    <small>© <span data-rok>', p)
+    s = podmien(s, '    <small>© <span data-rok>', '    <p class="lp-polityka"><a href="pytania.html">FAQ</a><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="#gora">Wróć na górę</a></p>\n    <small>© <span data-rok>', p)
     s = re.sub(r'<link rel="alternate" hreflang[^>]*>\s*', '', s)
     # Bez sekcji „Jak to działa” (Marcel 2026-12-29).
     s, n = re.subn(r'\s*<section id="jak-to-dziala".*?</section>', '', s, count=1, flags=re.S)
@@ -206,14 +210,14 @@ def zbuduj_pytania():
     a, b = s.index('  <main id="tresc"'), s.index('  </main>') + len('  </main>')
     tresc = ['  <main id="tresc" tabindex="-1" class="wrap legal-page lp-pytania">',
              '    <a class="btn primary back-btn" href="index.html">← Wróć na stronę główną</a>',
-             '    <h1>Częste pytania</h1>']
+             '    <h1>FAQ</h1>']
     for pyt, akapity in PYTANIA:
         tresc.append(f'    <h2>{pyt}</h2>')
         tresc += [f'    <p>{t}</p>' for t in akapity]
     tresc.append('    <p><a href="index.html#umow-wizyte">Umów wizytę</a> albo przeczytaj <a href="polityka-prywatnosci.html">politykę prywatności</a>.</p>')
     tresc.append('  </main>')
     s = s[:a] + '\n'.join(tresc) + s[b:]
-    s = re.sub(r'<title>.*?</title>', '<title>Częste pytania | magikprzezz.pl</title>', s, count=1)
+    s = re.sub(r'<title>.*?</title>', '<title>FAQ | magikprzezz.pl</title>', s, count=1)
     s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Odpowiedzi na częste pytania przed rozmową o ubezpieczeniu: koszt, przebieg rozmowy, co przygotować i co dzieje się z danymi.">', s, count=1)
     (OUT / 'pytania.html').write_text(s, encoding='utf-8')
 
