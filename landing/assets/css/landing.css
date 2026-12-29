@@ -123,3 +123,43 @@ body:has(.hero-band) main{z-index:auto}
 .stats .stat p{margin-inline:auto;max-width:22rem}
 /* Telefon: mniejsza luka między formularzem a ikonami social mediów (Marcel 2026-12-29). */
 @media(max-width:860px){.lp-wizyta{padding-bottom:1.6rem!important}footer>.footer-inner,footer>:first-child{padding-top:.6rem!important}}
+
+/* ===== Poprawki wizualne z listy Marcela (2026-12-29) ===== */
+/* 1. Pierwszy ekran: mniejsza postać, jeden przycisk pod tekstem. */
+.hero-awatar{width:min(100%,20rem)!important;animation-duration:.7s!important}
+.lp-hero-cta{margin:1.8rem 0 0}
+.lp-hero-cta .btn{min-height:3.3rem;padding:.9rem 2rem;font-size:1.08rem;font-weight:700}
+@media(max-width:860px){
+  .hero-v28{padding-block:1.6rem 1rem!important;row-gap:1.4rem}
+  .hero-v28 h1{font-size:clamp(2.5rem,11vw,3.2rem)!important}
+  .hero-v28 .intro{font-size:1.05rem;line-height:1.55}
+  .lp-hero-cta{margin-top:1.3rem}
+  .lp-hero-cta .btn{width:100%;justify-content:center}
+  .hero-scene{justify-self:center;width:100%}
+  .hero-awatar{width:min(72%,17rem)!important}
+}
+/* 3. Ilustracje kafelków: ten sam kadr, rozmiar i tło. */
+.v28-areas .card .illustration{aspect-ratio:16/9;border-radius:1.1rem;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 50% 55%,color-mix(in srgb,var(--glow) 18%,transparent),transparent 72%)}
+.v28-areas .card .illustration img{width:100%;height:100%;object-fit:contain;object-position:center}
+/* 4. Typografia: wyraźny nagłówek, opis, a lista spokojniejsza. */
+.v28-areas .card>h3{font-size:clamp(1.7rem,2.8vw,2.3rem)!important;letter-spacing:-.035em;line-height:1.05;margin-bottom:.6rem}
+.v28-areas .card>p{color:var(--ink)!important;font-size:1.08rem;line-height:1.55;font-weight:500}
+.lp-zakres{font-size:.95rem}
+.stats .stat strong{letter-spacing:-.04em}
+.stats .stat p{font-size:1rem}
+/* 5. Animacje: krótkie i subtelne, treść widać od razu. */
+.fx .reveal{transform:translateY(10px)!important;transition:opacity .45s ease,transform .45s ease!important}
+/* 6. Telefon: odstępy i rozmiary tekstu. */
+@media(max-width:860px){
+  .v28-areas .card{padding:1.4rem!important}
+  .v28-areas .card>h3{font-size:1.65rem!important;margin-top:1rem}
+  .v28-areas .card>p{font-size:1.02rem}
+  .v28-areas .section-title{margin-bottom:2rem!important}
+  .stats{row-gap:0}
+}
+/* 7. Stopka: mniejszy napis domeny, widoczny kontakt. */
+.footer .wordmark{font-size:clamp(2.2rem,6vw,4.6rem)!important;margin-top:1rem!important}
+.footer .footer-inner>.lp-kontakt{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin:1.4rem 0 0;font-size:clamp(1.1rem,1.8vw,1.3rem);font-weight:600}
+.lp-kontakt a{color:#fff;text-decoration:underline;text-underline-offset:.22em}
+:root[data-theme=light] .lp-kontakt a{color:#000}
+@media(min-width:861px){.lp-wizyta{padding-bottom:2rem!important}.footer .footer-inner{padding-top:1.4rem!important}}

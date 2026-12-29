@@ -51,6 +51,7 @@ EN = {
  'Zgadzam się na przetwarzanie moich <a href="polityka-prywatnosci.html#wizyta">danych osobowych</a>.':
    'I agree to the processing of my <a href="privacy.html#wizyta">personal data</a>.',
  '>Umów wizytę</button>': '>Book a visit</button>',
+ '>Umów wizytę</a></p>': '>Book a visit</a></p>',
  'data-ok="Dziękuję! Oddzwonię, żeby ustalić termin."': 'data-ok="Thank you! I will call you back to set a date."',
  '>Wróć na górę</a>': '>Back to top</a>',
  '>↑ Wróć na górę</a>': '>↑ Back to top</a>',
