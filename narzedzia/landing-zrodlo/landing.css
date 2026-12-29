@@ -167,3 +167,10 @@ body:has(.hero-band) main{z-index:auto}
 .lp-wizyta{padding-bottom:2.2rem!important;margin-bottom:0!important}
 .footer .footer-inner{padding-top:.4rem!important}
 .footer .footer-inner>.social{margin-top:0!important}
+/* Napis domeny w stopce nigdy nie ucina "l"; telefon: mniejszy przycisk "Umów wizytę" (Marcel 2026-12-29). */
+.footer .wordmark{overflow:visible!important;padding-right:.12em;max-width:100%}
+@media(max-width:860px){
+  .lp-wizyta .lead-form .lead-wyslij{min-height:3.3rem!important;font-size:1.1rem!important;font-weight:700!important;padding:.8rem 1.4rem!important}
+  .lp-hero-cta .btn{min-height:3.1rem;font-size:1.02rem}
+}
+@media(max-width:860px){.footer .wordmark{font-size:11.5vw!important}}
