@@ -1,6 +1,6 @@
 # Stan strony magikprzezz.pl, 29 grudnia 2026
 
-Zapis tego, co zostało zrobione i ustalone z Marcelem. Wersja z tego dnia jest oznaczona w repozytorium znacznikiem `wersja-2026-12-29`, więc zawsze można do niej wrócić.
+Zapis tego, co zostało zrobione i ustalone z Marcelem. Wersja z tego dnia to commit opisany jako „Zapis wersji z 29.12.2026” na gałęzi `claude/project-thread-8e4wss`, więc zawsze można do niej wrócić.
 
 ## Dwie wersje strony
 
