@@ -29,7 +29,7 @@ Skrypt bierze `index.html` z katalogu głównego i pliki z `narzedzia/landing-zr
 2. Pierwszy ekran: „Sprawdź, co warto ubezpieczyć.” i postać Marcela. Bez przycisków. Na komputerze tekst jest trochę przesunięty w prawo.
 3. Liczby: 43, 6, 100%. Do decyzji, bo dotyczą pytań przy kafelkach, których na landingu nie ma.
 4. „Co chcesz zabezpieczyć?”: 6 kafelków jeden pod drugim (także na komputerze), bez linków „Pytania o…”.
-5. (przeniesione nad stopkę) „Najpierw zrozum, co obejmuje polisa. Dopiero potem ją podpisz.”: zdanie stoi w miejscu i od razu jest w pełni widoczne. Obok po lewej nieruchoma różdżka (logo), bez animacji.
+5. (między liczbami a kafelkami) „Najpierw zrozum, co obejmuje polisa. Dopiero potem ją podpisz.”: zdanie stoi w miejscu i od razu jest w pełni widoczne. Obok po lewej nieruchoma różdżka (logo), bez animacji.
 6. „O mnie” jest osobną stroną `o-mnie.html` (EN `about.html`), link w stopce jako pierwszy.
 7. „Porozmawiajmy o Twojej ochronie.” z trzema krokami, a pod spodem na środku formularz „Umów wizytę”.
 8. Stopka: ikony social media, duży napis magikprzezz.pl i jedna linia z napisami „O mnie”, „FAQ”, „Polityka prywatności” i „Wróć na górę”. Stopka jest nieruchoma.
