@@ -163,7 +163,7 @@ def zbuduj_polityke():
     s = podmien(s, '<link rel="stylesheet" href="assets/css/odswiezenie.css">', '<link rel="stylesheet" href="assets/css/odswiezenie.css">\n  <link rel="stylesheet" href="assets/css/landing.css">', p)
     # Bez przycisków: „Wróć na stronę główną” i „Wróć na górę” jako podkreślone napisy na dole (Marcel 2026-12-29).
     s = re.sub(r'\s*<a class="btn primary back-btn" href="index.html">[^<]*</a>', '', s, count=1)
-    s, n = re.subn(r'<div class="legal-nav">.*?</div>', '<p class="lp-polityka lp-dol"><a href="index.html">Wróć na stronę główną</a><a href="#">Wróć na górę</a></p>', s, count=1, flags=re.S)
+    s, n = re.subn(r'<div class="legal-nav">.*?</div>', '<p class="lp-polityka lp-dol"><a href="index.html">Wróć na stronę główną</a></p>', s, count=1, flags=re.S)
     if not n:
         sys.exit('polityka-prywatnosci.html: nie znalazłem przycisków na dole')
     s = re.sub(r'<meta name="description"[^>]*>', '<meta name="description" content="Jak strona magikprzezz.pl traktuje Twoje dane: formularz „Umów wizytę” tylko za Twoją zgodą, bez śledzenia i plików cookie.">', s, count=1)
@@ -230,7 +230,7 @@ def zbuduj_pytania():
         tresc.append(f'    <h2>{pyt}</h2>')
         tresc += [f'    <p>{t}</p>' for t in akapity]
     tresc.append('    <p><a href="index.html#umow-wizyte">Umów wizytę</a> albo przeczytaj <a href="polityka-prywatnosci.html">politykę prywatności</a>.</p>')
-    tresc.append('    <p class="lp-polityka lp-dol"><a href="index.html">Wróć na stronę główną</a><a href="#">Wróć na górę</a></p>')
+    tresc.append('    <p class="lp-polityka lp-dol"><a href="index.html">Wróć na stronę główną</a></p>')
     tresc.append('  </main>')
     s = s[:a] + '\n'.join(tresc) + s[b:]
     s = re.sub(r'<title>.*?</title>', '<title>FAQ | magikprzezz.pl</title>', s, count=1)
@@ -257,7 +257,7 @@ def zbuduj_o_mnie():
     tresc.append('    <h2>Jak pracuję</h2>')
     tresc += [f'    <p><strong>{z}</strong> {t}</p>' for z, t in O_MNIE_ZASADY]
     tresc.append('    <p><a href="index.html#umow-wizyte">Umów wizytę</a> albo zajrzyj do <a href="pytania.html">FAQ</a>.</p>')
-    tresc.append('    <p class="lp-polityka lp-dol"><a href="index.html">Wróć na stronę główną</a><a href="#">Wróć na górę</a></p>')
+    tresc.append('    <p class="lp-polityka lp-dol"><a href="index.html">Wróć na stronę główną</a></p>')
     tresc.append('  </main>')
     s = s[:a] + '\n'.join(tresc) + s[b:]
     s = re.sub(r'<title>.*?</title>', '<title>O mnie | magikprzezz.pl</title>', s, count=1)
