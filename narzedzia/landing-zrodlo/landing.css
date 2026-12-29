@@ -40,3 +40,9 @@ body:has(.hero-band) main{z-index:auto}
 .lp-wizyta .lead-status{text-align:center}
 /* Więcej miejsca między „O mnie” a „Umów wizytę” (Marcel 2026-12-29). */
 .lp-wizyta{margin-top:clamp(4rem,10vw,9rem)}
+/* Jasny tryb: jasne pole zgody z czarnym ptaszkiem; przycisk Umów wizytę trochę niżej (Marcel 2026-12-29). */
+:root[data-theme=light] .lead-zgoda input{appearance:none;-webkit-appearance:none;background:#fff;border:1.5px solid #b9b9c0;border-radius:.3rem;display:grid;place-items:center;cursor:pointer}
+:root[data-theme=light] .lead-zgoda input:checked{border-color:#111}
+:root[data-theme=light] .lead-zgoda input:checked::after{content:"";width:.35rem;height:.65rem;border:solid #111;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+:root[data-theme=light] .lead-zgoda input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lp-wizyta .lead-wyslij{margin-top:1.6rem}
