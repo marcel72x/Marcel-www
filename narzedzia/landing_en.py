@@ -110,6 +110,7 @@ EN = {
    'The server that runs the website may automatically log technical details of the connection (e.g. IP address and time of visit) to keep the service secure and working. I use them only as aggregated visit statistics (e.g. the number of visits per week), without profiling and without cookies.',
  '<strong>Twoje prawa:</strong> możesz w każdej chwili wycofać zgodę (bez wpływu na to, co działo się wcześniej), poprosić o dostęp do danych, ich poprawienie, usunięcie lub ograniczenie przetwarzania, przeniesienie danych oraz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.':
    '<strong>Your rights:</strong> you can withdraw your consent at any time (this does not affect anything done before), ask for access to your data, its correction, deletion or restriction of processing, data portability, and lodge a complaint with the Polish data protection authority (UODO).',
+ 'aria-label="W liczbach"': 'aria-label="In numbers"',
  # zakres kafelków
  'Pieniądze dla bliskich, gdy Ciebie zabraknie, na spłatę kredytu i codzienne wydatki.': 'Money for your loved ones if you are gone, to pay off loans and cover everyday costs.',
  'Poważne zachorowanie, pobyt w szpitalu i operacje.': 'Serious illness, hospital stays and surgery.',
