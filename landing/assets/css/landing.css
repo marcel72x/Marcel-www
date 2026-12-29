@@ -70,3 +70,11 @@ body:has(.hero-band) main{z-index:auto}
 /* Więcej miejsca: liczby → „Co chcesz zabezpieczyć?” → kafelki (Marcel 2026-12-29). */
 .v28-areas{margin-top:clamp(3.5rem,9vw,8rem)}
 .v28-areas .section-title{margin-bottom:clamp(2rem,5vw,4rem)}
+/* Górny pasek: Jasny/Ciemny i PL | EN tą samą czcionką, w jednej linii; białe na ciemnym, czarne na jasnym (Marcel 2026-12-29). */
+.top-tools{align-items:center;line-height:1}
+:root .top .theme-toggle,:root[data-theme=light] .top .theme-toggle,:root .top .theme-toggle:hover,:root[data-theme=light] .top .theme-toggle:hover,.lp-jezyk,.lp-jezyk a{font-family:inherit!important;font-size:1rem!important;font-weight:400!important;line-height:1.4!important;letter-spacing:0!important;color:#fff!important;vertical-align:baseline}
+:root .top .theme-toggle span{font:inherit!important;color:inherit!important;letter-spacing:0!important}
+:root[data-theme=light] .top .theme-toggle,:root[data-theme=light] .top .theme-toggle:hover,:root[data-theme=light] .lp-jezyk,:root[data-theme=light] .lp-jezyk a{color:#000!important}
+.lp-jezyk a[aria-current]{font-weight:600!important}
+.lp-jezyk span{color:inherit;opacity:.5}
+.lp-polityka a{font-family:inherit!important;color:#fff!important}:root[data-theme=light] .lp-polityka a{color:#000!important}
