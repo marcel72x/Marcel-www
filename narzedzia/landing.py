@@ -43,38 +43,21 @@ def kopiuj():
 FORMULARZ = '''    <section class="wrap contact lp-wizyta" id="umow-wizyte" aria-labelledby="contact-title">
       <div class="contact-card reveal kontakt-z-formularzem lp-wizyta-karta">
         <div class="lp-wizyta-opis">
-          <p class="label">Umów wizytę</p>
           <h2 id="contact-title">Porozmawiajmy o Twojej <span class="chrome">ochronie.</span></h2>
-          <p>Zostaw imię i numer telefonu. Oddzwonię i ustalimy termin, który Ci pasuje. Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
+          <p>Wypełnij formularz. Oddzwonię i ustalimy termin, który Ci pasuje. Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
           <ol class="lp-wizyta-kroki"><li>Wysyłasz formularz.</li><li>Oddzwaniam i ustalamy termin.</li><li>Rozmawiamy o tym, co chcesz chronić.</li></ol>
-          <p class="lp-wizyta-lub">Wolisz od razu?</p>
-          <div class="contact-actions">
-            <a class="btn secondary contact-link" data-dane="telefon" href="#umow-wizyte" hidden><span class="contact-kind">Zadzwoń</span><span data-wartosc></span></a>
-            <a class="btn secondary contact-link" data-dane="email" href="#umow-wizyte" hidden><span class="contact-kind">Napisz</span><span data-wartosc></span></a>
-          </div>
         </div>
+        <!-- Uproszczony formularz (Marcel 2026-12-29): imię, e-mail, telefon i zgoda RODO, bez numeru i maila Marcela obok. -->
         <form class="lead-form" id="lead-form" novalidate aria-labelledby="formularz" action="kontakt.php" method="post" data-tryb="adres" data-adres="kontakt.php" data-dziekuje="dziekuje.html" data-ok="Dziękuję! Oddzwonię, żeby ustalić termin.">
           <h3 id="formularz">Umów wizytę</h3>
-          <p class="lead-uwaga">Pola z gwiazdką są wymagane.</p>
-          <label for="lead-imie">Imię *</label>
+          <label for="lead-imie">Imię</label>
           <input class="lead-pole" id="lead-imie" name="imie" type="text" autocomplete="given-name" required maxlength="60">
-          <label for="lead-telefon">Numer telefonu *</label>
-          <input class="lead-pole" id="lead-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="np. 600 100 200">
-          <label for="lead-email">E-mail (opcjonalnie)</label>
-          <input class="lead-pole" id="lead-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="np. jan@poczta.pl">
-          <label for="lead-temat">Czego dotyczy rozmowa?</label>
-          <select class="lead-pole" id="lead-temat" name="temat">
-            <option value="">Wybierz (opcjonalnie)</option><option>Życie i zdrowie</option><option>Dom i mieszkanie</option><option>Samochód</option><option>Podróże</option><option>Firma</option><option>OC zawodowe</option><option>Coś innego</option>
-          </select>
-          <label for="lead-pora">Kiedy najlepiej zadzwonić?</label>
-          <select class="lead-pole" id="lead-pora" name="pora">
-            <option value="">Obojętnie</option><option>Rano</option><option>W ciągu dnia</option><option>Po 17:00</option>
-          </select>
-          <label for="lead-wiadomosc">Wiadomość (opcjonalnie)</label>
-          <textarea class="lead-pole" id="lead-wiadomosc" name="wiadomosc" rows="3" maxlength="1000" placeholder="Nie wpisuj tu informacji o zdrowiu."></textarea>
+          <label for="lead-email">E-mail</label>
+          <input class="lead-pole" id="lead-email" name="email" type="email" autocomplete="email" required maxlength="120">
+          <label for="lead-telefon">Numer telefonu</label>
+          <input class="lead-pole" id="lead-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20">
           <div class="lead-miodek" aria-hidden="true"><label for="lead-www">Strona www</label><input id="lead-www" name="www" type="text" tabindex="-1" autocomplete="off"></div>
-          <label class="lead-zgoda"><input type="checkbox" name="zgoda" id="lead-zgoda" required> Zgadzam się na przetwarzanie moich danych podanych w formularzu w celu kontaktu i umówienia wizyty w sprawie ubezpieczeń. Zgodę mogę wycofać w każdej chwili. *</label>
-          <p class="lead-rodo">Administratorem danych jest Marcel Mazik. Szczegóły i Twoje prawa: <a href="polityka-prywatnosci.html#wizyta">polityka prywatności</a>.</p>
+          <label class="lead-zgoda"><input type="checkbox" name="zgoda" id="lead-zgoda" required> <span>Zgadzam się na przetwarzanie moich <a href="polityka-prywatnosci.html#wizyta">danych osobowych</a>.</span></label>
           <button class="btn primary lead-wyslij" type="submit">Umów wizytę</button>
           <p class="lead-status" id="lead-status" role="status" aria-live="polite"></p>
         </form>
@@ -93,7 +76,7 @@ def zbuduj_index():
         ('  <script defer src="assets/js/efekty.js"></script>\n',
          '  <script defer src="assets/js/efekty.js"></script>\n  <script defer src="assets/js/formularz.js"></script>\n  <link rel="stylesheet" href="assets/css/landing.css">\n'),
         ('<a href="#mapa-potrzeb">Mapa potrzeb</a><a href="#ochrona">Obszary ochrony</a><a href="#o-mnie">O mnie</a><a href="#faq">Pytania</a><a href="#kontakt">Kontakt</a><a href="polityka-prywatnosci.html">Polityka prywatności</a></nav>\n      <div class="top-tools">',
-         '<a href="#ochrona">Obszary ochrony</a><a href="#jak-to-dziala">Jak to działa</a><a href="#o-mnie">O mnie</a><a href="#faq">Pytania</a><a href="#umow-wizyte">Umów wizytę</a></nav>\n      <div class="top-tools">'),
+         '<a href="#ochrona">Obszary ochrony</a><a href="#o-mnie">O mnie</a><a href="#umow-wizyte">Umów wizytę</a></nav>\n      <div class="top-tools">'),
         ('<p class="intro">Wybierz swoje obszary, odpowiedz na pytania i pobierz listę tematów, które warto omówić przed wyborem polisy.</p>',
          '<p class="intro">Pomagam dobrać ubezpieczenie do tego, co naprawdę chcesz chronić. Sprawdź swoje obszary i umów bezpłatną rozmowę.</p>'),
         # Pierwszy ekran bez przycisków (Marcel 2026-12-28).
@@ -135,15 +118,16 @@ def zbuduj_index():
     if not n:
         sys.exit('index.html: nie znalazłem rozwijanego menu')
     # Polityka prywatności jako zwykły podkreślony link na dole, nad wierszem z rokiem.
-    s = podmien(s, '    <small>© <span data-rok>', '    <p class="lp-polityka"><a href="polityka-prywatnosci.html">Polityka prywatności</a></p>\n    <small>© <span data-rok>', p)
+    s = podmien(s, '    <small>© <span data-rok>', '    <p class="lp-polityka"><a href="pytania.html">Częste pytania</a><a href="polityka-prywatnosci.html">Polityka prywatności</a></p>\n    <small>© <span data-rok>', p)
     s = re.sub(r'<link rel="alternate" hreflang[^>]*>\s*', '', s)
-    # Pytania i odpowiedzi pod landing.
-    s = re.sub(r'(<div class="v28-questions reveal">).*?(</div>\s*</section>)', r'''\1
-        <details><summary>Czy rozmowa coś kosztuje?</summary><p>Nie. Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p></details>
-        <details><summary>Co warto przygotować?</summary><p>Obecną polisę, jeśli ją masz. Pomoże też PDF z pytań przy wybranym obszarze, ale nie jest konieczny.</p></details>
-        <details><summary>Czy pomagasz także firmom?</summary><p>Tak. Zajmuję się ubezpieczeniem firmy, jej majątku, pojazdów i odpowiedzialności, a także OC zawodowym.</p></details>
-        <details><summary>Co się dzieje z danymi z formularza?</summary><p>Służą tylko do tego, żebym mógł oddzwonić i umówić rozmowę. Szczegóły są w polityce prywatności.</p></details>
-      \2''', s, count=1, flags=re.S)
+    # Bez sekcji „Jak to działa” (Marcel 2026-12-29).
+    s, n = re.subn(r'\s*<section id="jak-to-dziala".*?</section>', '', s, count=1, flags=re.S)
+    if not n:
+        sys.exit('index.html: nie znalazłem sekcji Jak to działa')
+    # Częste pytania na osobnej stronie pytania.html, link na dole (Marcel 2026-12-29).
+    s, n = re.subn(r'\s*<section class="wrap v28-faq" id="faq".*?</section>', '', s, count=1, flags=re.S)
+    if not n:
+        sys.exit('index.html: nie znalazłem sekcji FAQ')
     # Sekcja kontaktu na końcu staje się „Umów wizytę” z formularzem.
     s, n = re.subn(r'    <section class="wrap contact" id="kontakt".*?</section>', FORMULARZ, s, count=1, flags=re.S)
     if not n:
@@ -192,9 +176,48 @@ def popraw_analizy():
                       '<a class="needs-muted" href="../../index.html#umow-wizyte">Umów wizytę</a>\n<a class="needs-muted" href="../../index.html">Wróć na stronę główną</a>')
         plik.write_text(s, encoding='utf-8')
 
+PYTANIA = [
+    ('Czy rozmowa coś kosztuje?', [
+        'Nie. Pierwsza rozmowa jest bezpłatna i do niczego Cię nie zobowiązuje. Jej celem jest to, żebym dobrze zrozumiał Twoją sytuację, a Ty żebyś wiedział, jakie masz możliwości.',
+        'Jeśli po rozmowie uznasz, że na razie nie potrzebujesz nowej polisy, to też jest dobry wynik. Nikt nie będzie Cię namawiał ani dzwonił w kółko.']),
+    ('Jak wygląda pierwsza rozmowa?', [
+        'Po wysłaniu formularza oddzwaniam i ustalamy termin, który Ci pasuje. Możemy porozmawiać przez telefon, online albo spotkać się osobiście.',
+        'Pytam o to, co chcesz chronić: rodzinę, dom, samochód, firmę albo swoją pracę. Na tej podstawie mówię, jakie ubezpieczenia mają sens, a które możesz sobie odpuścić.']),
+    ('Co warto przygotować?', [
+        'Jeśli masz już jakąś polisę, weź ją ze sobą albo miej pod ręką. Razem sprawdzimy, co naprawdę obejmuje, jakie ma limity i wyłączenia, i czy coś się w niej nie dubluje.',
+        'Jeśli nie masz żadnej polisy, nic nie musisz przygotowywać. Wystarczy, że wiesz, na czym Ci zależy.']),
+    ('Czy muszę od razu coś podpisać?', [
+        'Nie. Najpierw omawiamy zakres, sumy ubezpieczenia, limity i wyłączenia. Dostajesz propozycję i masz czas, żeby ją spokojnie przeczytać.',
+        'Decyzję podejmujesz Ty, wtedy gdy wszystko jest dla Ciebie jasne. Najpierw zrozum, co obejmuje polisa, dopiero potem ją podpisz.']),
+    ('Czy pomagasz także firmom?', [
+        'Tak. Zajmuję się ubezpieczeniem firmy, jej majątku, pojazdów i odpowiedzialności cywilnej, a także ochroną zarządu i OC zawodowym.',
+        'Jeśli prowadzisz działalność, możemy przejrzeć Twoje ryzyka razem: od szkód w biurze czy magazynie po błędy w pracy, za które klient może żądać odszkodowania.']),
+    ('Co się dzieje z danymi z formularza?', [
+        'Imię, e-mail i numer telefonu z formularza służą tylko do tego, żebym mógł się z Tobą skontaktować i umówić rozmowę. Nie sprzedaję ich ani nie przekazuję nikomu do celów reklamowych.',
+        'Zgodę możesz wycofać w każdej chwili. Szczegóły, w tym Twoje prawa, znajdziesz w polityce prywatności.']),
+]
+
+def zbuduj_pytania():
+    s = (OUT / 'polityka-prywatnosci.html').read_text(encoding='utf-8')
+    a, b = s.index('  <main id="tresc"'), s.index('  </main>') + len('  </main>')
+    tresc = ['  <main id="tresc" tabindex="-1" class="wrap legal-page lp-pytania">',
+             '    <a class="btn primary back-btn" href="index.html">← Wróć na stronę główną</a>',
+             '    <h1>Częste pytania</h1>']
+    for pyt, akapity in PYTANIA:
+        tresc.append(f'    <h2>{pyt}</h2>')
+        tresc += [f'    <p>{t}</p>' for t in akapity]
+    tresc.append('    <p><a href="index.html#umow-wizyte">Umów wizytę</a> albo przeczytaj <a href="polityka-prywatnosci.html">politykę prywatności</a>.</p>')
+    tresc.append('  </main>')
+    s = s[:a] + '\n'.join(tresc) + s[b:]
+    s = re.sub(r'<title>.*?</title>', '<title>Częste pytania | magikprzezz.pl</title>', s, count=1)
+    s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Odpowiedzi na częste pytania przed rozmową o ubezpieczeniu: koszt, przebieg rozmowy, co przygotować i co dzieje się z danymi.">', s, count=1)
+    s = s.replace('<meta name="robots" content="noindex, nofollow">', '<meta name="robots" content="index, follow">')
+    (OUT / 'pytania.html').write_text(s, encoding='utf-8')
+
 if __name__ == '__main__':
     kopiuj()
     zbuduj_index()
     zbuduj_polityke()
+    zbuduj_pytania()
     popraw_analizy()
     print('Gotowe: landing/')

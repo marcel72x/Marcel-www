@@ -29,7 +29,7 @@
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="#start"><img src="assets/img/logo-znak.webp" width="48" height="48" alt=""><span>magikprzezz.pl</span></a>
-      <nav class="wide-nav" aria-label="Nawigacja główna"><a href="#ochrona">Obszary ochrony</a><a href="#jak-to-dziala">Jak to działa</a><a href="#o-mnie">O mnie</a><a href="#faq">Pytania</a><a href="#umow-wizyte">Umów wizytę</a></nav>
+      <nav class="wide-nav" aria-label="Nawigacja główna"><a href="#ochrona">Obszary ochrony</a><a href="#o-mnie">O mnie</a><a href="#umow-wizyte">Umów wizytę</a></nav>
       <div class="top-tools">
         
         <button type="button" class="theme-toggle" data-theme-toggle aria-label="Włącz tryb jasny" hidden>
@@ -96,20 +96,6 @@
       </div>
     </section>
 
-    <section id="jak-to-dziala" class="wrap" aria-labelledby="map-title">
-      <div class="map-card v28-guide reveal">
-        <div><p class="label">Jak to działa</p><h2 id="map-title">Od pierwszego pytania <span class="chrome">do dobrej polisy.</span></h2>
-          <div class="actions"><a class="btn primary" href="#umow-wizyte">Umów wizytę</a></div>
-        </div>
-        <ol class="guide-list">
-          <li><div><strong>Wybierz obszar</strong><p>Życie, dom, samochód, podróże, firma albo OC zawodowe.</p></div></li>
-          <li><div><strong>Odpowiedz na kilka pytań</strong><p>Jeśli chcesz, zapisz odpowiedzi w PDF. Zostają tylko u Ciebie.</p></div></li>
-          <li><div><strong>Umów wizytę</strong><p>Zostaw imię i telefon na dole strony, a oddzwonię.</p></div></li>
-          <li><div><strong>Dostajesz propozycję</strong><p>Omawiamy zakres, limity i wyłączenia, zanim cokolwiek podpiszesz.</p></div></li>
-        </ol>
-      </div>
-    </section>
-
     <section id="o-mnie" class="wrap about" aria-labelledby="about-title">
       <div class="about-photo reveal">
         <!-- Zdjęcie: wrzuć plik do assets/img/ (np. marcel.webp) i zamień ten <div> na:
@@ -128,51 +114,24 @@
       </div>
     </section>
 
-    <section class="wrap v28-faq" id="faq" aria-labelledby="faq-title">
-      <div class="section-title reveal"><p class="label">Przed startem</p><h2 id="faq-title">Częste <span class="chrome">pytania.</span></h2></div>
-      <div class="v28-questions reveal">
-        <details><summary>Czy rozmowa coś kosztuje?</summary><p>Nie. Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p></details>
-        <details><summary>Co warto przygotować?</summary><p>Obecną polisę, jeśli ją masz. Pomoże też PDF z pytań przy wybranym obszarze, ale nie jest konieczny.</p></details>
-        <details><summary>Czy pomagasz także firmom?</summary><p>Tak. Zajmuję się ubezpieczeniem firmy, jej majątku, pojazdów i odpowiedzialności, a także OC zawodowym.</p></details>
-        <details><summary>Co się dzieje z danymi z formularza?</summary><p>Służą tylko do tego, żebym mógł oddzwonić i umówić rozmowę. Szczegóły są w polityce prywatności.</p></details>
-      </div>
-    </section>
-
     <section class="wrap contact lp-wizyta" id="umow-wizyte" aria-labelledby="contact-title">
       <div class="contact-card reveal kontakt-z-formularzem lp-wizyta-karta">
         <div class="lp-wizyta-opis">
-          <p class="label">Umów wizytę</p>
           <h2 id="contact-title">Porozmawiajmy o Twojej <span class="chrome">ochronie.</span></h2>
-          <p>Zostaw imię i numer telefonu. Oddzwonię i ustalimy termin, który Ci pasuje. Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
+          <p>Wypełnij formularz. Oddzwonię i ustalimy termin, który Ci pasuje. Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
           <ol class="lp-wizyta-kroki"><li>Wysyłasz formularz.</li><li>Oddzwaniam i ustalamy termin.</li><li>Rozmawiamy o tym, co chcesz chronić.</li></ol>
-          <p class="lp-wizyta-lub">Wolisz od razu?</p>
-          <div class="contact-actions">
-            <a class="btn secondary contact-link" data-dane="telefon" href="#umow-wizyte" hidden><span class="contact-kind">Zadzwoń</span><span data-wartosc></span></a>
-            <a class="btn secondary contact-link" data-dane="email" href="#umow-wizyte" hidden><span class="contact-kind">Napisz</span><span data-wartosc></span></a>
-          </div>
         </div>
+        <!-- Uproszczony formularz (Marcel 2026-12-29): imię, e-mail, telefon i zgoda RODO, bez numeru i maila Marcela obok. -->
         <form class="lead-form" id="lead-form" novalidate aria-labelledby="formularz" action="kontakt.php" method="post" data-tryb="adres" data-adres="kontakt.php" data-dziekuje="dziekuje.html" data-ok="Dziękuję! Oddzwonię, żeby ustalić termin.">
           <h3 id="formularz">Umów wizytę</h3>
-          <p class="lead-uwaga">Pola z gwiazdką są wymagane.</p>
-          <label for="lead-imie">Imię *</label>
+          <label for="lead-imie">Imię</label>
           <input class="lead-pole" id="lead-imie" name="imie" type="text" autocomplete="given-name" required maxlength="60">
-          <label for="lead-telefon">Numer telefonu *</label>
-          <input class="lead-pole" id="lead-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="np. 600 100 200">
-          <label for="lead-email">E-mail (opcjonalnie)</label>
-          <input class="lead-pole" id="lead-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="np. jan@poczta.pl">
-          <label for="lead-temat">Czego dotyczy rozmowa?</label>
-          <select class="lead-pole" id="lead-temat" name="temat">
-            <option value="">Wybierz (opcjonalnie)</option><option>Życie i zdrowie</option><option>Dom i mieszkanie</option><option>Samochód</option><option>Podróże</option><option>Firma</option><option>OC zawodowe</option><option>Coś innego</option>
-          </select>
-          <label for="lead-pora">Kiedy najlepiej zadzwonić?</label>
-          <select class="lead-pole" id="lead-pora" name="pora">
-            <option value="">Obojętnie</option><option>Rano</option><option>W ciągu dnia</option><option>Po 17:00</option>
-          </select>
-          <label for="lead-wiadomosc">Wiadomość (opcjonalnie)</label>
-          <textarea class="lead-pole" id="lead-wiadomosc" name="wiadomosc" rows="3" maxlength="1000" placeholder="Nie wpisuj tu informacji o zdrowiu."></textarea>
+          <label for="lead-email">E-mail</label>
+          <input class="lead-pole" id="lead-email" name="email" type="email" autocomplete="email" required maxlength="120">
+          <label for="lead-telefon">Numer telefonu</label>
+          <input class="lead-pole" id="lead-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20">
           <div class="lead-miodek" aria-hidden="true"><label for="lead-www">Strona www</label><input id="lead-www" name="www" type="text" tabindex="-1" autocomplete="off"></div>
-          <label class="lead-zgoda"><input type="checkbox" name="zgoda" id="lead-zgoda" required> Zgadzam się na przetwarzanie moich danych podanych w formularzu w celu kontaktu i umówienia wizyty w sprawie ubezpieczeń. Zgodę mogę wycofać w każdej chwili. *</label>
-          <p class="lead-rodo">Administratorem danych jest Marcel Mazik. Szczegóły i Twoje prawa: <a href="polityka-prywatnosci.html#wizyta">polityka prywatności</a>.</p>
+          <label class="lead-zgoda"><input type="checkbox" name="zgoda" id="lead-zgoda" required> <span>Zgadzam się na przetwarzanie moich <a href="polityka-prywatnosci.html#wizyta">danych osobowych</a>.</span></label>
           <button class="btn primary lead-wyslij" type="submit">Umów wizytę</button>
           <p class="lead-status" id="lead-status" role="status" aria-live="polite"></p>
         </form>
@@ -198,7 +157,7 @@
     </nav>
     <p class="to-top-row obok-social"><a class="btn secondary to-top" href="#gora">↑ Wróć na górę</a></p>
     <p class="wordmark" aria-hidden="true">magikprzezz.pl</p>
-    <p class="lp-polityka"><a href="polityka-prywatnosci.html">Polityka prywatności</a></p>
+    <p class="lp-polityka"><a href="pytania.html">Częste pytania</a><a href="polityka-prywatnosci.html">Polityka prywatności</a></p>
     <small>© <span data-rok>2026</span> magikprzezz.pl. Treści na stronie mają charakter informacyjny i nie są ofertą w rozumieniu kodeksu cywilnego.</small>
   </div></footer>
 </body>

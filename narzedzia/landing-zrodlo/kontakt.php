@@ -45,7 +45,7 @@ $zgoda     = $pole('zgoda', 5);
 
 if ($imie === '') odpowiedz(422, false, 'Brak imienia.');
 if (strlen(preg_replace('/\D/', '', $telefon)) < 9) odpowiedz(422, false, 'Zły numer telefonu.');
-if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) odpowiedz(422, false, 'Zły adres e-mail.');
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) odpowiedz(422, false, 'Zły adres e-mail.');
 if (!in_array($zgoda, ['tak', 'on', '1'], true)) odpowiedz(422, false, 'Brak zgody.');
 
 // Prosty limit zgłoszeń z jednego adresu IP.

@@ -23,3 +23,4 @@ html,body{overflow-x:clip}
 body:has(.hero-band) .footer,.footer{position:relative!important;bottom:auto}
 body:has(.hero-band) main{z-index:auto}
 .fx .wordmark .l,.wordmark .l{transform:none!important;transition:none!important}
+.lp-polityka{display:flex;flex-wrap:wrap;gap:.6rem 2rem}
