@@ -113,7 +113,7 @@ ZAKRES = {  # 43 tematy razem, na podstawie pytań z APK Marcela: 9 + 10 + 8 + 7
 
 def dopisz_zakres(s, p):
     # Zamiast „100% odpowiedzi zostaje tylko dla Ciebie” (na landingu nie ma ankiety, Marcel 2026-12-29).
-    s, n = re.subn(r'<div class="stat reveal"><strong><span data-licz="100">100</span>%</strong><p>[^<]*</p></div>', '<div class="stat reveal"><strong>0 zł</strong><p>kosztuje pierwsza rozmowa. Bez zobowiązań.</p></div>', s, count=1)
+    s, n = re.subn(r'<div class="stat reveal"><strong><span data-licz="100">100</span>%</strong><p>[^<]*</p></div>', '<div class="stat reveal"><strong data-licz="1">1</strong><p>osoba do wszystkich Twoich ubezpieczeń.</p></div>', s, count=1)
     if not n:
         sys.exit(f'{p}: nie znalazłem liczby 100%')
     razem = sum(len(v) for v in ZAKRES.values())

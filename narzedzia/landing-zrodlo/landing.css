@@ -88,3 +88,21 @@ body:has(.hero-band) main{z-index:auto}
 .v28-areas .section-title{margin-bottom:clamp(3.5rem,10vw,8rem)!important}
 /* Więcej miejsca między kafelkami (Marcel 2026-12-29). */
 .v28-areas .card-grid{gap:clamp(2rem,5vw,3.5rem)!important}
+/* Kafelki jako szerokie prostokąty jak „Porozmawiajmy o Twojej ochronie”: obrazek z lewej, tekst z prawej (Marcel 2026-12-29). */
+.v28-areas .card-grid{max-width:none!important}
+.v28-areas .section-title{max-width:none}
+@media(min-width:861px){
+  .v28-areas .card{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(2rem,4vw,3.5rem);align-items:start;padding:clamp(1.8rem,3vw,2.6rem)!important}
+  .v28-areas .card>.illustration{grid-column:1;grid-row:1/span 3;align-self:center;margin:0!important}
+  .v28-areas .card>h3,.v28-areas .card>p,.v28-areas .card>.lp-zakres{grid-column:2}
+  .v28-areas .card>h3{margin-top:0}
+}
+/* Odstęp między kafelkami a formularzem mniejszy. */
+.lp-wizyta{margin-top:clamp(2rem,5vw,3.5rem)!important}
+/* Sekcja „Umów wizytę” podświetla się po najechaniu, jak kafelki. */
+.lp-wizyta-karta{transition:box-shadow .3s ease,border-color .3s ease}
+:root .lp-wizyta-karta:hover,:root[data-theme=light] .lp-wizyta-karta:hover{box-shadow:var(--frame-shadow),0 0 60px -12px color-mix(in srgb,var(--glow) 55%,transparent)}
+.v28-areas{padding-bottom:0!important;margin-bottom:0!important}
+/* Postać na pierwszym ekranie lekko się podświetla po najechaniu (Marcel 2026-12-29). */
+.hero-awatar{transition:filter .35s ease,transform .35s ease}
+.hero-scene:hover .hero-awatar{filter:brightness(1.06) drop-shadow(0 0 28px color-mix(in srgb,var(--glow) 60%,transparent));transform:translateY(-4px)}

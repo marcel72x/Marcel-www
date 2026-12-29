@@ -111,7 +111,7 @@ EN = {
  '<strong>Twoje prawa:</strong> możesz w każdej chwili wycofać zgodę (bez wpływu na to, co działo się wcześniej), poprosić o dostęp do danych, ich poprawienie, usunięcie lub ograniczenie przetwarzania, przeniesienie danych oraz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.':
    '<strong>Your rights:</strong> you can withdraw your consent at any time (this does not affect anything done before), ask for access to your data, its correction, deletion or restriction of processing, data portability, and lodge a complaint with the Polish data protection authority (UODO).',
  'aria-label="W liczbach"': 'aria-label="In numbers"',
- '<strong>0 zł</strong><p>kosztuje pierwsza rozmowa. Bez zobowiązań.</p>': '<strong>0 PLN</strong><p>is what the first conversation costs. No obligation.</p>',
+ '<p>osoba do wszystkich Twoich ubezpieczeń.</p>': '<p>person for all your insurance.</p>',
  # zakres kafelków
  'Zabezpieczenie kredytu hipotecznego.': 'Protecting your mortgage.',
  'Pieniądze dla dzieci i rodziny, gdy Ciebie zabraknie.': 'Money for your children and family if you are gone.',
