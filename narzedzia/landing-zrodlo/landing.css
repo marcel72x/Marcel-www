@@ -105,23 +105,15 @@ body:has(.hero-band) main{z-index:auto}
 .lp-wizyta{margin-top:clamp(2rem,5vw,3.5rem)!important}
 /* Sekcja „Umów wizytę” podświetla się po najechaniu, jak kafelki. */
 .lp-wizyta-karta{transition:box-shadow .3s ease,border-color .3s ease}
-:root .lp-wizyta-karta:hover,:root[data-theme=light] .lp-wizyta-karta:hover{box-shadow:var(--frame-shadow),0 0 60px -12px color-mix(in srgb,var(--glow) 55%,transparent)}
 .v28-areas{padding-bottom:0!important;margin-bottom:0!important}
-/* Formularz jako szeroki prostokąt: na komputerze trzy pola w jednym rzędzie, duży przycisk na całą szerokość (Marcel 2026-12-29). */
-@media(min-width:861px){
-  .lp-wizyta .lead-form{max-width:none!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.4rem;row-gap:.5rem;align-items:end;padding:clamp(2rem,3.5vw,3rem)!important}
-  .lp-wizyta .lead-form>*{grid-column:1/-1}
-  .lp-wizyta .lead-form>label[for=lead-imie]{grid-column:1;grid-row:1}
-  .lp-wizyta .lead-form>label[for=lead-email]{grid-column:2;grid-row:1}
-  .lp-wizyta .lead-form>label[for=lead-telefon]{grid-column:3;grid-row:1}
-  .lp-wizyta .lead-form>#lead-imie{grid-column:1;grid-row:2}
-  .lp-wizyta .lead-form>#lead-email{grid-column:2;grid-row:2}
-  .lp-wizyta .lead-form>#lead-telefon{grid-column:3;grid-row:2}
-  .lp-wizyta .lead-form>.lead-zgoda{justify-self:center;margin-top:1rem}
-}
+/* Formularz jako szeroki prostokąt, pola jedno pod drugim (Marcel 2026-12-29). */
+@media(min-width:861px){.lp-wizyta .lead-form{max-width:none!important;padding:clamp(2rem,3.5vw,3rem)!important}.lp-wizyta .lead-form>.lead-zgoda{justify-content:center}}
+
 .lp-wizyta .lead-form .lead-wyslij{min-height:4.6rem!important;font-size:clamp(1.35rem,2.4vw,1.7rem)!important;font-weight:800!important;letter-spacing:.01em;border-radius:999px}
 /* Fiszka "Umów wizytę" i jej przycisk podświetlają się po najechaniu, jak duży kafelek. */
 .lp-wizyta .lead-form{transition:box-shadow .3s ease,border-color .3s ease}
-:root .lp-wizyta .lead-form:hover,:root[data-theme=light] .lp-wizyta .lead-form:hover{box-shadow:var(--frame-shadow),0 0 60px -12px color-mix(in srgb,var(--glow) 55%,transparent)}
 .lp-wizyta .lead-form .lead-wyslij{transition:box-shadow .25s ease,transform .25s ease,filter .25s ease}
 :root .lp-wizyta .lead-form .lead-wyslij:hover,:root[data-theme=light] .lp-wizyta .lead-form .lead-wyslij:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--glow) 40%,transparent),0 0 40px -4px color-mix(in srgb,var(--glow) 75%,transparent)!important;transform:translateY(-2px)}
+/* Kafelki się nie podświetlają ani nie ruszają po najechaniu (Marcel 2026-12-29). Przycisk "Umów wizytę" nadal tak. */
+:root .v28-areas .card:hover,:root[data-theme=light] .v28-areas .card:hover{box-shadow:var(--frame-shadow)!important;border-color:var(--frame-line)!important}
+.v28-areas .card:hover .illustration.photo img{transform:none!important}
