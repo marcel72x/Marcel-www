@@ -107,6 +107,3 @@ body:has(.hero-band) main{z-index:auto}
 .lp-wizyta-karta{transition:box-shadow .3s ease,border-color .3s ease}
 :root .lp-wizyta-karta:hover,:root[data-theme=light] .lp-wizyta-karta:hover{box-shadow:var(--frame-shadow),0 0 60px -12px color-mix(in srgb,var(--glow) 55%,transparent)}
 .v28-areas{padding-bottom:0!important;margin-bottom:0!important}
-/* Postać na pierwszym ekranie lekko się podświetla po najechaniu (Marcel 2026-12-29). */
-.hero-awatar{transition:filter .35s ease,transform .35s ease}
-.hero-scene:hover .hero-awatar{filter:brightness(1.06) drop-shadow(0 0 28px color-mix(in srgb,var(--glow) 60%,transparent));transform:translateY(-4px)}
