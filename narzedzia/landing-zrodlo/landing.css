@@ -29,3 +29,12 @@ body:has(.hero-band) main{z-index:auto}
 /* Kafelki „Co chcesz zabezpieczyć”: jeden pod drugim także na komputerze, jak na telefonie (Marcel 2026-12-29). */
 .v28-areas .card-grid{grid-template-columns:1fr!important;max-width:44rem;margin-inline:auto}
 .v28-areas .section-title{max-width:44rem;margin-inline:auto}
+/* Umów wizytę: wszystko w jednej kolumnie na środku, opis nad formularzem (Marcel 2026-12-29). */
+.contact-card.kontakt-z-formularzem.lp-wizyta-karta{grid-template-columns:1fr;justify-items:center;text-align:center}
+.lp-wizyta-opis{max-width:36rem}
+.lp-wizyta-opis h2{margin-inline:auto}
+.lp-wizyta-kroki{list-style-position:inside;padding-left:0;justify-items:center}
+.lp-wizyta .lead-form{width:100%;max-width:32rem;text-align:left}
+.lp-wizyta .lead-form h3{text-align:center}
+.lp-wizyta .lead-wyslij{display:flex;margin-inline:auto}
+.lp-wizyta .lead-status{text-align:center}
