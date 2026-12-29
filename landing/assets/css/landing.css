@@ -68,3 +68,6 @@ body:has(.hero-band) main{z-index:auto}
 .lp-jezyk a{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
 .lp-jezyk a[aria-current]{text-decoration-thickness:2px;font-weight:600}
 .lp-jezyk span{color:var(--muted)}
+/* Więcej miejsca: liczby → „Co chcesz zabezpieczyć?” → kafelki (Marcel 2026-12-29). */
+.v28-areas{margin-top:clamp(3.5rem,9vw,8rem)}
+.v28-areas .section-title{margin-bottom:clamp(2rem,5vw,4rem)}
