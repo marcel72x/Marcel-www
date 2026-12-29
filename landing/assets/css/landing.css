@@ -26,3 +26,6 @@ body:has(.hero-band) main{z-index:auto}
 .lp-polityka{display:flex;flex-wrap:wrap;gap:.6rem 2rem}
 /* Pierwszy ekran: tekst trochę w prawo, między lewą krawędzią a postacią, nadal wyrównany do lewej (Marcel 2026-12-29). */
 @media(min-width:900px){.hero-v28 .hero-copy{padding-left:clamp(2rem,7vw,7rem)}}
+/* Kafelki „Co chcesz zabezpieczyć”: jeden pod drugim także na komputerze, jak na telefonie (Marcel 2026-12-29). */
+.v28-areas .card-grid{grid-template-columns:1fr!important;max-width:44rem;margin-inline:auto}
+.v28-areas .section-title{max-width:44rem;margin-inline:auto}
