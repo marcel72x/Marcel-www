@@ -64,6 +64,42 @@ FORMULARZ = '''    <section class="wrap contact lp-wizyta" id="umow-wizyte" aria
       </div>
     </section>'''
 
+# Co obejmuje każdy obszar: krótka lista pod opisem kafelka (Marcel 2026-12-29: strona zrobiła się pusta).
+ZAKRES = {
+    'zycie': ['Pieniądze dla bliskich, gdy Ciebie zabraknie, na spłatę kredytu i codzienne wydatki.',
+              'Poważne zachorowanie, pobyt w szpitalu i operacje.',
+              'Trwały uszczerbek po wypadku i niezdolność do pracy.',
+              'Prywatna opieka medyczna dla Ciebie i rodziny.'],
+    'dom': ['Mury, dach, okna i stałe elementy, np. po pożarze, zalaniu albo wichurze.',
+            'Wyposażenie i sprzęt, także od kradzieży z włamaniem.',
+            'OC w życiu prywatnym, gdy np. zalejesz sąsiada.',
+            'Pomoc w nagłej sytuacji: hydraulik, elektryk, ślusarz.'],
+    'mobilnosc': ['Obowiązkowe OC, czyli szkody wyrządzone innym.',
+                  'Autocasco: Twoje auto po stłuczce, kradzieży albo zniszczeniu.',
+                  'Assistance: holowanie, auto zastępcze, pomoc na drodze.',
+                  'NNW kierowcy i pasażerów oraz ochrona szyb.'],
+    'podroze': ['Koszty leczenia i transportu medycznego za granicą.',
+                'Bagaż: zgubiony, skradziony albo opóźniony.',
+                'Rezygnacja z wyjazdu i odwołany lot.',
+                'Sporty, także zimowe, i OC w podróży.'],
+    'firma': ['Majątek firmy: budynki, maszyny, towar i sprzęt.',
+              'OC działalności za szkody wyrządzone klientom i innym.',
+              'Flota pojazdów firmowych.',
+              'D&amp;O, czyli ochrona prywatnego majątku członków zarządu.'],
+    'oc-zawodowe': ['Błąd w pracy, przez który klient lub pacjent traci pieniądze.',
+                    'Koszty obrony i roszczeń, także po latach.',
+                    'Ubezpieczenia obowiązkowe dla wielu zawodów i dobrowolne rozszerzenia.',
+                    'Zakres dopasowany do tego, czym naprawdę się zajmujesz.'],
+}
+
+def dopisz_zakres(s, p):
+    for id_, punkty in ZAKRES.items():
+        lista = '\n          <ul class="lp-zakres">' + ''.join(f'<li>{t}</li>' for t in punkty) + '</ul>'
+        s, n = re.subn(rf'(<article class="card reveal" id="{id_}">.*?</p>)', lambda m: m.group(1) + lista, s, count=1, flags=re.S)
+        if not n:
+            sys.exit(f'{p}: nie znalazłem kafelka {id_}')
+    return s
+
 def zbuduj_index():
     p = 'index.html'
     s = (ROOT / p).read_text(encoding='utf-8')
@@ -141,6 +177,7 @@ def zbuduj_index():
     s, n = re.subn(r'\s*<section id="o-mnie" class="wrap about".*?</section>', '', s, count=1, flags=re.S)
     if not n:
         sys.exit('index.html: nie znalazłem sekcji O mnie')
+    s = dopisz_zakres(s, p)
     # Częste pytania na osobnej stronie pytania.html, link na dole (Marcel 2026-12-29).
     s, n = re.subn(r'\s*<section class="wrap v28-faq" id="faq".*?</section>', '', s, count=1, flags=re.S)
     if not n:
