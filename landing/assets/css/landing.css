@@ -80,3 +80,4 @@ body:has(.hero-band) main{z-index:auto}
 .lp-polityka a{font-family:inherit!important;color:#fff!important}:root[data-theme=light] .lp-polityka a{color:#000!important}
 /* Główny przycisk strony: duży, na całą szerokość formularza (Marcel 2026-12-29). */
 .lp-wizyta .lead-form .lead-wyslij{width:100%;justify-content:center;min-height:3.6rem;padding:1rem 2rem;font-size:1.25rem!important;font-weight:700}
+.lp-dol{margin-top:3rem}
