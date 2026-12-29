@@ -186,6 +186,14 @@ def zbuduj_index():
     s, n = re.subn(r'    <section class="wrap contact" id="kontakt".*?</section>', FORMULARZ, s, count=1, flags=re.S)
     if not n:
         sys.exit('index.html: nie znalazłem sekcji kontakt')
+    # Motto z różdżką przechodzi pod sekcję „Umów wizytę”, tuż nad stopkę (Marcel 2026-12-29).
+    m = re.search(r'\n    <section class="manifest".*?</section>\n', s, flags=re.S)
+    if not m:
+        sys.exit('index.html: nie znalazłem motta')
+    s = s[:m.start()] + '\n' + s[m.end():]
+    s, n = re.subn(r'(<section class="wrap contact lp-wizyta" id="umow-wizyte".*?</section>\n)', lambda x: x.group(1) + m.group(0), s, count=1, flags=re.S)
+    if not n:
+        sys.exit('index.html: nie znalazłem sekcji Umów wizytę')
     for zostalo in ['kalkulator/', 'Mapa potrzeb', 'Mapę potrzeb', 'Mapy potrzeb', 'en/index.html', 'de/index.html']:
         if zostalo in s:
             sys.exit(f'landing/index.html: zostało „{zostalo}”, popraw zmiany w narzedzia/landing.py')
