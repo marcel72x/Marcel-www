@@ -38,3 +38,5 @@ body:has(.hero-band) main{z-index:auto}
 .lp-wizyta .lead-form h3{text-align:center}
 .lp-wizyta .lead-wyslij{display:flex;margin-inline:auto}
 .lp-wizyta .lead-status{text-align:center}
+/* Więcej miejsca między „O mnie” a „Umów wizytę” (Marcel 2026-12-29). */
+.lp-wizyta{margin-top:clamp(4rem,10vw,9rem)}
