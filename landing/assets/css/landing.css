@@ -106,8 +106,8 @@ body:has(.hero-band) main{z-index:auto}
 /* Sekcja „Umów wizytę” podświetla się po najechaniu, jak kafelki. */
 .lp-wizyta-karta{transition:box-shadow .3s ease,border-color .3s ease}
 .v28-areas{padding-bottom:0!important;margin-bottom:0!important}
-/* Formularz jako szeroki prostokąt, pola jedno pod drugim (Marcel 2026-12-29). */
-@media(min-width:861px){.lp-wizyta .lead-form{max-width:none!important;padding:clamp(2rem,3.5vw,3rem)!important}.lp-wizyta .lead-form>.lead-zgoda{justify-content:center}}
+/* Formularz: pola jedno pod drugim; na komputerze węższy i z mniejszym przyciskiem (Marcel 2026-12-29). */
+@media(min-width:861px){.lp-wizyta .lead-form{max-width:40rem!important;padding:clamp(2rem,3.5vw,3rem)!important}.lp-wizyta .lead-form>.lead-zgoda{justify-content:center}}
 
 .lp-wizyta .lead-form .lead-wyslij{min-height:4.6rem!important;font-size:clamp(1.35rem,2.4vw,1.7rem)!important;font-weight:800!important;letter-spacing:.01em;border-radius:999px}
 /* Fiszka "Umów wizytę" i jej przycisk podświetlają się po najechaniu, jak duży kafelek. */
@@ -117,3 +117,4 @@ body:has(.hero-band) main{z-index:auto}
 /* Kafelki się nie podświetlają ani nie ruszają po najechaniu (Marcel 2026-12-29). Przycisk "Umów wizytę" nadal tak. */
 :root .v28-areas .card:hover,:root[data-theme=light] .v28-areas .card:hover{box-shadow:var(--frame-shadow)!important;border-color:var(--frame-line)!important}
 .v28-areas .card:hover .illustration.photo img{transform:none!important}
+@media(min-width:861px){.lp-wizyta .lead-form .lead-wyslij{min-height:3.6rem!important;font-size:1.25rem!important;font-weight:700!important}}
