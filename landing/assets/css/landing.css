@@ -185,3 +185,7 @@ body:has(.hero-band) main{z-index:auto}
 :root .top{border-bottom:0!important}
 :root .stat{border:0!important}
 :root .contact-kind{text-transform:none!important;letter-spacing:normal!important}
+/* Strona z podziękowaniem: treść na środku ekranu (Marcel 2027-01-02) */
+.lp-dziekuje{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:calc(100vh - 9rem)}
+.lp-dziekuje h1,.lp-dziekuje p{margin-inline:auto}
+.lp-dziekuje .actions{justify-content:center}
