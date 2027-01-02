@@ -29,13 +29,13 @@ const USTAWIENIA = {
   if (!form) return;
   const lang = (document.documentElement.lang || 'pl').slice(0, 2);
   const T = {
-    pl: {imie: 'Wpisz imię.', nazwisko: 'Wpisz nazwisko.', telefon: 'Wpisz numer telefonu (min. 9 cyfr).', email: 'Wpisz poprawny adres e-mail.',
+    pl: {imie: 'Wpisz imię.', poznanie: 'Zaznacz, gdzie się poznaliśmy.', ubezpieczenie: 'Wpisz, jakie ubezpieczenie chcesz kupić.', nazwisko: 'Wpisz nazwisko.', telefon: 'Wpisz numer telefonu (min. 9 cyfr).', email: 'Wpisz poprawny adres e-mail.',
          zgoda: 'Zaznacz wymaganą zgodę.', telZgoda: 'Wpisz numer telefonu, jeśli mam zadzwonić.', wysylam: 'Wysyłam…',
          ok: 'Dziękuję! Mam Twój kontakt.', test: 'Tryb testowy: nic nie zostało wysłane.', blad: 'Nie udało się wysłać. Spróbuj jeszcze raz.'},
-    en: {imie: 'Please enter your first name.', nazwisko: 'Please enter your last name.', telefon: 'Please enter a phone number (at least 9 digits).', email: 'Please enter a valid email address.',
+    en: {imie: 'Please enter your first name.', poznanie: 'Please choose where we met.', ubezpieczenie: 'Please enter what insurance you want to buy.', nazwisko: 'Please enter your last name.', telefon: 'Please enter a phone number (at least 9 digits).', email: 'Please enter a valid email address.',
          zgoda: 'Please tick the required consent.', telZgoda: 'Please enter your phone number if you want a call.', wysylam: 'Sending…',
          ok: 'Thank you! I have your details.', test: 'Test mode: nothing was sent.', blad: 'Sending failed. Please try again.'},
-    de: {imie: 'Bitte geben Sie Ihren Vornamen ein.', nazwisko: 'Bitte geben Sie Ihren Nachnamen ein.', telefon: 'Bitte geben Sie eine Telefonnummer ein (mind. 9 Ziffern).', email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+    de: {imie: 'Bitte geben Sie Ihren Vornamen ein.', poznanie: 'Bitte wählen Sie, wo wir uns kennengelernt haben.', ubezpieczenie: 'Bitte geben Sie an, welche Versicherung Sie möchten.', nazwisko: 'Bitte geben Sie Ihren Nachnamen ein.', telefon: 'Bitte geben Sie eine Telefonnummer ein (mind. 9 Ziffern).', email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
          zgoda: 'Bitte bestätigen Sie die erforderliche Einwilligung.', telZgoda: 'Bitte geben Sie Ihre Telefonnummer ein, wenn ich anrufen soll.', wysylam: 'Wird gesendet…',
          ok: 'Vielen Dank! Ich habe Ihre Daten.', test: 'Testmodus: Es wurde nichts gesendet.', blad: 'Senden fehlgeschlagen. Bitte erneut versuchen.'}
   }[lang] || null;
@@ -54,12 +54,15 @@ const USTAWIENIA = {
     const imie = aktywne('imie'), nazwisko = aktywne('nazwisko'), mail = aktywne('email'), tel = aktywne('telefon'), telZgoda = aktywne('zgoda_telefon');
     if (imie) oznacz(imie, imie.required && !imie.value.trim(), T.imie);
     if (nazwisko) oznacz(nazwisko, nazwisko.required && !nazwisko.value.trim(), T.nazwisko);
-    if (mail) oznacz(mail, (mail.required || mail.value.trim()) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim()), T.email);
+    const poznanie = form.querySelectorAll('input[name=poznanie]'), ubezp = aktywne('ubezpieczenie');
+    if (poznanie.length && ![...poznanie].some(r => r.checked)) bledy.push([poznanie[0], T.poznanie]);
+    if (ubezp) oznacz(ubezp, ubezp.required && !ubezp.value.trim(), T.ubezpieczenie);
     if (tel) {
       const cyfry = tel.value.replace(/[^\d]/g, '');
       const potrzebny = tel.required || (telZgoda && telZgoda.checked);
       oznacz(tel, (potrzebny || cyfry) && cyfry.length < 9, !tel.required && !cyfry ? T.telZgoda : T.telefon);
     }
+    if (mail) oznacz(mail, (mail.required || mail.value.trim()) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim()), T.email);
     for (const box of form.querySelectorAll('input[type=checkbox][required]:not(:disabled)')) if (!box.checked) bledy.push([box, T.zgoda]);
     return bledy;
   }
@@ -107,6 +110,7 @@ const USTAWIENIA = {
     const dane = {jezyk: lang, strona: location.pathname, czas: new Date().toISOString()};
     for (const el of form.elements) {
       if (!el.name || el.name === 'www' || el.disabled) continue;
+      if (el.type === 'radio') { if (el.checked) dane[el.name] = el.value; continue; }
       dane[el.name] = el.type === 'checkbox' ? (el.checked ? 'tak' : 'nie') : el.value.trim();
     }
     const przycisk = form.querySelector('.lead-wyslij');

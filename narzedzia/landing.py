@@ -47,16 +47,23 @@ FORMULARZ = '''    <section class="wrap contact lp-wizyta" id="umow-wizyte" aria
           <p>Wypełnij formularz. Oddzwonię i ustalimy termin, który Ci pasuje. Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
           <ol class="lp-wizyta-kroki"><li>Wysyłasz formularz.</li><li>Oddzwaniam i ustalamy termin.</li><li>Rozmawiamy o tym, co chcesz chronić.</li></ol>
         </div>
-        <!-- Uproszczony formularz (Marcel 2026-12-29): imię, e-mail, telefon i zgoda RODO, bez numeru i maila Marcela obok. -->
+        <!-- Pola formularza według Marcela (2027-01-02): imię, gdzie się poznaliśmy, jakie ubezpieczenie, telefon, e-mail, jedna zgoda. -->
         <form class="lead-form" id="lead-form" novalidate aria-labelledby="contact-title" action="kontakt.php" method="post" data-tryb="adres" data-adres="kontakt.php" data-dziekuje="dziekuje.html" data-ok="Dziękuję! Oddzwonię, żeby ustalić termin.">
           <label for="lead-imie">Imię</label>
           <input class="lead-pole" id="lead-imie" name="imie" type="text" autocomplete="given-name" required maxlength="60">
-          <label for="lead-email">E-mail</label>
-          <input class="lead-pole" id="lead-email" name="email" type="email" autocomplete="email" required maxlength="120">
+          <fieldset class="lead-wybor">
+            <legend>Gdzie się poznaliśmy?</legend>
+            <label><input type="radio" name="poznanie" value="online" required> <span>Online</span></label>
+            <label><input type="radio" name="poznanie" value="miasto" required> <span>Na mieście</span></label>
+          </fieldset>
+          <label for="lead-ubezpieczenie">Jakie ubezpieczenie chcesz kupić?</label>
+          <textarea class="lead-pole" id="lead-ubezpieczenie" name="ubezpieczenie" rows="3" required maxlength="1000"></textarea>
           <label for="lead-telefon">Numer telefonu</label>
           <input class="lead-pole" id="lead-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20">
+          <label for="lead-email">E-mail</label>
+          <input class="lead-pole" id="lead-email" name="email" type="email" autocomplete="email" required maxlength="120">
           <div class="lead-miodek" aria-hidden="true"><label for="lead-www">Strona www</label><input id="lead-www" name="www" type="text" tabindex="-1" autocomplete="off"></div>
-          <label class="lead-zgoda"><input type="checkbox" name="zgoda" id="lead-zgoda" required> <span>Zgadzam się na przetwarzanie moich <a href="polityka-prywatnosci.html#wizyta">danych osobowych</a>.</span></label>
+          <label class="lead-zgoda"><input type="checkbox" name="zgoda" id="lead-zgoda" required> <span>Zgadzam się na kontakt e-mailem i telefonem w sprawie ubezpieczeń oraz na przetwarzanie moich <a href="polityka-prywatnosci.html#wizyta">danych osobowych</a>.</span></label>
           <button class="btn primary lead-wyslij" type="submit">Umów wizytę</button>
           <p class="lead-status" id="lead-status" role="status" aria-live="polite"></p>
         </form>
@@ -246,15 +253,15 @@ def zbuduj_polityke():
     # Pytania przy obszarach nie są już linkowane z landingu, więc bez tej sekcji.
     s = re.sub(r'\s*<h2>Mapa potrzeb</h2>\s*<p>.*?</p>', '', s, count=1, flags=re.S)
     wizyta = '''<h2 id="wizyta">Formularz „Umów wizytę”</h2>
-    <p>Jeśli wyślesz formularz, przetwarzam Twoje imię, adres e-mail, numer telefonu oraz informację o udzielonej zgodzie.</p>
+    <p>Jeśli wyślesz formularz, przetwarzam Twoje imię, informację, gdzie się poznaliśmy, i jakie ubezpieczenie Cię interesuje, numer telefonu, adres e-mail oraz informację o udzielonej zgodzie.</p>
     <ul>
-      <li><strong>Cel:</strong> kontakt z Tobą i umówienie rozmowy o ubezpieczeniu.</li>
+      <li><strong>Cel:</strong> kontakt z Tobą e-mailem i telefonem w sprawie ubezpieczeń: umówienie rozmowy, przygotowanie propozycji oraz informowanie o ofercie ubezpieczeń.</li>
       <li><strong>Podstawa:</strong> Twoja zgoda (art. 6 ust. 1 lit. a RODO) oraz działania na Twoje żądanie przed ewentualnym zawarciem umowy (art. 6 ust. 1 lit. b RODO).</li>
-      <li><strong>Jak długo:</strong> do czasu zakończenia sprawy, nie dłużej niż 12 miesięcy od wysłania formularza, chyba że zawrzemy umowę. Wtedy dane przechowuję przez okres wymagany przepisami.</li>
+      <li><strong>Jak długo:</strong> bezterminowo, czyli do czasu, aż wycofasz zgodę. Wystarczy, że napiszesz do mnie albo zadzwonisz. Jeśli zawrzemy umowę, dane z nią związane przechowuję przez okres wymagany przepisami.</li>
       <li><strong>Kto jeszcze ma dostęp:</strong> formularz jest wysyłany przez serwer firmy hostingowej (VH.pl) na moją skrzynkę e-mail, prowadzoną przez Google. Te firmy przetwarzają dane w moim imieniu.</li>
       <li><strong>Twoje prawa:</strong> możesz w każdej chwili wycofać zgodę (bez wpływu na to, co działo się wcześniej), poprosić o dostęp do danych, ich poprawienie, usunięcie lub ograniczenie przetwarzania, przeniesienie danych oraz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.</li>
     </ul>
-    <p>Podanie danych jest dobrowolne, ale bez imienia, adresu e-mail, numeru telefonu i zgody nie mogę się z Tobą skontaktować.</p>
+    <p>Podanie danych jest dobrowolne, ale bez wypełnienia wszystkich pól i zaznaczenia zgody formularza nie da się wysłać.</p>
 
     '''
     s, n = re.subn(r'<h2 id="formularz">.*?(?=<h2)', wizyta, s, count=1, flags=re.S)
@@ -291,7 +298,7 @@ PYTANIA = [
         'Tak. Zajmuję się ubezpieczeniem firmy, jej majątku, pojazdów i odpowiedzialności cywilnej, a także ochroną zarządu i OC zawodowym.',
         'Jeśli prowadzisz działalność, możemy przejrzeć Twoje ryzyka razem: od szkód w biurze czy magazynie po błędy w pracy, za które klient może żądać odszkodowania.']),
     ('Co się dzieje z danymi z formularza?', [
-        'Imię, e-mail i numer telefonu z formularza służą tylko do tego, żebym mógł się z Tobą skontaktować i umówić rozmowę. Nie sprzedaję ich ani nie przekazuję nikomu do celów reklamowych.',
+        'Dane z formularza służą tylko do tego, żebym mógł kontaktować się z Tobą e-mailem i telefonem w sprawie ubezpieczeń. Nie sprzedaję ich ani nie przekazuję nikomu do celów reklamowych.',
         'Zgodę możesz wycofać w każdej chwili. Szczegóły, w tym Twoje prawa, znajdziesz w polityce prywatności.']),
 ]
 

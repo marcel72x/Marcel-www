@@ -113,16 +113,23 @@
           <p>Fill in the form. I will call you back and we will find a time that suits you. The first conversation is free and without obligation.</p>
           <ol class="lp-wizyta-kroki"><li>You send the form.</li><li>I call you back and we set a date.</li><li>We talk about what you want to protect.</li></ol>
         </div>
-        <!-- Uproszczony formularz (Marcel 2026-12-29): imię, e-mail, telefon i zgoda RODO, bez numeru i maila Marcela obok. -->
+        <!-- Pola formularza według Marcela (2027-01-02): imię, gdzie się poznaliśmy, jakie ubezpieczenie, telefon, e-mail, jedna zgoda. -->
         <form class="lead-form" id="lead-form" novalidate aria-labelledby="contact-title" action="../kontakt.php" method="post" data-tryb="adres" data-adres="../kontakt.php" data-dziekuje="thanks.html" data-ok="Thank you! I will call you back to set a date.">
           <label for="lead-imie">First name</label>
           <input class="lead-pole" id="lead-imie" name="imie" type="text" autocomplete="given-name" required maxlength="60">
-          <label for="lead-email">E-mail</label>
-          <input class="lead-pole" id="lead-email" name="email" type="email" autocomplete="email" required maxlength="120">
+          <fieldset class="lead-wybor">
+            <legend>Where did we meet?</legend>
+            <label><input type="radio" name="poznanie" value="online" required> <span>Online</span></label>
+            <label><input type="radio" name="poznanie" value="miasto" required> <span>In town</span></label>
+          </fieldset>
+          <label for="lead-ubezpieczenie">What insurance do you want to buy?</label>
+          <textarea class="lead-pole" id="lead-ubezpieczenie" name="ubezpieczenie" rows="3" required maxlength="1000"></textarea>
           <label for="lead-telefon">Phone number</label>
           <input class="lead-pole" id="lead-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20">
+          <label for="lead-email">E-mail</label>
+          <input class="lead-pole" id="lead-email" name="email" type="email" autocomplete="email" required maxlength="120">
           <div class="lead-miodek" aria-hidden="true"><label for="lead-www">Website</label><input id="lead-www" name="www" type="text" tabindex="-1" autocomplete="off"></div>
-          <label class="lead-zgoda"><input type="checkbox" name="zgoda" id="lead-zgoda" required> <span>I agree to the processing of my <a href="privacy.html#wizyta">personal data</a>.</span></label>
+          <label class="lead-zgoda"><input type="checkbox" name="zgoda" id="lead-zgoda" required> <span>I agree to be contacted by email and phone about insurance and to the processing of my <a href="privacy.html#wizyta">personal data</a>.</span></label>
           <button class="btn primary lead-wyslij" type="submit">Book a visit</button>
           <p class="lead-status" id="lead-status" role="status" aria-live="polite"></p>
         </form>
@@ -149,7 +156,7 @@
     <p class="wordmark" aria-hidden="true">magikprzezz.pl</p>
     <p class="lp-kontakt"><a data-dane="telefon" href="tel:+48664604320">+48 664 604 320</a><a data-dane="email" href="mailto:marcelmazik@gmail.com">marcelmazik@gmail.com</a></p>
     <p class="lp-polityka"><a href="about.html">About me</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy policy</a><a href="#gora">Back to top</a></p>
-    <small>© <span data-rok>2026</span> magikprzezz.pl. The content of this website is for information only and is not an offer within the meaning of the Polish Civil Code.</small>
+    <small>© <span data-rok>2027</span> magikprzezz.pl. The content of this website is for information only and is not an offer within the meaning of the Polish Civil Code.</small>
   </div></footer>
 </body>
 </html>

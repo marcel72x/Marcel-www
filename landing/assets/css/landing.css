@@ -174,3 +174,11 @@ body:has(.hero-band) main{z-index:auto}
   .lp-hero-cta .btn{min-height:3.1rem;font-size:1.02rem}
 }
 @media(max-width:860px){.footer .wordmark{font-size:11.5vw!important}}
+/* „Gdzie się poznaliśmy?”: dwa przyciski wyboru obok siebie (Marcel 2027-01-02) */
+.lead-wybor{border:0;margin:.45rem 0 0;padding:0;min-width:0;display:grid;grid-template-columns:auto auto;gap:.35rem .5rem}
+.lead-wybor legend{font-weight:600;font-size:.95rem;padding:0;margin-bottom:.35rem}
+.lead-form .lead-wybor label{display:flex;align-items:center;gap:.6rem;min-height:3rem;margin:0;padding:.6rem .9rem;border:1px solid var(--frame-line);border-radius:.8rem;background:var(--base);font-weight:400;font-size:1rem;cursor:pointer}
+.lead-wybor label span{white-space:nowrap}
+.lead-wybor input{width:1.15rem;height:1.15rem;margin:0;flex:none;accent-color:var(--accent)}
+.lead-wybor label:has(:checked){border-color:var(--accent)}
+.lead-wybor label:has(:focus-visible){outline:3px solid var(--focus);outline-offset:1px}

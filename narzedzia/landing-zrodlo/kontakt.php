@@ -37,11 +37,15 @@ $pole = function ($nazwa, $max) use ($dane) {
 if ($pole('www', 200) !== '') odpowiedz(200, true);
 
 $imie      = $pole('imie', 60);
+$poznanie  = ['online' => 'online', 'miasto' => 'na mieście'][$pole('poznanie', 20)] ?? '';
+$ubezpieczenie = $pole('ubezpieczenie', 1000);
 $telefon   = $pole('telefon', 20);
 $email     = $pole('email', 120);
 $zgoda     = $pole('zgoda', 5);
 
 if ($imie === '') odpowiedz(422, false, 'Brak imienia.');
+if ($poznanie === '') odpowiedz(422, false, 'Brak odpowiedzi, gdzie się poznaliśmy.');
+if ($ubezpieczenie === '') odpowiedz(422, false, 'Brak rodzaju ubezpieczenia.');
 if (strlen(preg_replace('/\D/', '', $telefon)) < 9) odpowiedz(422, false, 'Zły numer telefonu.');
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) odpowiedz(422, false, 'Zły adres e-mail.');
 if (!in_array($zgoda, ['tak', 'on', '1'], true)) odpowiedz(422, false, 'Brak zgody.');
@@ -59,10 +63,12 @@ $linie = [
     'Nowe zgłoszenie z formularza „Umów wizytę”',
     '',
     'Imię: ' . $imie,
+    'Gdzie się poznaliśmy: ' . $poznanie,
+    'Jakie ubezpieczenie chce kupić: ' . $ubezpieczenie,
     'Telefon: ' . $telefon,
     'E-mail: ' . $email,
     '',
-    'Zgoda na kontakt: tak',
+    'Zgoda na kontakt e-mailem i telefonem w sprawie ubezpieczeń: tak (bezterminowo, do wycofania)',
     'Wysłano: ' . date('Y-m-d H:i'),
 ];
 $tresc = implode("\r\n", $linie);

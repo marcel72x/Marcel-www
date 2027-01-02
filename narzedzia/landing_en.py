@@ -47,9 +47,12 @@ EN = {
  'Porozmawiajmy o Twojej <span class="chrome">ochronie.</span>': 'Let’s talk about <span class="chrome">your cover.</span>',
  'Najpierw zrozum, co obejmuje polisa. Dopiero potem ją podpisz.': 'First understand what the policy covers. Only then sign it.',
  '>Imię</label>': '>First name</label>',
+ '<legend>Gdzie się poznaliśmy?</legend>': '<legend>Where did we meet?</legend>',
+ '<span>Na mieście</span>': '<span>In town</span>',
+ '>Jakie ubezpieczenie chcesz kupić?</label>': '>What insurance do you want to buy?</label>',
  '>Numer telefonu</label>': '>Phone number</label>',
- 'Zgadzam się na przetwarzanie moich <a href="polityka-prywatnosci.html#wizyta">danych osobowych</a>.':
-   'I agree to the processing of my <a href="privacy.html#wizyta">personal data</a>.',
+ 'Zgadzam się na kontakt e-mailem i telefonem w sprawie ubezpieczeń oraz na przetwarzanie moich <a href="polityka-prywatnosci.html#wizyta">danych osobowych</a>.':
+   'I agree to be contacted by email and phone about insurance and to the processing of my <a href="privacy.html#wizyta">personal data</a>.',
  '>Umów wizytę</button>': '>Book a visit</button>',
  '>Umów wizytę</a></p>': '>Book a visit</a></p>',
  'data-ok="Dziękuję! Oddzwonię, żeby ustalić termin."': 'data-ok="Thank you! I will call you back to set a date."',
@@ -84,8 +87,8 @@ EN = {
  'Jeśli prowadzisz działalność, możemy przejrzeć Twoje ryzyka razem: od szkód w biurze czy magazynie po błędy w pracy, za które klient może żądać odszkodowania.':
    'If you run a business, we can go through your risks together: from damage in the office or warehouse to mistakes at work for which a client may claim compensation.',
  'Co się dzieje z danymi z formularza?': 'What happens to the data from the form?',
- 'Imię, e-mail i numer telefonu z formularza służą tylko do tego, żebym mógł się z Tobą skontaktować i umówić rozmowę. Nie sprzedaję ich ani nie przekazuję nikomu do celów reklamowych.':
-   'The name, email and phone number from the form are used only so that I can contact you and arrange a conversation. I don’t sell them or pass them on to anyone for advertising.',
+ 'Dane z formularza służą tylko do tego, żebym mógł kontaktować się z Tobą e-mailem i telefonem w sprawie ubezpieczeń. Nie sprzedaję ich ani nie przekazuję nikomu do celów reklamowych.':
+   'The data from the form is used only so that I can contact you by email and phone about insurance. I don’t sell it or pass it on to anyone for advertising.',
  'Zgodę możesz wycofać w każdej chwili. Szczegóły, w tym Twoje prawa, znajdziesz w polityce prywatności.':
    'You can withdraw your consent at any time. Details, including your rights, are in the privacy policy.',
  '<a href="index.html#umow-wizyte">Umów wizytę</a> albo przeczytaj <a href="polityka-prywatnosci.html">politykę prywatności</a>.':
@@ -94,18 +97,18 @@ EN = {
  'Krótko: strona zbiera Twoje dane tylko wtedy, gdy wyślesz formularz „Umów wizytę” i zaznaczysz zgodę. Nie ma kont ani narzędzi śledzących.':
    'In short: the website collects your data only when you send the “Book a visit” form and tick the consent box. There are no accounts and no tracking tools.',
  '<h2 id="wizyta">Formularz „Umów wizytę”</h2>': '<h2 id="wizyta">The “Book a visit” form</h2>',
- 'Jeśli wyślesz formularz, przetwarzam Twoje imię, adres e-mail, numer telefonu oraz informację o udzielonej zgodzie.':
-   'If you send the form, I process your first name, email address, phone number and a record of your consent.',
- '<strong>Cel:</strong> kontakt z Tobą i umówienie rozmowy o ubezpieczeniu.':
-   '<strong>Purpose:</strong> contacting you and arranging a conversation about insurance.',
+ 'Jeśli wyślesz formularz, przetwarzam Twoje imię, informację, gdzie się poznaliśmy, i jakie ubezpieczenie Cię interesuje, numer telefonu, adres e-mail oraz informację o udzielonej zgodzie.':
+   'If you send the form, I process your first name, where we met and what insurance you are interested in, your phone number, your email address and a record of your consent.',
+ '<strong>Cel:</strong> kontakt z Tobą e-mailem i telefonem w sprawie ubezpieczeń: umówienie rozmowy, przygotowanie propozycji oraz informowanie o ofercie ubezpieczeń.':
+   '<strong>Purpose:</strong> contacting you by email and phone about insurance: arranging a conversation, preparing a proposal and informing you about insurance offers.',
  '<strong>Podstawa:</strong> Twoja zgoda (art. 6 ust. 1 lit. a RODO) oraz działania na Twoje żądanie przed ewentualnym zawarciem umowy (art. 6 ust. 1 lit. b RODO).':
    '<strong>Legal basis:</strong> your consent (Art. 6(1)(a) GDPR) and steps taken at your request before a possible contract (Art. 6(1)(b) GDPR).',
- '<strong>Jak długo:</strong> do czasu zakończenia sprawy, nie dłużej niż 12 miesięcy od wysłania formularza, chyba że zawrzemy umowę. Wtedy dane przechowuję przez okres wymagany przepisami.':
-   '<strong>How long:</strong> until the matter is closed, no longer than 12 months after you send the form, unless we sign a contract. Then I keep the data for as long as the law requires.',
+ '<strong>Jak długo:</strong> bezterminowo, czyli do czasu, aż wycofasz zgodę. Wystarczy, że napiszesz do mnie albo zadzwonisz. Jeśli zawrzemy umowę, dane z nią związane przechowuję przez okres wymagany przepisami.':
+   '<strong>How long:</strong> with no end date, that is until you withdraw your consent. Just write to me or call me. If we sign a contract, I keep the data related to it for as long as the law requires.',
  '<strong>Kto jeszcze ma dostęp:</strong> formularz jest wysyłany przez serwer firmy hostingowej (VH.pl) na moją skrzynkę e-mail, prowadzoną przez Google. Te firmy przetwarzają dane w moim imieniu.':
    '<strong>Who else has access:</strong> the form is sent through the server of my hosting company (VH.pl) to my email inbox, run by Google. These companies process the data on my behalf.',
- 'Podanie danych jest dobrowolne, ale bez imienia, adresu e-mail, numeru telefonu i zgody nie mogę się z Tobą skontaktować.':
-   'Providing your data is voluntary, but without your first name, email address, phone number and consent I cannot contact you.',
+ 'Podanie danych jest dobrowolne, ale bez wypełnienia wszystkich pól i zaznaczenia zgody formularza nie da się wysłać.':
+   'Providing your data is voluntary, but the form cannot be sent unless all fields are filled in and the consent box is ticked.',
  'Serwer, na którym działa strona, może automatycznie zapisywać techniczne informacje o połączeniu (np. adres IP i czas wizyty) w celu zapewnienia bezpieczeństwa i działania usługi. Korzystam z nich tylko w postaci zbiorczych statystyk odwiedzin (np. liczby wejść w tygodniu), bez profilowania i bez plików cookie.':
    'The server that runs the website may automatically log technical details of the connection (e.g. IP address and time of visit) to keep the service secure and working. I use them only as aggregated visit statistics (e.g. the number of visits per week), without profiling and without cookies.',
  '<strong>Twoje prawa:</strong> możesz w każdej chwili wycofać zgodę (bez wpływu na to, co działo się wcześniej), poprosić o dostęp do danych, ich poprawienie, usunięcie lub ograniczenie przetwarzania, przeniesienie danych oraz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.':
