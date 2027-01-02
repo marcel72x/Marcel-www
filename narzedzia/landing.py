@@ -57,7 +57,7 @@ FORMULARZ = '''    <section class="wrap contact lp-wizyta" id="umow-wizyte" aria
             <label><input type="radio" name="poznanie" value="miasto" required> <span>Na mieście</span></label>
           </fieldset>
           <label for="lead-ubezpieczenie">Jakie ubezpieczenie chcesz kupić?</label>
-          <textarea class="lead-pole" id="lead-ubezpieczenie" name="ubezpieczenie" rows="3" required maxlength="1000"></textarea>
+          <input class="lead-pole" id="lead-ubezpieczenie" name="ubezpieczenie" type="text" required maxlength="1000">
           <label for="lead-telefon">Numer telefonu</label>
           <input class="lead-pole" id="lead-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20">
           <label for="lead-email">E-mail</label>
@@ -198,8 +198,7 @@ def zbuduj_index():
     # Poprawki wizualne z listy Marcela (2026-12-29): jeden przycisk na pierwszym ekranie, kontakt w stopce.
     s = podmien(s, 'Sprawdź swoje obszary i umów bezpłatną rozmowę.</p>\n      </div>',
                 'Sprawdź swoje obszary i umów bezpłatną rozmowę.</p>\n        <p class="lp-hero-cta"><a class="btn primary" href="#umow-wizyte">Umów wizytę</a></p>\n      </div>', p)
-    s = podmien(s, '    <p class="lp-polityka"><a href="o-mnie.html">',
-                '    <p class="lp-kontakt"><a data-dane="telefon" href="tel:+48664604320">+48 664 604 320</a><a data-dane="email" href="mailto:marcelmazik@gmail.com">marcelmazik@gmail.com</a></p>\n    <p class="lp-polityka"><a href="o-mnie.html">', p)
+    # Bez numeru i e-maila Marcela na dole strony (Marcel 2027-01-02).
     # Bez sekcji „Jak to działa” (Marcel 2026-12-29).
     s, n = re.subn(r'\s*<section id="jak-to-dziala".*?</section>', '', s, count=1, flags=re.S)
     if not n:
