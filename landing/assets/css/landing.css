@@ -182,3 +182,7 @@ body:has(.hero-band) main{z-index:auto}
 .lead-wybor input{width:1.15rem;height:1.15rem;margin:0;flex:none;accent-color:var(--accent)}
 .lead-wybor label:has(:checked){border-color:var(--accent)}
 .lead-wybor label:has(:focus-visible){outline:3px solid var(--focus);outline-offset:1px}
+/* Wytyczne Marcela: bez ozdobnych linii i etykiet wielkimi literami (2027-01-02) */
+:root .top{border-bottom:0!important}
+:root .stat{border:0!important}
+:root .contact-kind{text-transform:none!important;letter-spacing:normal!important}
