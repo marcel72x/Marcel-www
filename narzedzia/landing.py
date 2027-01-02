@@ -196,8 +196,7 @@ def zbuduj_index():
     s = podmien(s, '    <small>© <span data-rok>', '    <p class="lp-polityka"><a href="o-mnie.html">O mnie</a><a href="pytania.html">FAQ</a><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="#gora">Wróć na górę</a></p>\n    <small>© <span data-rok>', p)
     s = re.sub(r'<link rel="alternate" hreflang[^>]*>\s*', '', s)
     # Poprawki wizualne z listy Marcela (2026-12-29): jeden przycisk na pierwszym ekranie, kontakt w stopce.
-    s = podmien(s, 'Sprawdź swoje obszary i umów bezpłatną rozmowę.</p>\n      </div>',
-                'Sprawdź swoje obszary i umów bezpłatną rozmowę.</p>\n        <p class="lp-hero-cta"><a class="btn primary" href="#umow-wizyte">Umów wizytę</a></p>\n      </div>', p)
+    # Bez przycisku „Umów wizytę” na pierwszym ekranie (Marcel 2027-01-02).
     # Bez numeru i e-maila Marcela na dole strony (Marcel 2027-01-02).
     # Bez sekcji „Jak to działa” (Marcel 2026-12-29).
     s, n = re.subn(r'\s*<section id="jak-to-dziala".*?</section>', '', s, count=1, flags=re.S)
